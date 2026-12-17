@@ -44,3 +44,12 @@ Orders tab supports simulated telephone/verbal read-back, provider entry, acknow
 
 ## V10 order catalog
 438 curated simulation presets, brand aliases, category filtering, custom order fallback and editable composer. Medication dose and route require explicit entry; catalog is not a comprehensive drug database. Imaging contrast and laterality are editable. Existing local storage and single-day scheduling limitations remain.
+
+## V12
+32 original educational care plan presets, searchable by category and text, editable before signing, patient-specific intervention completion and evaluation history. Existing legacy care plan entries remain stored but are not migrated into the new workspace. Browser storage only.
+
+## V13 public website
+The root `/` is now the marketing homepage; the existing V12 simulation is at `/clinical`. The demo uses the same browser storage key. The homepage uses the supplied logo and a clearly labeled concept image. Institutional licensing, contact collection and authentication are not implemented. No new dependencies. Run `npm install` and `npm run build` before deploying.
+
+## V14
+Light homepage based on approved visual; cropped concept artwork, live navigation and EHR links. Demo request buttons lead to contact information; no lead backend.
