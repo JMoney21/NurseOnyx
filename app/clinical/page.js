@@ -1,4 +1,5 @@
 'use client';
+import '../style.css';
 import {CarePlans} from '../careplans';
 import {useState,useEffect} from 'react';
 import {Flows,Notes} from '../charting';
@@ -8,9 +9,10 @@ import {IO,LDA} from '../lda';
 import {AvatarMini} from '../sidepanels';
 import {Scan,MAR} from '../mar';
 import {Results} from '../results';
+import {ProviderNotes} from '../provider';
 import {Orders} from '../orders';
 const seed=[['James Miller','401-A',67,'CHF exacerbation','Penicillin'],['Mary Carter','402-B',72,'Pneumonia','None known'],['Robert Hayes','403-A',58,'Postoperative care','None known'],['Linda Parks','403-B',64,'COPD exacerbation','None known'],['David Smith','404-A',70,'UTI / sepsis evaluation','Sulfa']].map(([name,room,age,dx,allergy],i)=>({id:i+1,name,room,age,dx,allergy,sex:['Male','Female','Male','Female','Male'][i],vitals:{BP:i===0?'148/86':'126/72',HR:i===0?'104':'88',SpO2:i===0?'92':'95',RR:'20',Temp:'98.8',Pain:'2'},orders:i===0?[{text:'Furosemide 40 mg IV q12h',type:'Medication'},{text:'Oxygen 2 L/min nasal cannula',type:'Nursing'}]:[],labs:i===0?[{test:'BNP',value:'850',flag:'High'},{test:'Potassium',value:'3.4',flag:'Low'}]:[],meds:i===0?[{name:'Furosemide',dose:'40 mg',route:'IV',time:'0800',barcode:'SIM-MED-001',status:'Due'},{name:'Furosemide',dose:'40 mg',route:'IV',time:'2000',barcode:'SIM-MED-001',status:'Due'}]:[],entries:[],tasks:['Assessment','Vital signs','Hourly rounding','Repositioning'].flatMap((name,j)=>(j===0?[7]:j===1?[7,11,15]:j===2?[7,8,9,10,11,12,13,14,15,16,17,18]:[8,10,12,14,16,18]).map(hour=>({name,hour,done:false}))) }));
-const tabs=['My Patients','Chart Review','Hourly Tasks','Flowsheets','MAR','Orders','Results','Nursing Notes','Care Plans','LDA / Avatar','SBAR','Messages','Instructor'];
+const tabs=['My Patients','Chart Review','Hourly Tasks','Flowsheets','MAR','Orders','Results','Nursing Notes','Provider Notes','Care Plans','LDA / Avatar','SBAR','Messages','Instructor'];
 const fields={'Assessments':['Neurological','Cardiac','Respiratory','GI','GU','Skin','Mobility'],'Nursing Notes':['Note'],'Care Plans':['Nursing diagnosis','Goal','Interventions','Evaluation'],'I&O':['Intake (mL)','Output (mL)','Type / notes'],'SBAR':['Situation','Background','Assessment','Recommendation']};
 export default function Page(){const [patients,S]=useState(seed),[id,I]=useState(1),[tab,T]=useState('Flowsheets'),[ready,R]=useState(false),[audit,A]=useState([]),[form,F]=useState({}),[search,Q]=useState(''),[role,U]=useState('Student'),[msg,M]=useState(''),[shift,H]=useState('day'),[targetHour,TH]=useState(7);
 useEffect(()=>{try{const x=JSON.parse(localStorage.getItem('nurseonyx-v3'));if(x){S(x.patients.map(p=>({...p,sex:p.sex||seed.find(q=>q.id===p.id)?.sex})));A(x.audit)}}catch{}R(true)},[]);useEffect(()=>{if(ready)localStorage.setItem('nurseonyx-v3',JSON.stringify({patients,audit}))},[patients,audit,ready]);
@@ -24,6 +26,7 @@ return <><header><div className="official-brand"><img src="/nurseonyx-logo.png" 
 {tab==='Messages'&&<Messages key={p.id+role} p={p} update={update} role={role}/>}
 {tab==='I&O'&&<IO key={p.id} p={p} update={update}/>}
 {tab==='LDA / Avatar'&&<LDA key={p.id} p={p} update={update}/>}
+{tab==='Provider Notes'&&<ProviderNotes key={p.id} p={p} update={update} role={role}/>}
 {tab==='Nursing Notes'&&<Notes key={p.id} p={p} update={update} role={role}/>}
 {tab==='MAR'&&<MAR key={p.id} p={p} update={update} shift={shift} H={H} targetHour={targetHour}/>}
 {tab==='Orders'&&<Orders key={p.id+role} p={p} update={update} role={role}/>}
