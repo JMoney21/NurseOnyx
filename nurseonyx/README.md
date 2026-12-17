@@ -59,3 +59,5 @@ V15: Isolate clinical stylesheet from root layout and explicitly reset marketing
 V16: Instructor imaging library and provider notes. Synthetic image illustrations are not diagnostic or validated against reports. Review all templates before teaching. Browser-local storage and role switch only.
 
 V18: unified Notes, expanded seeded documentation, collapsible diagnostic reports and image links where assets exist. Synthetic images are not validated.
+
+V19: compact chart sidebar, five synthetic portraits, chronological selectable notes table and independent document scrolling. Browser and production build not tested.
