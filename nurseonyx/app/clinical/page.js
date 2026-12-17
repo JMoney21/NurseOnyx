@@ -1,4 +1,5 @@
 'use client';
+import '../style.css';
 import {CarePlans} from '../careplans';
 import {useState,useEffect} from 'react';
 import {Flows,Notes} from '../charting';

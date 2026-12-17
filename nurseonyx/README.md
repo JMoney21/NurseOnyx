@@ -53,3 +53,5 @@ The root `/` is now the marketing homepage; the existing V12 simulation is at `/
 
 ## V14
 Light homepage based on approved visual; cropped concept artwork, live navigation and EHR links. Demo request buttons lead to contact information; no lead backend.
+
+V15: Isolate clinical stylesheet from root layout and explicitly reset marketing layout.
