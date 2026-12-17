@@ -15,3 +15,9 @@ Structured flowsheet groups with single/multiple choice findings, comments, sign
 
 ## V3
 Patient-by-hour Brain, medication status derived from MAR, vital-sign task completion after all five required values are signed for the scheduled hour, compact flowsheet grid with selected-cell editor and history. Other tasks require manual attestation; lab acknowledgment is not yet linked. Simulation date defaults to December 15, 2026; night shift dates do not automatically roll over. Browser storage uses a new V3 key (no migration). No real patient data. No production build or browser test performed.
+
+## V4
+Adds I&O occurrence counts and measured volumes, session totals, and a front/back interactive LDA avatar with placement, assessment, treatment, removal and linked drain output. Existing V3 storage key retained. Simulation only. No wound photo viewer, healing graph, or shift-specific totals yet. Not production build tested.
+
+## V5 additions
+Patient-specific local messaging with role-switch replies, SBAR and read marking. Reusable assessment macros and copy-forward into unsigned drafts (verify every finding). Unified flowsheet navigation includes I&O and educational Johns Hopkins fall-risk fields. Official scoring is not implemented; faculty must verify scores and licensing. The I&O ledger remains separate from spreadsheet entries; do not duplicate documentation. No network messaging, secure authentication or cross-device delivery. Build and browser testing not performed.
