@@ -24,3 +24,10 @@ Patient-specific local messaging with role-switch replies, SBAR and read marking
 
 ## V6 layout
 Screenshot-inspired three-column chart workspace, persistent left navigation, patient banner, compact flowsheets, provider messaging and USB HID barcode entry. Barcode matching is a simulation, not a clinical safety engine. The avatar is a simplified SVG. Macros remain in the flowsheet toolbar. Local storage and role switching remain demo-only. No production build or physical scanner testing has been performed.
+
+## V7 update
+- MAR shift grid groups doses by medication, dose and route. Select a dose to verify wristband and medication with a USB/Bluetooth HID scanner configured to send Enter. Example James wristband SIM-10025; furosemide SIM-MED-001. Use the MRN shown in the chart. Duplicate barcode matches require selecting a dose. Clinical checks are manual attestations, not a drug interaction engine. Exceptions require a reason. Brain reads the same medication status.
+- Male/female illustrated body maps, front/back, approximate region and laterality recognition; peripheral IV gauge required, tube size and insertion details supported.
+- Results workspace: instructor can release component-level lab panels and textual imaging reports. No actual imaging viewer or automatic reference ranges.
+- Existing local storage is retained; existing sessions may not include new seed doses. Reset only if you intend to discard existing local data.
+- JSX syntax checked using TypeScript parser; no production build or physical scanner test performed. No new dependencies. Simulation only.
