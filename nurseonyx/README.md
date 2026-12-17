@@ -12,3 +12,6 @@ No Supabase connection, real authentication, multi-school isolation, cross-devic
 
 ## V2 charting upgrade
 Structured flowsheet groups with single/multiple choice findings, comments, signed timestamps and historical columns. Notes workspace supports drafts, signing, templates and linked addenda. Browser storage only; no secure authentication or real-time backend. Clinical content requires faculty validation. No real patient information. Existing V1 browser data remains compatible. Build and browser testing not performed in this environment.
+
+## V3
+Patient-by-hour Brain, medication status derived from MAR, vital-sign task completion after all five required values are signed for the scheduled hour, compact flowsheet grid with selected-cell editor and history. Other tasks require manual attestation; lab acknowledgment is not yet linked. Simulation date defaults to December 15, 2026; night shift dates do not automatically roll over. Browser storage uses a new V3 key (no migration). No real patient data. No production build or browser test performed.
