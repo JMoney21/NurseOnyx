@@ -1,3 +1,7 @@
+# V11 — Official branding
+
+Uses the supplied original logo in the application header and a cropped emblem as the browser icon. Clinical modules unchanged from V10.
+
 # NurseOnyx Clinical
 Local-first interactive simulation EHR prototype. Fictional data only. Not for patient care.
 
@@ -31,3 +35,12 @@ Screenshot-inspired three-column chart workspace, persistent left navigation, pa
 - Results workspace: instructor can release component-level lab panels and textual imaging reports. No actual imaging viewer or automatic reference ranges.
 - Existing local storage is retained; existing sessions may not include new seed doses. Reset only if you intend to discard existing local data.
 - JSX syntax checked using TypeScript parser; no production build or physical scanner test performed. No new dependencies. Simulation only.
+
+## V8
+Redesigned Results Review with category navigation, search, abnormal/status filters, report tables and component history. Existing data retained; no fabricated results added. Imaging reports remain text-only.
+
+## V9 order entry
+Orders tab supports simulated telephone/verbal read-back, provider entry, acknowledgement and instructor co-sign. Medication orders generate MAR doses and Brain entries; other orders generate Brain tasks. Results must still be released separately. Schedules are a single 24-hour simulation cycle; local role switching and browser storage are not production authentication or electronic signatures.
+
+## V10 order catalog
+438 curated simulation presets, brand aliases, category filtering, custom order fallback and editable composer. Medication dose and route require explicit entry; catalog is not a comprehensive drug database. Imaging contrast and laterality are editable. Existing local storage and single-day scheduling limitations remain.
