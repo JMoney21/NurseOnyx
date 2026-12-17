@@ -21,3 +21,6 @@ Adds I&O occurrence counts and measured volumes, session totals, and a front/bac
 
 ## V5 additions
 Patient-specific local messaging with role-switch replies, SBAR and read marking. Reusable assessment macros and copy-forward into unsigned drafts (verify every finding). Unified flowsheet navigation includes I&O and educational Johns Hopkins fall-risk fields. Official scoring is not implemented; faculty must verify scores and licensing. The I&O ledger remains separate from spreadsheet entries; do not duplicate documentation. No network messaging, secure authentication or cross-device delivery. Build and browser testing not performed.
+
+## V6 layout
+Screenshot-inspired three-column chart workspace, persistent left navigation, patient banner, compact flowsheets, provider messaging and USB HID barcode entry. Barcode matching is a simulation, not a clinical safety engine. The avatar is a simplified SVG. Macros remain in the flowsheet toolbar. Local storage and role switching remain demo-only. No production build or physical scanner testing has been performed.
