@@ -13,3 +13,21 @@ body{font-size:12px;background:#eef2f7}header{height:62px;flex-wrap:nowrap;paddi
 header{background:#000;min-height:72px;height:auto;flex-wrap:wrap}header .official-brand{flex:0 0 auto;width:clamp(210px,25vw,340px);display:flex;align-items:center}header .official-brand img{display:block;width:100%;height:auto;max-height:76px;object-fit:contain}header input{min-width:150px;flex:1}
 @media(max-width:650px){header .official-brand{width:240px;max-width:100%}header input{flex-basis:100%}}
 .cp{display:grid;grid-template-columns:minmax(200px,1fr) minmax(260px,1.35fr) minmax(250px,1.2fr);gap:10px;padding:10px;align-items:start}.cp section{min-width:0;padding:12px;border:1px solid #ccd3df;border-radius:7px;background:white}.cp h3{background:#151515;color:#fff;padding:10px;margin:-12px -12px 12px;border-bottom:3px solid #e5b600}.cp input:not([type=checkbox]),.cp select,.cp textarea{width:100%;margin:4px 0 8px}.cp-list{max-height:65vh;overflow:auto}.cp-list button,.cp-plan{display:block;text-align:left;width:100%;margin:4px 0;background:#f3f5f8;color:#182231;border:1px solid #cbd3df}.cp-list small,.cp-plan small,.cp section p small{display:block;color:#596577}.cp-check{display:flex;align-items:flex-start;gap:8px;margin:10px 0}.cp-check input{width:auto}.cp-disclaimer{grid-column:1/-1;font-size:12px;color:#596577}@media(max-width:950px){.cp{grid-template-columns:1fr}}
+
+/* Light clinical chrome — preserve the original black-and-gold logo. */
+header.clinical-header{background:#3879ac;color:#fff;border-bottom:1px solid #28618e}
+header.clinical-header .official-brand{background:#000;border-radius:6px;overflow:hidden}
+header.clinical-header input,header.clinical-header button,header.clinical-header select{background:#fff;color:#244a68;border:1px solid #c5d8e8}
+header.clinical-header input::placeholder{color:#53677b;opacity:1}
+header.clinical-header button:hover{background:#e3edf6}
+header.clinical-header b{color:#fff}
+header.clinical-header :focus-visible{outline:2px solid #ffd32d;outline-offset:2px}
+.clinical-header + main.shell .rail{background:#f0f5fa;color:#244a68;border-right:1px solid #c5d8e8}
+.clinical-header + main.shell .rail button{color:#244a68}
+.clinical-header + main.shell .rail button:hover{background:#dceaf5}
+.clinical-header + main.shell .rail button.active,.clinical-header + main.shell .charttabs button.active{background:#3879ac!important;color:#fff;border-color:#28618e}
+.clinical-header + main.shell .patientbanner{background:#e3edf6}
+.clinical-header + main.shell .charttabs{background:#f0f5fa}
+.clinical-header + main.shell .patient-identity{color:#244a68}
+.clinical-header + main.shell .patient-identity b{color:#244a68}
+.clinical-header + main.shell .patient-identity hr{border-color:#c5d8e8}
