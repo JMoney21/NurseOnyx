@@ -1,12 +1,12 @@
 'use client';
 import {useEffect,useState} from 'react';
 import {adminRpc,token} from '../cloud-telemetry';
-export default function Enterprise({admin,tab}){
+export default function Enterprise({admin,tab,selectedSchool}){
  const [schools,S]=useState([]),[sid,I]=useState(''),[data,D]=useState(null),[error,E]=useState(''),[busy,B]=useState(false),[query,Q]=useState(''),[filter,K]=useState(''),[modal,M]=useState(''),[form,F]=useState({});
  const [credential,C]=useState(null);
  async function account(student,action,patient){B(true);E('');C(null);try{const r=await fetch('/api/student-accounts',{method:'POST',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({sid,student,action,patient})});const x=await r.json();if(!r.ok)throw Error(x.error);if(x.password)C(x.password);D(await adminRpc('nox_v31',{sid,action:'list'}))}catch(e){E(e.message)}finally{B(false)}}
  const owner=admin.info?.owner, manage=tab==='Manage Schools', cohorts=tab==='Classes & Cohorts';
- async function loadSchools(){const list=owner?await adminRpc('nox_admin_schools'):[{id:admin.info.school_id,name:'Assigned school'}];S(list);I(old=>list.some(s=>s.id===old)?old:list[0]?.id||'');}
+ async function loadSchools(){const list=owner?await adminRpc('nox_admin_schools'):[{id:admin.info.school_id,name:'Assigned school'}];S(list);I(old=>list.some(s=>s.id===selectedSchool)?selectedSchool:list.some(s=>s.id===old)?old:selectedSchool||list[0]?.id||'');}
  useEffect(()=>{if(admin.info)loadSchools().catch(e=>E(e.message))},[admin.info]);
  useEffect(()=>{let active=true;D(null);K('');M('');E('');if(sid)adminRpc('nox_v31',{sid,action:'list'}).then(x=>{if(active)D(x)}).catch(e=>{if(active)E(e.message)});return()=>{active=false}},[sid]);
  async function run(action,payload={}){B(true);E('');try{if(action==='school'){await adminRpc('nox_create_school',{school_name:payload.name});await loadSchools()}else{D(await adminRpc('nox_v31',{sid,action,data:payload}));if(manage)await loadSchools()}M('');}catch(e){E(e.message)}finally{B(false)}}
