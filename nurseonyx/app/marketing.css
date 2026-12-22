@@ -44,3 +44,13 @@ html,body{margin:0;padding:0}main.market{display:block;width:100%;min-width:0;mi
 .market .gold-band>div{gap:8px;font-size:12px}
 .market .gold-band strong{font-size:15px}
 }
+
+/* Keep the header actions together at laptop widths. */
+.market .gold-nav{gap:clamp(8px,1vw,18px);padding-inline:2.8%}
+.market .gold-nav>a{width:clamp(155px,23vw,320px)}
+.market .gold-nav .gold-desktop-links{gap:clamp(8px,1vw,18px);font-size:clamp(11px,.95vw,16px)}
+.market .gold-nav .gold-actions{flex-wrap:nowrap;flex-shrink:0;gap:7px}
+.market .gold-nav .gold-actions a{padding:10px clamp(8px,.8vw,16px);font-size:clamp(12px,1vw,16px);white-space:nowrap}
+@media(min-width:1201px){.market .gold-nav{flex-wrap:nowrap}}
+@media(max-width:1200px){.market .gold-nav{display:flex;flex-wrap:nowrap;min-height:72px}.market .gold-nav .gold-desktop-links{display:none}.market .gold-mobile-menu{display:block;position:relative;margin-left:auto}.market .gold-mobile-menu summary{cursor:pointer;list-style:none;color:#ffd21a;border:1px solid #b38b28;border-radius:9px;padding:10px;white-space:nowrap}.market .gold-mobile-menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:20;display:grid;width:min(260px,80vw);padding:8px;background:#101316;border:1px solid #b38b28;border-radius:10px;white-space:normal}.market .gold-mobile-menu nav a{padding:12px}.market .gold-nav .gold-actions{width:auto;display:flex}}
+@media(max-width:650px){.market .gold-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 4%}.market .gold-nav>a{width:100%;max-width:230px}.market .gold-nav .gold-actions{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1.4fr 1.2fr .8fr;gap:6px}.market .gold-nav .gold-actions a{padding:8px 4px;font-size:clamp(10px,3vw,13px);white-space:normal}}
