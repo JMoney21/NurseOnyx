@@ -1,0 +1,1 @@
+Instructor portal: /instructor. Local browser prototype, fictional data only. Student roster, scores and sessions are stored locally; clinical patient changes use nurseonyx-v3. No authentication or cross-device synchronization. Instructor events are recorded in chart entries and audit, not delivered as live messages. Scores are manual. No production build verified.
