@@ -1,1 +1,46 @@
 html,body{margin:0;padding:0}main.market{display:block;width:100%;min-width:0;min-height:100vh;margin:0;padding:0;background:#06080a;color:#f5f5f5;font-family:Arial,sans-serif;line-height:1.35;overflow:hidden}.market *{box-sizing:border-box}.market a{color:inherit;text-decoration:none}.market a:focus-visible{outline:3px solid #fff;outline-offset:4px}.market em{font-style:normal;color:#ffd21a}.market svg{width:36px;height:36px;color:#ffd21a;flex:none}.market .gold-nav{display:flex;align-items:center;justify-content:space-between;gap:2%;padding:0 2.8%;background:#050709;border-bottom:1px solid #80651c;min-height:82px}.gold-nav>a{width:26%;flex:none}.gold-nav img{width:100%;display:block}.gold-nav nav{display:flex;gap:1.6vw;align-items:center;white-space:nowrap;font-size:clamp(12px,1.05vw,17px);font-weight:600}.gold-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.market .gold-btn,.market .gold-outline{display:inline-flex;justify-content:center;align-items:center;padding:12px 20px;border-radius:11px;font-weight:800;font-size:clamp(13px,1.15vw,19px);white-space:nowrap}.market .gold-btn{background:linear-gradient(120deg,#ffda28,#ffc400);color:#080808;border:1px solid #ffe16a;box-shadow:0 0 16px #ffc40020}.market .gold-outline{border:1px solid #d8ad39;background:#080b0e;color:#fff}.market .gold-hero{position:relative;min-height:310px;padding:24px 7.5% 20px;margin:0;border:0;border-radius:0;background:linear-gradient(90deg,#080b0e 0%,#080b0e 40%,#080b0e00 66%),url('/gold-hero.webp') right center/58% 100% no-repeat,#080b0e}.gold-hero:before{content:'';position:absolute;left:-35px;top:0;width:90px;height:100%;transform:skew(-25deg);border-right:2px solid #ffc400;box-shadow:8px 0 22px #ffc40055;pointer-events:none}.gold-copy{position:relative;max-width:650px;width:53%}.gold-kicker{font-size:clamp(11px,1.1vw,18px);font-weight:700;letter-spacing:1.5px}.market h1{font-size:clamp(32px,3.25vw,58px);line-height:1.02;letter-spacing:-1.5px;margin:7px 0 12px;color:#fff}.gold-copy p{font-size:clamp(15px,1.23vw,20px);max-width:560px;margin:0 0 14px}.market .gold-features{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:0;margin:0 4.7%;position:relative;background:transparent;border:0}.gold-features a{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:96px;padding:9px 5px;border:1px solid #b38b28;border-radius:15px;background:linear-gradient(145deg,#101316,#06080a);font-size:clamp(11px,1vw,16px);line-height:1.25}.gold-features svg{margin-bottom:5px}.gold-features a:hover{border-color:#ffe05a;background:#242015}.market .gold-suite{display:grid;grid-template-columns:39% 29% 32%;align-items:center;padding:12px 4% 0;margin:0;border:0;border-radius:0;background:radial-gradient(ellipse at bottom left,#674a00 0%,transparent 40%),#06080a}.gold-suite figure{margin:0;position:relative}.gold-suite figure img{width:100%;display:block}.gold-suite figcaption{font-size:10px;color:#ddd;position:absolute;bottom:4px;left:10px}.market h2{font-size:clamp(21px,2vw,34px);line-height:1.1;margin:0 0 10px;color:#fff}.gold-suite>div{padding:10px 16px}.gold-suite ul{padding:0;margin:0;list-style:none;font-size:clamp(13px,1.18vw,19px)}.gold-suite li:before{content:'✓';color:#ffd21a;font-weight:bold;margin-right:10px}.gold-partner{border-left:2px solid #c6a12b}.gold-partner h2{display:flex;align-items:center;gap:8px}.gold-partner p{font-size:clamp(14px,1.25vw,20px);margin:0 0 14px}.market .gold-band{display:grid;grid-template-columns:repeat(4,1fr);padding:18px 5%;margin:0;border:0;border-top:2px solid #ffd21a;border-radius:0;box-shadow:0 -4px 20px #ffc40066;background:#080a0c}.gold-band>div{display:flex;align-items:center;justify-content:center;gap:14px;border-right:1px solid #d2a92c;font-size:clamp(12px,1.15vw,18px)}.gold-band>div:last-child{border:0}.gold-band strong{font-size:clamp(17px,1.65vw,27px)}.market .gold-details{padding:30px 7%;margin:0;border:0;border-bottom:1px solid #39301b;border-radius:0;background:#0d1115}.gold-details p{color:#d0d5dc}.market footer{padding:22px;text-align:center;color:#aeb6bf;font-size:13px;background:#06080a}@media(max-width:1150px){.market .gold-nav{flex-wrap:wrap;padding:8px 4%}.gold-nav nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}.gold-nav>a{width:32%}.market .gold-features{grid-template-columns:repeat(4,1fr)}.market .gold-suite{grid-template-columns:1fr 1fr}.gold-partner{grid-column:1/-1;border-left:0;border-top:1px solid #b38b28}}@media(max-width:650px){.gold-nav>a{width:60%}.gold-nav .gold-actions{width:100%}.market .gold-hero{padding:24px 5% 180px;background:linear-gradient(180deg,#080b0e 0%,#080b0e 50%,transparent 80%),url('/gold-hero.webp') bottom right/100% auto no-repeat,#080b0e}.gold-copy{width:100%}.market .gold-features{grid-template-columns:repeat(2,1fr)}.market .gold-suite{grid-template-columns:1fr}.gold-partner{grid-column:auto}.market .gold-band{grid-template-columns:1fr 1fr;gap:16px}.gold-band>div{border:0;justify-content:flex-start}.market .gold-btn,.market .gold-outline{padding:10px 12px}.gold-hero:before{display:none}}
+/* Responsive public homepage; clinical styles are untouched. */
+.market .gold-mobile-menu{display:none}
+.market img{max-width:100%;height:auto}
+.market .gold-suite>* ,.market .gold-band>div,.market .gold-features>a{min-width:0}
+.market .gold-suite li{overflow-wrap:anywhere}
+@media(max-width:900px){
+.market .gold-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 5%;min-height:0}
+.market .gold-nav>a{width:100%;max-width:290px}
+.market .gold-nav .gold-desktop-links{display:none}
+.market .gold-mobile-menu{display:block;justify-self:end;position:relative}
+.market .gold-mobile-menu summary{cursor:pointer;list-style:none;border:1px solid #b38b28;border-radius:9px;padding:12px;color:#ffd21a;font-weight:700;min-height:44px}
+.market .gold-mobile-menu summary::-webkit-details-marker{display:none}
+.market .gold-mobile-menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:20;display:grid;width:min(260px,80vw);gap:0;padding:8px;background:#101316;border:1px solid #b38b28;border-radius:10px;box-shadow:0 12px 28px #0009;white-space:normal}
+.market .gold-mobile-menu nav a{padding:12px;font-size:15px;min-height:44px}
+.market .gold-nav .gold-actions{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.market .gold-btn,.market .gold-outline{min-height:44px;white-space:normal;text-align:center}
+.market .gold-hero{padding:24px 5% 0;min-height:0;background:#080b0e;display:flex;flex-direction:column}
+.market .gold-hero:before{display:none}
+.market .gold-hero:after{content:'';display:block;width:100%;aspect-ratio: 2 / 1;margin-top:16px;background:linear-gradient(180deg,#080b0e,transparent 25%),url('/gold-hero.webp') center/cover no-repeat}
+.market .gold-copy{width:100%;max-width:none}
+.market .gold-copy p{max-width:680px;line-height:1.55}
+.market h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.8px;line-height:1.08}
+.market .gold-features{margin:16px 5%;gap:10px}
+.market .gold-suite{padding:12px 5% 24px;gap:16px}
+.market .gold-suite>div{padding:8px 0}
+.market .gold-suite figcaption{position:static;padding-top:4px}
+.market .gold-band{gap:16px;padding:20px 5%}
+.market .gold-band>div{border:0;justify-content:flex-start}
+.market .gold-details{padding:24px 5%;overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+.market .gold-nav>a{max-width:230px}
+.market .gold-copy .gold-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.market .gold-kicker{font-size:11px;letter-spacing:1px}
+.market .gold-features{grid-template-columns:repeat(2,minmax(0,1fr))}
+.market .gold-features a{font-size:13px;min-height:108px;padding:12px 6px}
+.market .gold-suite{grid-template-columns:minmax(0,1fr)}
+.market .gold-suite ul{font-size:15px;line-height:1.65}
+.market .gold-partner{padding-top:18px!important}
+.market .gold-partner .gold-btn{width:100%}
+.market .gold-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.market .gold-band svg{width:28px;height:28px}
+.market .gold-band>div{gap:8px;font-size:12px}
+.market .gold-band strong{font-size:15px}
+}
