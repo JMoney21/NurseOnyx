@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState,useCallback} from 'react';
 import './instructor.css';
+import AuthGate from './auth-gate';
 import Enterprise from './enterprise';
 import SchoolWorkspace from './school-workspace';
 import {useSchoolAdmin,SchoolAdmin,themeStyle} from '../school-admin';
@@ -12,7 +13,8 @@ const nav=['Instructor Dashboard','Classes & Cohorts','Students','Patient Scenar
 const icons=['⌂','♧','♙','▱','⚙','⌁','▥','▤','⚙'];
 const actions=['Add New Order','Change Patient Status','Adjust Vitals','Trigger Event','Send Message to Students','Reset Scenario'];
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
-export default function Instructor(){const [data,D]=useState({patients:[],audit:[]}),[meta,M]=useState({students:[],course:'NURS 210 – Med-Surg',cohort:'Fall 2026 – Clinical Lab',session:'Ready',scenario:'CHF Exacerbation',library:[],remaining:8100}),[ready,R]=useState(false),[tab,T]=useState(nav[0]),[id,I]=useState(1),[detail,B]=useState('Patient Overview'),[modal,O]=useState(''),[form,F]=useState({}),[notice,N]=useState('');
+export default function InstructorPage(){return <AuthGate><Instructor/></AuthGate>}
+function Instructor(){const [data,D]=useState({patients:[],audit:[]}),[meta,M]=useState({students:[],course:'NURS 210 – Med-Surg',cohort:'Fall 2026 – Clinical Lab',session:'Ready',scenario:'CHF Exacerbation',library:[],remaining:8100}),[ready,R]=useState(false),[tab,T]=useState(nav[0]),[id,I]=useState(1),[detail,B]=useState('Patient Overview'),[modal,O]=useState(''),[form,F]=useState({}),[notice,N]=useState('');
 const receive=useCallback(()=>{},[]);const cloud=useCloudTelemetry(receive);const admin=useSchoolAdmin(cloud.signed);const [settings,showSettings]=useState(false);const branding=admin.info?.branding||{};const [workspace,openWorkspace]=useState(false);
 useEffect(()=>{const load=()=>{try{D(loadPatientData())}catch(e){console.error('Instructor patient load',e);N('Unable to load saved patients. Default patients remain available.')}};load();const saved=read('nox-instructor',meta);M({...meta,...saved,remaining:Number.isFinite(Number(saved.remaining))?Math.max(0,Number(saved.remaining)):8100,students:Array.isArray(saved.students)?saved.students:[],library:Array.isArray(saved.library)?saved.library:[]});R(true);window.addEventListener('storage',load);window.addEventListener('focus',load);window.addEventListener('nox-telemetry',load);return()=>{window.removeEventListener('storage',load);window.removeEventListener('focus',load);window.removeEventListener('nox-telemetry',load)}},[]);
 useEffect(()=>{if(ready)try{localStorage.setItem('nox-instructor',JSON.stringify(meta))}catch(e){console.error(e);N('Browser storage unavailable; changes may not persist.')}},[meta,ready]);useEffect(()=>{if(meta.session!=='Active')return;const t=setInterval(()=>M(m=>({...m,remaining:Math.max(0,m.remaining-1),session:m.remaining<=1?'Ended':m.session})),1000);return()=>clearInterval(t)},[meta.session]);
