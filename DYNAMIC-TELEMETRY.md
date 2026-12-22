@@ -1,0 +1,1 @@
+Enable natural vital fluctuations in Instructor > Adjust Vitals. Set min/max for HR, SpO2, RR, SYS and DIA. Monitor samples every 3 seconds; cuff BP every 30 seconds (also on instructor save). Fixed mode remains available. Generated readings are display-only, local to each monitor; not charted or synchronized across devices. Simulation only.
