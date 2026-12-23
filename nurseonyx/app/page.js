@@ -1,5 +1,90 @@
-import './marketing.css';
-const features=[['monitor','Simulation EHR','Hospital-style charting'],['barcode','MAR & Medication','Scanning'],['clipboard','Flowsheets','& Multitasking'],['body','Interdisciplinary','Notes'],['flask','Lab & Imaging','CT / MRI / X-Ray'],['layers','Pump Integration','In development'],['clipboard','Nursing','Care Plans'],['cap','Study Resources','In development']];
-const paths={monitor:<><rect x="3" y="3" width="26" height="19" rx="2"/><path d="M16 22v6M9 28h14"/></>,barcode:<path d="M3 4v24M7 4v24M12 4v24M15 4v24M21 4v24M25 4v24M29 4v24"/>,clipboard:<><rect x="6" y="5" width="22" height="25" rx="2"/><rect x="12" y="2" width="10" height="6" rx="2"/><path d="m10 14 2 2 4-4m-6 11 2 2 4-4m3-6h5m-5 9h5"/></>,flask:<path d="M12 3h8m-6 0v10L4 27q-1 3 3 3h18q4 0 3-3L18 13V3M9 21h14"/>,layers:<path d="m2 10 14-8 14 8-14 8-14-8Zm0 7 14 8 14-8M2 24l14 7 14-7"/>,body:<><circle cx="16" cy="5" r="4"/><path d="M12 10h8l7 12-4 2-4-8v7l3 8h-5l-1-8-1 8h-5l3-8v-7l-4 8-4-2z"/></>,cap:<path d="m1 11 15-8 15 8-15 8L1 11Zm6 4v10q9 7 18 0V15m5-3v13"/>};
-function Icon({name}){return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>}
-export default function Home(){return <main className="market"><header className="gold-nav"><a href="/" aria-label="NurseOnyx home"><img src="/gold-brand.webp" alt="NurseOnyx Clinical Education Systems"/></a><nav className="gold-desktop-links" aria-label="Main navigation"><a href="#platform">Products ⌄</a><a href="#educators">For Nursing Programs ⌄</a><a href="#resources">Resources ⌄</a><a href="#pricing">Pricing</a><a href="#about">About ⌄</a></nav><details className="gold-mobile-menu"><summary>☰ Menu</summary><nav aria-label="Mobile navigation"><a href="#platform">Products</a><a href="#educators">For Nursing Programs</a><a href="#resources">Resources</a><a href="#pricing">Pricing</a><a href="#about">About</a></nav></details><div className="gold-actions"><a className="gold-btn" href="#contact">▶ Request a Demo</a><a className="gold-outline" href="/clinical">♙ Launch EHR</a><a className="gold-outline" href="/portal">Portal</a></div></header><section className="gold-hero"><div className="gold-copy"><div className="gold-kicker">THE COMPLETE NURSING EDUCATION PLATFORM</div><h1>Real-World Clinical<br/>Training. <em>In One Platform.</em></h1><p>A modern, hospital-style simulation EHR built for nursing education. Give your students hands-on, realistic clinical experience, from medication administration to interdisciplinary notes, all in a safe, customizable learning environment.</p><div className="gold-actions"><a className="gold-btn" href="#contact">▶ Request a Demo</a><a className="gold-outline" href="#platform">Explore the Platform</a></div></div></section><nav className="gold-features" id="platform" aria-label="Platform capabilities">{features.map(([i,t,d],n)=><a key={n} href={n===5||n===7?'#resources':'/clinical'}><Icon name={i}/><strong>{t}</strong><span>{d}</span></a>)}</nav><section className="gold-suite" id="educators"><figure><img src="/gold-preview-clean-v2.webp" alt="Concept preview of the NurseOnyx clinical interface"/><figcaption>Interface concept</figcaption></figure><div><h2><em>Complete</em> Education Suite</h2><ul>{['Realistic Patient Scenarios','Documentation & Charting','Medication & Barcode Scanning','Lab, Imaging & Results','Interdisciplinary Communication','Nursing Care Plans'].map(t=><li key={t}>{t}</li>)}</ul></div><div className="gold-partner"><h2><Icon name="cap"/> Built for Nursing Programs</h2><p>Deliver realistic clinical preparation, build student confidence, and bridge the gap from classroom to practice.</p><a className="gold-btn" href="#contact">Partner With NurseOnyx ›</a></div></section><section className="gold-band">{[['body','Student-focused','Clinical learning'],['cap','Built for','Nursing programs'],['clipboard','Interactive','Clinical scenarios'],['monitor','Simulation only','Fictional patient records']].map(([i,t,d])=><div key={t}><Icon name={i}/><span><strong>{t}</strong><br/>{d}</span></div>)}</section><section className="gold-details" id="pricing"><h2>Institutional licensing</h2><p>School licensing and onboarding are in development. Explore the current interactive demonstration.</p></section><section className="gold-details" id="resources"><h2>Resources & platform roadmap</h2><p>Physical barcode scanning is supported in the simulation workflow. Native pump interoperability and expanded study resources are in development.</p></section><section className="gold-details" id="about"><h2>Built for the next generation of nurses</h2><p>NurseOnyx is an educational simulation platform, not a clinical patient care system.</p></section><section className="gold-details" id="contact"><h2>Experience NurseOnyx</h2><p>Try the interactive demo now. Scheduled demo requests are not yet connected.</p><a className="gold-btn" href="/clinical">Launch interactive demo</a></section><footer>© {new Date().getFullYear()} NurseOnyx Clinical Education Systems · Educational simulation only.</footer></main>}
+'use client';
+
+import {useRef, useState} from 'react';
+import './onyx-home.css';
+
+const audiences = [
+  ['Students','Scan medications and document care.','Explore the EHR','/clinical'],
+  ['Instructors','Change vital signs as the scenario unfolds.','See faculty tools','#faculty']
+];
+
+function RequestForm(){
+  const [state,setState]=useState('idle');
+  async function submit(event){
+    event.preventDefault();
+    if(state==='sending') return;
+    const body=JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)));
+    setState('sending');
+    try{
+      const res=await fetch('/api/demo-request',{method:'POST',headers:{'Content-Type':'application/json'},body});
+      if(!res.ok || !(await res.json()).saved) throw Error();
+      setState('done');
+    } catch { setState('error'); }
+  }
+  if(state==='done') return <div role="status"><h2>Request received</h2><p>Thank you. Our team will follow up by email to arrange your demo.</p></div>;
+  return <form onSubmit={submit}>
+    <h2>Request a demo</h2>
+    <p>Tell us who to contact about a walkthrough for your program.</p>
+    <label>Your name<input required autoComplete="name" name="name" maxLength={100} pattern=".*\S.*"/></label>
+    <label>School or organization<input required name="school" autoComplete="organization" maxLength={160} pattern=".*\S.*"/></label>
+    <label>Work email<input required type="email" autoComplete="email" name="email" maxLength={254}/></label>
+    <input type="hidden" name="website" defaultValue=""/>
+    <button className="nxButton" disabled={state==='sending'}>{state==='sending'?'Sending…':'Send request →'}</button>
+    {state==='error' && <p role="alert">We couldn’t save your request. Check your details and try again later.</p>}
+  </form>;
+}
+
+export default function Home(){
+  const modal=useRef(null);
+  const menu=useRef(null);
+  const [panel,setPanel]=useState('');
+  function open(which){
+    menu.current.open=false;
+    setPanel(which);
+    modal.current.showModal();
+  }
+  const links=<><a href="#platform">Platform</a><a href="#faculty">For Educators</a><a href="/products">Products</a><a href="#about">About</a></>;
+  const demo=<button className="nxButton" onClick={()=>open('demo')}>Request a Demo <span aria-hidden="true">→</span></button>;
+  return <main className="nxHome">
+    <header>
+      <a href="/" className="nxLogo"><img src="/gold-brand.webp" alt="NurseOnyx Clinical Education Systems"/></a>
+      <nav>{links}</nav>
+      <a className="nxLogin" href="/portal">Portal Login</a>
+      {demo}
+      <details ref={menu}><summary aria-label="Menu">☰</summary><nav onClick={()=>menu.current.open=false}>{links}{demo}</nav></details>
+    </header>
+    <section className="nxHero">
+      <img className="nxLab" src="/onyx-lab.webp" alt="Simulation lab with a medication record, bedside monitor and barcode scanner" fetchPriority="high"/>
+      <div className="nxCopy">
+        <div className="nxTag">Nursing Simulation EHR</div>
+        <h1>Practice the shift.<br/><span>Own the bedside.</span></h1>
+        <p>Students scan medications, chart assessments, and respond to changing vital signs in one simulated patient record.</p>
+        <div className="nxActions">{demo}<button className="nxButton nxWatch" onClick={()=>open('video')}><span aria-hidden="true">▶</span> Watch Walkthrough</button></div>
+      </div>
+    </section>
+    <section id="platform">
+      <h2>One simulation. Two perspectives.</h2>
+      <div className="nxGrid">{audiences.map(([title,desc,link,url],i)=>
+        <a key={title} href={url}>
+          <div><h3>For {title}</h3><p>{desc}</p><strong>{link} →</strong></div>
+          <img src={'/onyx-'+i+'.webp'} alt=""/>
+        </a>)}</div>
+    </section>
+    <section id="faculty">
+      <div className="nxTag">For educators</div>
+      <h2>Run a shift in your simulation lab.</h2>
+      <div className="nxSteps">
+        <article><h3>01 · Assign patients</h3><p>Organize students by cohort and give each student a simulated patient assignment.</p></article>
+        <article><h3>02 · Change the vitals</h3><p>Adjust a patient’s condition and let students spot the change on the bedside monitor.</p></article>
+        <article><h3>03 · Debrief together</h3><p>Use the medication record, flowsheets, and notes to discuss what students noticed and documented.</p></article>
+      </div>{demo}
+    </section>
+    <footer id="about"><strong>About NurseOnyx</strong><p>NurseOnyx brings charting, barcode scanning, and bedside monitoring together for nursing education. For simulation with fictional patients only.</p><a href="/portal">Portal Login →</a></footer>
+    <dialog ref={modal} aria-label={panel==='video'?'Medication pass walkthrough':'Request a demo'} onClose={()=>setPanel('')} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
+      <div className={'nxPanel '+(panel==='video'?'nxMovie':'')}>
+        <button aria-label="Close" className="nxClose" onClick={()=>modal.current.close()}>×</button>
+        {panel==='video'?<video controls playsInline autoPlay src="/medication-pass.mp4"/>:panel==='demo'?<RequestForm/>:null}
+      </div>
+    </dialog>
+  </main>;
+}
