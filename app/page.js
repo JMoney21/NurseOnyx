@@ -80,10 +80,13 @@ export default function Home(){
       </div>{demo}
     </section>
     <footer id="about"><strong>About NurseOnyx</strong><p>NurseOnyx brings charting, barcode scanning, and bedside monitoring together for nursing education. For simulation with fictional patients only.</p><a href="/portal">Portal Login →</a></footer>
-    <dialog ref={modal} aria-label={panel==='video'?'Medication pass walkthrough':'Request a demo'} onClose={()=>setPanel('')} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
+    <dialog ref={modal} aria-label={panel==='video'?'NurseOnyx platform walkthrough':'Request a demo'} onClose={()=>setPanel('')} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
       <div className={'nxPanel '+(panel==='video'?'nxMovie':'')}>
         <button aria-label="Close" className="nxClose" onClick={()=>modal.current.close()}>×</button>
-        {panel==='video'?<video controls playsInline autoPlay src="/medication-pass.mp4"/>:panel==='demo'?<RequestForm/>:null}
+        {panel==='video'?<>
+          <div className="nxMovieTitle">NurseOnyx walkthrough <a href="/nurseonyx-tour.mp4" target="_blank" rel="noopener noreferrer">Open video ↗</a></div>
+          <video controls playsInline autoPlay aria-label="NurseOnyx walkthrough with captions" src="/nurseonyx-tour.mp4"/>
+        </>:panel==='demo'?<RequestForm/>:null}
       </div>
     </dialog>
   </main>;
