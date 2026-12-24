@@ -1,0 +1,283 @@
+.cn {
+  --line: #293d53;
+  --soft: #afc4dc;
+  --gold: #ffd054;
+  container-type: inline-size;
+  font:
+    14px/1.5 Arial,
+    sans-serif;
+  color: #edf5ff;
+  background: #0d1826;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  color-scheme: dark;
+}
+.cnBar,
+.cnMeta,
+.cnItem > span,
+.cnActions,
+.cnQuick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cnBar {
+  background: linear-gradient(115deg, #1c324b, #122237);
+  padding: 15px 20px;
+  border-bottom: 1px solid #37506c;
+}
+.cnBar strong {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+.cnBar span,
+.cn small,
+.cnBy,
+.cnCount {
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 400;
+}
+.cn.cn :is(button, textarea, input, select) {
+  font:
+    600 13px/1.4 Arial,
+    sans-serif;
+  background: #182c43;
+  color: #edf4ff;
+  border: 1px solid #3a536e;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+.cn.cn :is(input, textarea, select) {
+  display: block;
+  background: #0a1522;
+  width: 100%;
+  font-weight: 400;
+  margin: 0 0 10px;
+}
+.cn.cn button.cnGold {
+  background: linear-gradient(#ffdc71, #f2b822);
+  color: #14202c;
+  border-color: #ffd869;
+  margin-left: auto;
+}
+.cnGrid {
+  display: grid;
+  grid-template-columns: clamp(240px, 26cqw, 335px) minmax(0, 1fr);
+}
+.cnNav,
+.cnReader {
+  min-width: 0;
+  max-height: 78vh;
+  overflow: auto;
+  scrollbar-color: #415b76 #122134;
+  padding: 16px;
+}
+.cnNav {
+  background: #101e30;
+  border-right: 1px solid var(--line);
+}
+.cnCount {
+  margin: 14px 0 10px;
+}
+.cn.cn button.cnItem {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 0 0 9px;
+  padding: 13px;
+  border-color: #2a435e;
+  background: #122438;
+}
+.cnItem > span,
+.cnMeta {
+  justify-content: space-between;
+}
+.cnItem > span {
+  color: #9dcfff;
+  font-size: 12px;
+}
+.cnItem > b,
+.cnItem small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.cnItem > b {
+  font-size: 15px;
+  margin: 6px 0;
+}
+.cnItem small {
+  font-size: 12px;
+}
+.cn.cn button.cnItem[aria-pressed="true"] {
+  border-color: #c49833;
+  box-shadow: inset 3px 0 #ffcf47;
+  background: #23334a;
+}
+.cn.cn button:hover {
+  filter: brightness(1.22);
+  border-color: #aacdea;
+}
+.cnReader {
+  padding: 24px 30px;
+  overflow-wrap: anywhere;
+}
+.cnReader h2,
+.cnReader h3 {
+  margin: 4px 0;
+  color: white;
+  font: 700 25px/1.25 Arial;
+  letter-spacing: -0.6px;
+}
+.cnMeta > span {
+  background: #113e38;
+  color: #83e9cc;
+  padding: 3px 12px;
+  font-weight: 600;
+  border-radius: 16px;
+  font-size: 12px;
+}
+.cnMeta small {
+  color: #9bc7fa;
+  font-weight: 600;
+}
+.cnBy {
+  padding-bottom: 17px;
+  border-bottom: 1px solid var(--line);
+}
+.cnBody {
+  font-size: 15px;
+  line-height: 1.55;
+  color: #dce7f6;
+  white-space: pre-wrap;
+}
+.cnBody h4 {
+  font-size: 15px;
+  margin: 17px 0 4px;
+  color: #fff;
+}
+.cnBody p {
+  margin: 4px 0 8px;
+}
+.cnStudy {
+  background: #162b40;
+  border: 1px solid #314b68;
+  border-radius: 8px;
+  margin: 7px 0;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+.cnStudy summary {
+  cursor: pointer;
+  color: #acdaff;
+  font-weight: bold;
+}
+.cnStudy summary span {
+  float: right;
+  font-weight: 400;
+  font-size: 12px;
+  color: #b7cbe2;
+}
+.cnStudy summary::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.cnStudy p {
+  margin-top: 10px;
+}
+.cnPlan,
+.cnTalk {
+  padding: 1px 15px 4px;
+  border-left: 3px solid #6dbfff;
+  background: #14283d;
+  margin: 16px 0;
+  border-radius: 0 8px 8px 0;
+}
+.cnPlan {
+  border-color: #ffcf47;
+  background: #29271f;
+}
+.cnBody .cnPlan h4,
+.cnBody .cnTalk h4 {
+  margin-top: 10px;
+  color: #ffda73;
+}
+.cnBody .cnTalk h4 {
+  color: #a1d4ff;
+}
+.cnEdit label {
+  display: block;
+  margin: 15px 0;
+}
+.cnEdit label select {
+  margin-top: 6px !important;
+}
+.cnQuick {
+  gap: 6px;
+}
+.cn.cn .cnQuick button {
+  color: #a9d9ff;
+  padding: 6px 10px;
+}
+.cn.cn textarea {
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 270px;
+  resize: vertical;
+}
+.cnActions {
+  padding: 15px 0;
+}
+.cnBack {
+  display: none;
+}
+@container (max-width:710px) {
+  .cnGrid {
+    display: block;
+  }
+  .cnBar,
+  .cnReader {
+    padding: 12px;
+  }
+  .cnBar strong {
+    font-size: 18px;
+  }
+  .cnBar span {
+    order: 3;
+  }
+  .cn[data-reader="false"] .cnReader,
+  .cn[data-reader="true"] .cnNav {
+    display: none;
+  }
+  .cn.cn button.cnBack {
+    display: block;
+    margin-bottom: 14px;
+  }
+  .cnReader h2 {
+    font-size: 21px;
+  }
+  .cnStudy summary span {
+    float: none;
+    display: block;
+  }
+  .cnReader,
+  .cnNav {
+    max-height: none;
+  }
+  .cnItem > span {
+    flex-wrap: nowrap;
+  }
+  .cn.cn button.cnGold {
+    font-size: 12px;
+  }
+  .cnActions {
+    gap: 5px;
+  }
+}
+.cnMeta[data-status="Draft"]>span{color:#ffda79;background:#44351c}

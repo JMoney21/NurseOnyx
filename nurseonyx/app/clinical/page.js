@@ -2,7 +2,8 @@
 import '../style.css';
 import {CarePlans} from '../careplans';
 import {useState,useEffect} from 'react';
-import {Notes} from '../charting';
+import {Notes} from '../clinical-notes';
+import {caseView} from '../case-rounds';
 import {Flows} from '../shift-sheet';
 import {Messages} from '../messages';
 import {Brain} from '../brain';
@@ -39,13 +40,14 @@ return <><header className="clinical-header"><div className="official-brand"><im
 {tab==='Messages'&&<Messages key={p.id+role} p={p} update={update} role={role}/>}
 {tab==='I&O'&&<IO key={p.id} p={p} update={update}/>}
 {tab==='LDA / Avatar'&&<LDA key={p.id} p={p} update={update}/>}
-{tab==='Nursing Notes'&&<><Notes key={p.id} p={p} update={update} role={role}/>{role==='Instructor'&&<ProviderNotes key={p.id} p={{...p,providerNotes:[]}} update={update} role={role}/>}</>}
+{tab==='Nursing Notes'&&<><Notes key={p.id} saving={saving} p={caseView(p)} update={update} role={role}/>{role==='Instructor'&&<ProviderNotes key={p.id} p={{...p,providerNotes:[]}} update={update} role={role}/>}</>}
 {tab==='MAR'&&<MAR onScan={scans.record} key={p.id} p={p} update={update} shift={shift} H={H} targetHour={targetHour}/>}
 {tab==='Orders'&&<Orders key={p.id+role} p={p} update={update} role={role}/>}
 {tab==='Care Plans'&&<CarePlans key={p.id+role} p={p} update={update} role={role}/>}
-{tab==='Results'&&<Results key={p.id} p={p} update={update} role={role}/>}
+{tab==='Results'&&<Results key={p.id} p={caseView(p)} update={update} role={role}/>}
 {tab==='Instructor'&&role!=='Instructor'&&<section>Switch to Instructor in the top bar to access simulation controls.</section>}
 {tab==='Instructor'&&role==='Instructor'&&<><p>Local demonstration controls · selected patient: {p.name}</p><div className="grid"><section><h3>Change vital signs</h3><form onSubmit={e=>{e.preventDefault();update(x=>({...x,vitals:{...x.vitals,...form}}),'Instructor changed vitals');F({})}}>{Object.keys(p.vitals).map(k=>input(k,p.vitals[k]))}<button>Publish vitals</button></form></section><section><h3>Release lab</h3><form onSubmit={e=>{e.preventDefault();update(x=>({...x,labs:[...x.labs,{test:form.Test,value:form.Result,flag:form.Flag}]}),'Released lab');F({})}}>{['Test','Result','Flag'].map(k=>input(k))}<button>Release</button></form><h3>New order</h3><form onSubmit={e=>{e.preventDefault();update(x=>({...x,orders:[...x.orders,{text:form.Order,type:'Nursing'}]}),'Released order');F({})}}>{input('Order')}<button>Release order</button></form></section><section><h3>Schedule medication</h3><form onSubmit={e=>{e.preventDefault();update(x=>({...x,orders:[...x.orders,{text:form.Medication+' '+form.Dose+' '+form.Route+' '+form.Time,type:'Medication'}],meds:[...x.meds,{name:form.Medication,dose:form.Dose,route:form.Route,time:form.Time,barcode:form.Barcode,status:'Due'}]}),'Scheduled medication');F({})}}>{['Medication','Dose','Route','Time','Barcode'].map(k=>input(k))}<button>Schedule</button></form></section><section><h3>Scenario controls</h3><button onClick={()=>update(x=>({...x,vitals:{...x.vitals,SpO2:'84',HR:'122',RR:'32'}}),'Triggered respiratory deterioration')}>Trigger deterioration</button><button onClick={()=>{if(confirm('Reset all simulation data?')){S(seed.map(hydrateHistory));A([]);M('Simulation reset')}}}>Reset simulation</button><button onClick={()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({patients,audit},null,2)],{type:'application/json'}));a.download='simulation-export.json';a.click();URL.revokeObjectURL(a.href)}}>Export session</button></section></div><h3>Activity log</h3>{audit.map((x,i)=><p key={i}>{new Date(x.time).toLocaleString()} · {x.role} · {x.patient} · {x.action}</p>)}</>}
 </article></main><footer>NurseOnyx Clinical · Educational simulation only · Not for real patient care</footer></>}
+
 
 
