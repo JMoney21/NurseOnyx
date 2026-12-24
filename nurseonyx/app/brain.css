@@ -1,0 +1,346 @@
+.nxBrain {
+  --line: #293b50;
+  --soft: #a8bbd1;
+  --gold: #ffd052;
+  --panel: #101c2b;
+  container-type: inline-size;
+  background: #0c1521;
+  color: #f4f8ff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  font:
+    14px/1.35 Arial,
+    sans-serif;
+}
+.nxBrain [data-tone="late"] {
+  --tone: #ff9396;
+  --bg: #3b202b;
+}
+.nxBrain [data-tone="now"] {
+  --tone: var(--gold);
+  --bg: #3c311a;
+}
+.nxBrain [data-tone="next"] {
+  --tone: #aed1f9;
+  --bg: #1a3049;
+}
+.nxBrain [data-tone="done"] {
+  --tone: #64e6bc;
+  --bg: #113831;
+}
+.nxBrain [data-tone="exception"] {
+  --tone: #dfb4ff;
+  --bg: #352445;
+}
+.nxBrain.nxBrain :is(button, select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #344961;
+  background: #152437;
+  color: #e8f2fe;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font:
+    600 13px/1.3 Arial,
+    sans-serif;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.nxBrain svg {
+  flex: none;
+}
+.nbTop,
+.nbControls,
+.nbTop > div,
+.nbControls label,
+.nbTools,
+.nbTitle,
+.nbTask > span,
+.nbActions,
+.nbTop strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nbTop {
+  justify-content: space-between;
+  padding: 17px 18px;
+  background: linear-gradient(115deg, #14263a, #101a28);
+}
+.nbTop strong {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+.nbTop strong svg {
+  color: var(--gold);
+  width: 22px;
+  height: 22px;
+}
+.nbTop span,
+.nbTitle span,
+.nxBrain .nbControls label,
+.nxBrain small,
+.nbEmpty {
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nxBrain .nbControls label select {
+  color: var(--gold);
+  border-color: #816837;
+}
+.nbTotals {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  padding: 14px 16px 4px;
+}
+.nxBrain .nbTotals button,
+.nxBrain .nbSlot button,
+.nxBrain .nbTask em {
+  background: var(--bg);
+  color: var(--tone);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+.nbTotals b {
+  margin-left: auto;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.nbTools {
+  padding: 10px 16px 14px;
+  gap: 7px;
+}
+.nxBrain .nbTools button {
+  padding: 7px 9px;
+  background: transparent;
+  color: #9eb1c9;
+}
+.nxBrain .nbTools button[aria-pressed="true"] {
+  background: #1a3049;
+  color: #deefff;
+  border-color: #436381;
+}
+.nxBrain .nbTools button[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+.nxBrain .nbTools button:last-child {
+  margin-left: auto;
+  color: var(--gold);
+}
+.nbGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(168px, 19cqw, 235px) repeat(
+      12,
+      minmax(65px, 1fr)
+    );
+  overflow: auto;
+  max-height: 55vh;
+  border-block: 1px solid var(--line);
+  scrollbar-color: #465e79 #101b28;
+}
+.nbRow {
+  display: contents;
+}
+.nbTime,
+.nbCorner {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #17263a;
+  color: #bacde1;
+  text-align: center;
+  padding: 11px 2px;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+.nbGrid .nbTime[data-now="true"] {
+  background: var(--gold);
+  color: #101928;
+}
+.nxBrain .nbGrid .nbPerson,
+.nbCorner {
+  position: sticky;
+  left: 0;
+  background: #132235;
+  z-index: 1;
+  text-align: left;
+  justify-content: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 9px 14px;
+  overflow-wrap: anywhere;
+}
+.nbCorner {
+  z-index: 3;
+  background: #17263a;
+}
+.nbPerson span {
+  color: #8ec6ff;
+  font-size: 12px;
+}
+.nbPerson b,
+.nbTask b {
+  font-size: 15px;
+}
+.nxBrain small {
+  display: block;
+  font-size: 12px;
+}
+.nbSlot {
+  padding: 6px 4px;
+  display: grid;
+  place-items: stretch;
+  border-right: 1px solid #1b2b3e;
+  border-bottom: 1px solid var(--line);
+  min-height: 75px;
+}
+.nbSlot > span {
+  place-self: center;
+  color: #506780;
+}
+.nbSlot[data-now="true"] {
+  background: #f7b81b0b;
+  box-shadow:
+    inset 1px 0 #997526,
+    inset -1px 0 #997526;
+}
+.nxBrain .nbSlot button {
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 0;
+}
+.nbSlot button :is(b, span) {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  font-size: 17px;
+}
+.nbSlot span svg {
+  width: 13px;
+  height: 13px;
+}
+.nxBrain.nxBrain button:hover {
+  filter: brightness(1.24);
+  border-color: #9db4ce;
+}
+.nxBrain.nxBrain
+  button:is(:focus-visible, [aria-pressed="true"]:not(.nbTools button)) {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.nbQueue {
+  padding: 0 16px 8px;
+}
+.nbTitle {
+  padding: 16px 0;
+  font-size: 16px;
+}
+.nbTitle button {
+  margin-left: auto !important;
+}
+.nbTask {
+  display: grid;
+  grid-template-columns: 82px minmax(130px, 1fr) auto minmax(180px, auto);
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.nbTask > span {
+  color: var(--tone);
+  font-weight: bold;
+  flex-wrap: nowrap;
+}
+.nxBrain .nbTask em {
+  padding: 4px 9px;
+  border-radius: 16px;
+  font: 600 12px Arial;
+}
+.nbActions {
+  justify-content: flex-end;
+}
+.nbEmpty {
+  padding: 8px 0 16px;
+}
+@container (max-width:850px) {
+  .nxBrain .nbTotals button {
+    flex-direction: column;
+    gap: 1px;
+    font-size: 12px;
+    padding: 6px 0;
+  }
+  .nbTotals svg {
+    display: none;
+  }
+  .nbTotals b {
+    margin: 0;
+  }
+  .nbTask {
+    grid-template-columns: 72px 1fr auto;
+  }
+  .nbActions {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width:525px) {
+  .nbTotals {
+    gap: 4px;
+    padding: 10px 6px 0;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .nbGrid {
+    grid-template-columns: 128px repeat(12, 62px);
+  }
+  .nxBrain .nbGrid .nbPerson,
+  .nbCorner {
+    padding: 8px;
+  }
+  .nbTools,
+  .nbTop,
+  .nbQueue {
+    padding: 10px;
+  }
+  .nbControls {
+    gap: 8px;
+  }
+  .nbTask {
+    gap: 6px;
+  }
+  .nbTask b,
+  .nbPerson b {
+    font-size: 13px;
+  }
+  .nbTitle button {
+    margin-left: 0 !important;
+  }
+  .nbTask > div {
+    overflow-wrap: anywhere;
+  }
+  .nbTools {
+    gap: 4px;
+  }
+  .nxBrain .nbTools button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .nbActions {
+    justify-content: flex-start;
+  }
+}
+.nxBrain [data-tone="grid"] {
+  --tone: #d6e5fa;
+  --bg: #203044;
+}
