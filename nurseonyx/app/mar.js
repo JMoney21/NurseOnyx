@@ -89,7 +89,7 @@ function Exception({ p, update, index }) {
     </>
   );
 }
-export function Scan({ p, update, compact = false }) {
+export function Scan({ p, update, onScan, compact = false }) {
   const live = useLiveMinute();
   const now = live ?? 0;
   const [code, C] = useState(""),
@@ -122,8 +122,10 @@ export function Scan({ p, update, compact = false }) {
       V(value === mrn);
       Q([]);
       D({});
-      if (value !== mrn) warn("Wrong patient — scanning blocked");
-      else A({ message: "Patient verified — " + p.name });
+      if (value !== mrn) {
+        if (/^SIM-\d{1,12}$/.test(value)) onScan?.(p.id, "patient", value);
+        warn("Wrong patient — scanning blocked");
+      } else A({ message: "Patient verified — " + p.name });
       return;
     }
     if (!verified) {
@@ -138,7 +140,13 @@ export function Scan({ p, update, compact = false }) {
       (r) => r.m.barcode === value && pending(r),
     );
     if (!matches.length) {
-      warn("No active pending order matches this barcode");
+      if (
+        !rows.some((r) => r.m.barcode === value) &&
+        /^(SIM-MED-[A-Za-z0-9_-]{1,48}|[0-9]{4,32})$/.test(value)
+      ) {
+        onScan?.(p.id, "medication", value);
+        warn("Wrong medication — no matching order");
+      } else warn("No active pending order matches this barcode");
       return;
     }
     const sorted = matches.sort(
@@ -167,6 +175,7 @@ export function Scan({ p, update, compact = false }) {
       );
       return;
     }
+    onScan?.(p.id, "matched", value);
     Q((q) => [...q, r.i]);
     A({
       message:
@@ -596,7 +605,7 @@ function History({ orders, choose }) {
     </div>
   );
 }
-export function MAR({ p, update, shift, H, targetHour }) {
+export function MAR({ p, update, shift, H, targetHour, onScan }) {
   const [filter, F] = useState("All"),
     [query, Q] = useState(""),
     [expanded, E] = useState(null),
@@ -686,7 +695,7 @@ export function MAR({ p, update, shift, H, targetHour }) {
         <span>SIM-{10024 + p.id}</span>
         <strong>Allergies · {p.allergy || "Not recorded"}</strong>
       </div>
-      <Scan key={p.id} p={p} update={update} compact />
+      <Scan onScan={onScan} key={p.id} p={p} update={update} compact />
       <div className="mxFilters">
         {categories.map((c, i) => (
           <button

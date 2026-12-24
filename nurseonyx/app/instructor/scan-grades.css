@@ -1,0 +1,240 @@
+.sgBoard {
+  background: #0d1928;
+  border: 1px solid #324357;
+  border-radius: 14px;
+  padding: 18px;
+  color: #e4ecf8;
+  font:
+    14px Arial,
+    sans-serif;
+  min-width: 0;
+  container-type: inline-size;
+}
+.sgTools,
+.sgBrand,
+.sgHero,
+.sgLine,
+.sgIdentity,
+.sgNumbers,
+.sgRoster button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sgTools {
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.sgTools strong {
+  font-size: 20px;
+  margin-right: auto;
+}
+.sgBoard .sgTools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #bdcee0;
+  flex-wrap: wrap;
+}
+.sgBoard.sgBoard button,
+.sgBoard.sgBoard input {
+  padding: 10px 13px;
+  border-radius: 7px;
+  background: #16273a;
+  color: #e9f2ff;
+  border: 1px solid #36506b;
+  font: 600 14px Arial;
+  cursor: pointer;
+  color-scheme: dark;
+}
+.sgBoard.sgBoard .sgPrint {
+  background: #ffcf42;
+  color: #101b27;
+}
+.sgLayout {
+  display: grid;
+  grid-template-columns: minmax(190px, 24%) minmax(0, 1fr);
+  gap: 16px;
+}
+.sgBoard .sgRoster button {
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+}
+.sgRoster small,
+.sgSheet small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+.sgRoster small {
+  color: #bacade;
+  margin-top: 5px;
+}
+.sgBoard .sgRoster button[aria-pressed="true"] {
+  border-color: #ffcf42;
+  background: #233549;
+}
+.sgRoster b {
+  color: #ffd05a;
+}
+.sgSheet.sgSheet,
+.sgSheet * {
+  box-sizing: border-box;
+}
+.sgSheet.sgSheet {
+  background: white;
+  color: #162d44;
+  padding: 28px;
+  border-radius: 10px;
+  font:
+    14px/1.45 Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.sgSheet .sgBrand {
+  border-bottom: 3px solid #e6b32a;
+  padding-bottom: 9px;
+  letter-spacing: 1.5px;
+  font-size: 11px;
+}
+.sgBrand b {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.sgBrand span {
+  color: #986800;
+}
+.sgSheet .sgHero {
+  margin: 20px 0;
+}
+.sgHero b {
+  font-size: 36px;
+}
+.sgSheet.sgSheet h2,
+.sgSheet.sgSheet h3 {
+  color: #102840;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  letter-spacing: normal;
+  font: 700 24px/1.3 Arial;
+}
+.sgSheet.sgSheet h3 {
+  font-size: 16px;
+  margin: 22px 0 9px;
+}
+.sgIdentity {
+  justify-content: flex-start;
+  gap: 10%;
+  flex-wrap: wrap;
+}
+.sgSheet small {
+  color: #52667a;
+}
+.sgNumbers {
+  border-block: 1px solid #b6c7d6;
+  margin-top: 18px;
+  padding: 12px 0;
+  font-size: 12px;
+}
+.sgNumbers b {
+  display: block;
+  font-size: 22px;
+}
+.sgSheet.sgSheet table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  table-layout: auto;
+  min-width: 0;
+}
+.sgSheet.sgSheet table :is(th, td) {
+  background: white;
+  color: #162d44;
+  white-space: normal;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #cddae6;
+  padding: 8px 4px;
+  font-size: 12px;
+}
+.sgSheet.sgSheet table th {
+  background: #eaf1f7;
+  font-weight: bold;
+  position: static;
+}
+.sgSheet.sgSheet p,
+.sgEnd {
+  font: 13px/1.5 Arial;
+  color: #445c72;
+  margin: 12px 0;
+}
+.sgSign > div:not(.sgLine) {
+  border-bottom: 1px solid #a7b8c9;
+  height: 29px;
+}
+.sgLine {
+  margin: 46px 0 24px;
+  font-size: 12px;
+}
+.sgLine span {
+  border-top: 1px solid #8093a4;
+  padding-top: 5px;
+  width: 55%;
+}
+.sgLine span + span {
+  width: 30%;
+}
+.sgSheet .sgEnd {
+  font-size: 11px;
+}
+.sgPaper {
+  display: none;
+}
+@container (max-width:930px) {
+  .sgLayout {
+    display: block;
+    overflow: auto;
+  }
+  .sgRoster {
+    margin-bottom: 15px;
+  }
+  .sgLayout .sgSheet {
+    min-width: 615px;
+  }
+}
+@media print {
+  body:has(> .sgPaper) > :not(.sgPaper) {
+    display: none !important;
+  }
+  body:has(> .sgPaper) {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color-scheme: light;
+  }
+  .sgPaper {
+    display: block !important;
+  }
+  .sgPaper .sgSheet {
+    padding: 0;
+    font-size: 10pt;
+  }
+  .sgPaper tr,
+  .sgSign,
+  .sgHero,
+  .sgIdentity,
+  .sgNumbers {
+    break-inside: avoid;
+  }
+  .sgPaper thead {
+    display: table-header-group;
+  }
+  .sgPaper h3 {
+    break-after: avoid;
+  }
+}
