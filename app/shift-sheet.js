@@ -19,6 +19,11 @@ const groups = {
       "Room air|Nasal cannula|Simple mask|Venturi mask|Nonrebreather|High flow|BiPAP|CPAP",
     "Oxygen flow (L/min)": "#",
   },
+  "Glucose monitoring": {
+    "Bedside glucose (mg/dL)": "#",
+    Timing: "Before breakfast|Before lunch|Before dinner|Bedtime|Other",
+    "Follow-up / provider notification": "#",
+  },
   Neurological: {
     "Level of consciousness": "Alert|Lethargic|Obtunded|Stuporous|Unresponsive",
     Orientation: "*Person|Place|Time|Situation|Unable to assess",
@@ -380,8 +385,9 @@ export function Flows({ p, role, update, go, targetHour = 7, onScan, saving }) {
     box.current.scrollTop = 0;
   }
   const reusable = (g) =>
-    !["Hourly rounding", "Intake and output"].includes(g) &&
-    !g.startsWith("Johns Hopkins");
+    !["Hourly rounding", "Intake and output", "Glucose monitoring"].includes(
+      g,
+    ) && !g.startsWith("Johns Hopkins");
   function store() {
     const x = {};
     for (const a of cats.filter(reusable))

@@ -1,0 +1,361 @@
+.ox {
+  --line: #304359;
+  --soft: #afc4dc;
+  --gold: #ffd256;
+  container-type: inline-size;
+  color: #eef5ff;
+  background: #0c1624;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  font:
+    14px/1.45 Arial,
+    sans-serif;
+  color-scheme: dark;
+}
+.oxHead,
+.oxSearch,
+.oxActions,
+.oxTimes,
+.oxStats button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ox.ox :is(input, button, textarea, select) {
+  font:
+    600 13px/1.4 Arial,
+    sans-serif;
+  background: #182b42;
+  border: 1px solid #385372;
+  border-radius: 8px;
+  color: #edf4ff;
+  padding: 9px 12px;
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.ox.ox :is(input, textarea, select) {
+  background: #0a1422;
+  font-weight: 400;
+}
+.oxHead {
+  background: linear-gradient(112deg, #1c344d, #0f1b2d);
+  padding: 16px 18px;
+  gap: 17px;
+}
+.oxHead strong {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+}
+.oxHead span {
+  color: #d6e6f9;
+}
+.oxHead .oxAllergy {
+  background: #422632;
+  color: #ffb7b6;
+  padding: 5px 10px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+.ox.ox .oxGold {
+  background: linear-gradient(#ffdc6b, #efb629);
+  color: #121b26;
+  border-color: #ffdc75;
+}
+.oxHead .oxGold {
+  margin-left: auto !important;
+}
+.oxStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 16px 16px 0;
+}
+.ox.ox .oxStats button {
+  justify-content: space-between;
+  color: #c6defb;
+  background: #16293f;
+}
+.oxStats b {
+  font-size: 21px;
+}
+.ox.ox .oxStats button:nth-child(3) {
+  color: #ffdb83;
+  background: #382e1c;
+  border-color: #635132;
+}
+.ox.ox .oxStats button:nth-child(4) {
+  background: #2c2341;
+  border-color: #544175;
+  color: #e4c5ff;
+}
+.oxStats button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.ox.ox button:not(:disabled):hover {
+  filter: brightness(1.23);
+  border-color: #a9d1ff;
+}
+.oxSearch {
+  padding: 14px 16px;
+}
+.oxSearch input {
+  flex: 1 1 230px;
+}
+.oxGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(305px, 1fr);
+  border-top: 1px solid var(--line);
+}
+.oxList {
+  max-height: clamp(460px, 63vh, 750px);
+  overflow: auto;
+  scrollbar-color: #415d78 #101d2e;
+}
+.ox.ox button.oxRow {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) 26% 55px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: #101e2e;
+  text-align: left;
+  line-height: 1.45;
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+.ox.ox .oxRow[aria-pressed="true"] {
+  background: #1c334c;
+  box-shadow: inset 4px 0 var(--gold);
+}
+.oxRow i {
+  display: block;
+  text-align: center;
+  padding: 10px 0;
+  color: #a7d4ff;
+  background: #193752;
+  font: 700 11px Arial;
+  border-radius: 9px;
+}
+.oxRow[data-type="Wound care"] i {
+  color: #6be6d0;
+  background: #123f40;
+}
+.oxRow[data-type="Diet"] i,
+.oxRow[data-type="Activity"] i {
+  background: #243e2f;
+  color: #a8e3ae;
+}
+.oxRow[data-type="Respiratory"] i,
+.oxRow[data-type="Medication"] i {
+  background: #35294c;
+  color: #d5baff;
+}
+.oxRow b,
+.oxLibrary b {
+  font-size: 15px;
+}
+.ox small,
+.oxFoot {
+  display: block;
+  color: var(--soft);
+  font:
+    12px/1.5 Arial,
+    sans-serif;
+  margin-top: 3px;
+}
+.oxRow em {
+  font: 12px Arial;
+  color: var(--gold);
+  text-align: right;
+}
+.oxDetail {
+  background: linear-gradient(#162a40, #101d2d);
+  padding: 23px;
+  border-left: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.oxMeta,
+.oxDetail h4 {
+  font: 700 11px Arial;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #9bcaff;
+}
+.oxDetail h4 {
+  margin: 20px 0 7px;
+}
+.oxDetail h2 {
+  font-size: 22px;
+  line-height: 1.24;
+  margin: 9px 0 14px;
+  color: #f3f8ff;
+}
+.oxSite,
+.oxDoc,
+.oxSummary {
+  padding: 12px 14px;
+  background: #0e1c2e;
+  border: 1px solid #2f4963;
+  border-radius: 9px;
+}
+.oxSite b {
+  color: #77e6d1;
+}
+.oxTimes {
+  margin-top: 9px;
+  gap: 6px;
+}
+.oxTimes span {
+  color: #b7dfff;
+  background: #1f3c59;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-weight: 600;
+}
+.oxDetail p,
+.oxSummary p {
+  color: #d5e3f3;
+  line-height: 1.6;
+  margin: 8px 0 16px;
+  white-space: pre-line;
+}
+.oxDoc {
+  font-size: 13px;
+  color: #a8d7f9;
+}
+.oxBy {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  margin-top: 15px;
+}
+.oxDetail button {
+  width: 100%;
+}
+.oxFoot,
+.oxEmpty {
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+}
+.oxLibrary,
+.oxFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(226px, 100%), 1fr));
+  gap: 9px;
+}
+.oxLibrary {
+  max-height: 54vh;
+  overflow: auto;
+  padding: 0 16px;
+}
+.oxLibrary button {
+  text-align: left;
+}
+.oxActions {
+  margin: 16px;
+}
+.ox.ox form.oxForm {
+  padding: 0 16px;
+  background: none;
+}
+.oxForm fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.oxForm label {
+  display: block;
+  font-weight: 600;
+  text-align: left;
+}
+.ox.ox .oxForm :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  width: 100%;
+  margin: 6px 0 8px;
+}
+.oxForm [role="alert"],
+.ox [role="alert"] {
+  color: #ff9c9e;
+}
+@container (max-width:825px) {
+  .oxGrid {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .oxDetail {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 16px;
+  }
+  .oxList {
+    max-height: 340px;
+  }
+  .oxHead {
+    gap: 9px;
+  }
+  .oxStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .oxStats button {
+    gap: 4px;
+  }
+  .ox.ox button.oxRow {
+    grid-template-columns: 38px minmax(0, 1fr) 28%;
+    gap: 7px;
+    padding: 10px;
+  }
+  .oxRow em {
+    grid-column: 2;
+    text-align: left;
+  }
+  .oxSearch {
+    padding: 11px;
+  }
+  .oxSearch input {
+    flex-basis: 100%;
+  }
+  .oxDetail h4 {
+    margin-top: 14px;
+  }
+}
+@container (max-width:490px) {
+  .oxStats {
+    padding: 9px;
+    gap: 6px;
+  }
+  .ox.ox .oxStats button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .oxStats b {
+    font-size: 17px;
+  }
+  .oxHead {
+    padding: 12px;
+  }
+  .oxHead .oxAllergy {
+    font-size: 11px;
+  }
+  .ox.ox .oxSearch select {
+    flex: 1;
+  }
+  .oxRow b {
+    font-size: 14px;
+  }
+  .oxHead strong {
+    font-size: 19px;
+  }
+  .ox.ox .oxDetail p {
+    font-size: 13px;
+  }
+  .oxDetail h2 {
+    font-size: 19px;
+  }
+}

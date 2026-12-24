@@ -48,7 +48,7 @@ function schedule(p) {
       : /lab/i.test(t.name)
         ? "Labs"
         : "To do",
-    time: fmt(t.hour),
+    time: t.time || fmt(t.hour),
   }));
   for (const m of p.meds || []) {
     const match = String(m.time).match(/^(\d{1,2}):?([0-5]\d)$/);
@@ -358,6 +358,14 @@ export function Brain({ patients, shift, H, open, complete }) {
                 {t.status && t.status !== "Due" ? t.status : states[t.state]}
               </em>
               <div className="nbActions">
+                {!target &&
+                  /wound|incision|dressing|blood glucose|respiratory check|skin integrity/i.test(
+                    t.name,
+                  ) && (
+                    <button onClick={() => open(t.p.id, "Flowsheets", t.hour)}>
+                      Open Flowsheets <Icon name="next" />
+                    </button>
+                  )}
                 {target && (
                   <button onClick={() => open(t.p.id, target, t.hour)}>
                     Open {target} <Icon name="next" />
@@ -366,7 +374,11 @@ export function Brain({ patients, shift, H, open, complete }) {
                 {!t.done &&
                   !t.exception &&
                   (!target || t.name === "Assessment") && (
-                    <button onClick={() => complete(t.p.id, t.name, t.hour)}>
+                    <button
+                      onClick={() =>
+                        complete(t.p.id, t.name, t.hour, t.orderId)
+                      }
+                    >
                       {target
                         ? "Attest assessment complete"
                         : "Document complete"}
