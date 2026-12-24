@@ -5,6 +5,7 @@ import { AvatarMini } from "./sidepanels";
 import { Messages } from "./messages";
 import { Scan } from "./mar";
 import "./shift-sheet.css";
+import { guideFor, ScoreGuide } from "./score-guide";
 const groups = {
   "Vital signs": {
     BP: "#",
@@ -318,6 +319,7 @@ export function Flows({ p, role, update, go, targetHour = 7, onScan, saving }) {
   const [g, k, h] = focus || [],
     cur = focus && get(g, k, h),
     spec = focus && groups[g][k],
+    guide = focus && guideFor(g, k),
     sel = focus && idOf(g, k, h),
     row = rows.findIndex(([a, b]) => a === g && b === k);
   function edit(g, k, h) {
@@ -348,6 +350,7 @@ export function Flows({ p, role, update, go, targetHour = 7, onScan, saving }) {
     if (panel) {
       if (!dialog.current.open) dialog.current.showModal();
       if (panel === "Finding") {
+        dialog.current.scrollTop = 0;
         field.current?.focus();
         if (spec === "#") field.current?.select();
       }
@@ -711,7 +714,15 @@ export function Flows({ p, role, update, go, targetHour = 7, onScan, saving }) {
                 {g} · {stamp(h).replace("T", " ")}{" "}
                 {units[k] && " · " + units[k]}
               </div>
-              {spec === "#" ? (
+              {guide && (
+                <ScoreGuide
+                  guide={guide}
+                  spec={spec}
+                  value={cur.v}
+                  choose={(v) => set({ v })}
+                />
+              )}
+              {guide?.options ? null : spec === "#" ? (
                 <input
                   aria-label="Finding"
                   ref={field}
