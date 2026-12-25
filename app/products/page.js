@@ -224,6 +224,7 @@ function Featured() {
         <div className="nxPrice">
           <b>$49</b> / year　·　Planned price
         </div>
+        <a className="nxAll" href="/learn">Learning portal · Sign in or register</a><br />
         <a href="#catalog" className="nxAll">
           Browse all products ↓
         </a>
