@@ -333,7 +333,7 @@ export function Brain({ patients, shift, H, open, complete }) {
           </div>
         )}
         {visible.map((t, i) => {
-          const target = {
+          const target = t.destination || {
             Meds: "MAR",
             Assessments: "Flowsheets",
             Labs: "Results",

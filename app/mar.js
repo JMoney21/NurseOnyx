@@ -153,6 +153,10 @@ export function Scan({ p, update, onScan, compact = false }) {
       (a, b) => Math.abs(delta(a.m, now) || 0) - Math.abs(delta(b.m, now) || 0),
     );
     const r = sorted[0];
+    if (p.sessionRef && p.orders.some(o=>o.runId===p.sessionRef && o.id===r.m.orderId && !o.ack)) {
+      warn("Acknowledge this order in Orders before administering.");
+      return;
+    }
     if (
       sorted.length > 1 &&
       (prn(r.m) ||

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { catalog, categories } from "./catalog";
 import { library, at, schedule, times } from "./standing";
 import "./orders.css";
+import {Specimen} from "./live";
 const types = [...new Set([...library.map((o) => o.type), ...categories])];
 const presets = [
   ...library,
@@ -644,6 +645,7 @@ export function Orders({ p, update, role, saving }) {
                 >
                   {current.ack ? "✓ Acknowledged" : "Acknowledge order"}
                 </button>
+                 {current.runId&&current.key==='lab'&&<Specimen key={current.id} order={current} p={p} update={update} saving={saving}/>}
                 {role === "Instructor" &&
                   pending(current) &&
                   current.sourceIndex != null && (

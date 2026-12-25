@@ -1,0 +1,374 @@
+.sx {
+  container-type: inline-size;
+  max-width: 1480px;
+  margin: auto;
+  color: #eaf2ff;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  --line: #2b445b;
+  --gold: #ffc446;
+  --panel: #101f30;
+}
+.sx * {
+  box-sizing: border-box;
+}
+.sx.sx button,
+.sx.sx select,
+.sx.sx input:not([type="checkbox"]),
+.sx.sx textarea {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: #1a3249;
+  border: 1px solid #37526c;
+  border-radius: 7px;
+  padding: 9px 13px;
+  cursor: pointer;
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+}
+.sx.sx button:hover {
+  border-color: var(--gold);
+}
+.sx.sx button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.sx.sx input:not([type="checkbox"]),
+.sx.sx textarea {
+  display: block;
+  width: 100%;
+  background: #091626;
+  color: white;
+  cursor: text;
+  margin-top: 4px;
+}
+.sx input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--gold);
+}
+.sx.sx .sxGold,
+.sx .sxTabs button[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #141a24;
+  font-weight: 750;
+}
+.sx .sxGold {
+  margin: 12px 0 0;
+}
+.sxBar,
+.sxBanner,
+.sxTabs,
+.sxHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+}
+.sxBar {
+  color: #bfd0e3;
+  font-size: 13px;
+}
+.sxBar strong,
+.sxBanner strong,
+.sxHead strong {
+  font-size: 26px;
+  letter-spacing: -1px;
+  color: white;
+}
+.sxBar strong span,
+.sxBanner strong,
+.sx summary,
+.sx .sxNew {
+  color: var(--gold);
+}
+.sxBar > :nth-child(2) {
+  margin-right: auto;
+}
+.sx small,
+.sxFoot {
+  color: #95b1ca;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  font-size: 11px;
+}
+.sxFoot {
+  text-align: center;
+  margin-top: 24px;
+}
+.sx h1,
+.sx h2 {
+  font-weight: 750;
+  line-height: 1.15;
+  margin: 8px 0;
+  color: inherit;
+  letter-spacing: -0.03em;
+  font-size: 23px;
+}
+.sx h1 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+.sx p {
+  color: #b9cde1;
+  margin: 10px 0 16px;
+}
+.sxIntro,
+.sxBanner {
+  background: linear-gradient(110deg, #193b59, #0e1d30);
+  padding: 24px;
+  border-radius: 13px 13px 0 0;
+  border: 1px solid var(--line);
+}
+.sxIntro {
+  padding: 36px 28px;
+  border-radius: 14px;
+  margin: 12px 0 22px;
+}
+.sxIntro small,
+.sxCards small {
+  color: #ffcc69;
+}
+.sxCards,
+.sxMain,
+.sxFields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+}
+.sxCards > div,
+.sxMain > div {
+  min-width: 0;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.sxCards > div {
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+}
+.sxCards h2 {
+  margin: 16px 0 8px;
+}
+.sxCards button.sxGold {
+  margin-top: auto;
+}
+.sxBanner > div:first-child {
+  margin-right: auto;
+}
+.sxBanner > div {
+  margin-right: 2vw;
+}
+.sxBanner b,
+.sxBanner strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-size: 23px;
+}
+.sxBanner span {
+  color: #ffb2aa;
+}
+.sxMeter {
+  height: 4px;
+  background: #243e56;
+}
+.sxMeter i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.sxTabs {
+  gap: 6px;
+  padding-top: 0;
+}
+.sxTabs button {
+  flex: 1 0 auto;
+}
+.sx .sxAlert,
+.sxError {
+  background: #47232e;
+  color: #ffc5c1;
+  border: 1px solid #b85459;
+  margin-bottom: 12px;
+  padding: 12px;
+  width: 100%;
+  text-align: left;
+}
+.sxMain {
+  grid-template-columns: minmax(220px, 24%) 1fr minmax(200px, 22%);
+  align-items: start;
+}
+.sxMain .sxList {
+  padding: 13px;
+}
+.sx .sxList .sxRow {
+  display: grid;
+  text-align: left;
+  gap: 3px;
+  width: 100%;
+  margin-top: 9px;
+  background: #0c1928;
+  font-weight: 500;
+}
+.sx .sxRow[aria-pressed="true"] {
+  border-color: var(--gold);
+  box-shadow: inset 3px 0 var(--gold);
+  background: #1b3044;
+}
+.sxRow span {
+  font-size: 12px;
+}
+.sxDetail .sxBar {
+  padding-top: 0;
+}
+.sxCue,
+.sxData,
+.sxSigned {
+  padding: 13px;
+  background: #0a1827;
+  color: #b9dbfa;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.sxData div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #203449;
+  padding: 4px 0;
+}
+.sxData b {
+  color: white;
+}
+.sx .sxOk {
+  color: #66e4c2;
+}
+.sx fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.sx label {
+  display: block;
+  color: #c3d4e7;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.sxFields {
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.sx details {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.sx summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.sxPreview {
+  overflow: auto;
+  margin: 14px 0;
+}
+.sxPaper {
+  background: white;
+  color: #142235;
+  padding: 22px;
+  font: 14px/1.45 system-ui;
+  min-width: 680px;
+  overflow-wrap: anywhere;
+}
+.sxPaper :is(h2, p, strong, b, span, th, td) {
+  color: #13273b !important;
+}
+.sxPaper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sxPaper td,
+.sxPaper th {
+  padding: 6px;
+  text-align: left;
+  background: white;
+  border: 1px solid #bacad9;
+}
+.sxLog {
+  padding: 5px 0;
+  border-top: 1px solid #dae3ee;
+  break-inside: avoid;
+}
+.sxLog span {
+  display: inline-block;
+  margin-left: 10px;
+}
+.sxPrint {
+  display: none;
+}
+@container (max-width:880px) {
+  .sxMain {
+    grid-template-columns: 1fr;
+  }
+  .sxList {
+    display: flex;
+    gap: 9px;
+    overflow: auto;
+  }
+  .sxList > small {
+    display: none;
+  }
+  .sx .sxList .sxRow {
+    min-width: 184px;
+    margin: 0;
+  }
+  .sxMain > div {
+    padding: 14px;
+  }
+  .sxBanner {
+    padding: 14px;
+  }
+  .sxBanner > div:first-child {
+    width: 100%;
+  }
+  .sxBanner b,
+  .sxBanner strong {
+    font-size: 16px;
+  }
+  .sxTabs button {
+    flex: 1 0 29%;
+    padding: 8px 3px;
+  }
+  .sxBar {
+    gap: 6px;
+  }
+}
+@media print {
+  body:has(> .sxPrint) > :not(.sxPrint) {
+    display: none !important;
+  }
+  body:has(> .sxPrint) {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    padding: 0 !important;
+  }
+  .sxPrint {
+    display: block !important;
+  }
+  .sxPrint .sxPaper {
+    padding: 0;
+    font-size: 10pt;
+    min-width: 0;
+  }
+  .sxPrint tr {
+    break-inside: avoid;
+  }
+}

@@ -6,7 +6,8 @@ import { Messages } from "./messages";
 import { Scan } from "./mar";
 import "./shift-sheet.css";
 import { guideFor, ScoreGuide } from "./score-guide";
-const groups = {
+import {presets} from "./sim-cases";
+const baseGroups = {
   "Vital signs": {
     BP: "#",
     HR: "#",
@@ -138,7 +139,7 @@ const groups = {
     Topic: "#",
   },
 };
-Object.assign(groups["Intake and output"], {
+Object.assign(baseGroups["Intake and output"], {
   "Urine occurrences": "#",
   "Stool occurrences": "#",
   "Stool color": "Brown|Green|Yellow|Black|Red|Clay",
@@ -146,14 +147,14 @@ Object.assign(groups["Intake and output"], {
   "Emesis occurrences": "#",
   "Emesis (mL)": "#",
 });
-groups["Hourly rounding"] = {
+baseGroups["Hourly rounding"] = {
   "Pain addressed": "Yes|No|Not applicable",
   "Position checked": "Yes|No",
   "Personal needs addressed": "Yes|No",
   "Possessions within reach": "Yes|No",
   "Safety check": "Complete|Needs intervention",
 };
-groups["Johns Hopkins fall risk — educational fields"] = {
+baseGroups["Johns Hopkins fall risk — educational fields"] = {
   "Age category": "Under 60|60–69|70–79|80 or older",
   "Fall history": "None reported|Reported|Unknown",
   Elimination: "No concern|Urgency|Frequency|Incontinence",
@@ -241,6 +242,10 @@ function Trend({ values }) {
   );
 }
 export function Flows({ p, role, update, go, targetHour = 7, onScan, saving }) {
+ const groups={...baseGroups};
+ if(p.sessionRef)for(const o of presets[p.id-1].orders){
+ if(o.fields&&o.key!=='baseline'&&p.orders.some(row=>row.id===p.sessionRef+o.key))groups[o.name]=Object.fromEntries(Object.keys(o.fields).map(k=>[k,'#']))
+ }
   const [day, D] = useState(() =>
       plus(
         local(new Date()),
