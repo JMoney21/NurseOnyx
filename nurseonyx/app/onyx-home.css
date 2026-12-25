@@ -87,3 +87,10 @@ main.nxHome{display:block;background:white;color:#08090a;font:clamp(16px,1.45vw,
 .nxGrid a{grid-template-columns:55% 45%}
 .nxPanel h2{font-size:27px}
 }
+
+.nxHome .nxShopLink{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:clamp(20px,2.3vw,38px) 4.15%;background:linear-gradient(110deg,#fff3c0,#fffdf4);color:#121212;border-top:4px solid #ffce14;border-bottom:1px solid #eadfbf}
+.nxShopLink small{color:#785302;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:bold}
+.nxHome .nxShopLink h2{font-size:clamp(24px,2.25vw,42px);margin:6px 0}
+.nxShopLink p{font-size:clamp(15px,1.17vw,20px);color:#38404a}
+.nxHome .nxShopLink a.nxButton{color:white;background:#101418;font-size:clamp(15px,1.2vw,20px);min-height:48px}
+@media(max-width:720px){.nxHome .nxShopLink{align-items:flex-start;flex-direction:column;gap:16px;padding:24px 5%}.nxShopLink small{font-size:10px}.nxHome .nxShopLink a.nxButton{width:100%}}

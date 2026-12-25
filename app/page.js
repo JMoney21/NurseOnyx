@@ -62,6 +62,10 @@ export default function Home(){
         <div className="nxActions">{demo}<button className="nxButton nxWatch" onClick={()=>open('video')}><span aria-hidden="true">▶</span> Watch Walkthrough</button></div>
       </div>
     </section>
+    <aside className="nxShopLink" aria-label="Featured product">
+      <div><small>Digital learning · Coming soon</small><h2>NCLEX-RN® Prep + QBank</h2><p>Study eight core topics and practice with 2,000 questions and answer explanations.</p></div>
+      <a className="nxButton" href="/products#prep">Try 3 questions <span aria-hidden="true">→</span></a>
+    </aside>
     <section id="platform">
       <h2>One simulation. Two perspectives.</h2>
       <div className="nxGrid">{audiences.map(([title,desc,link,url],i)=>
@@ -91,3 +95,4 @@ export default function Home(){
     </dialog>
   </main>;
 }
+
