@@ -1,0 +1,17 @@
+#mDrafts{font-size:14px;overflow-wrap:anywhere}
+#mDrafts #mSetup{background:#f0f4fa;color:#223b59;padding:12px;border-radius:8px;margin:14px 0}
+#mControls{padding:0;border:0;min-width:0;margin:0 0 20px}
+#mControls label{margin:12px 0}
+#mControls select,#mProof select,#mBody{width:100%;font:16px/1.5 system-ui;padding:10px;border:1px solid #b8c5d1;border-radius:9px;background:white;color:#17263a;margin-top:5px}
+#mAudience,#mLog{max-height:195px;overflow:auto;margin:9px 0 20px}
+#mAudience label{display:flex;align-items:center;gap:12px;border:1px solid #dae0e8;border-radius:9px;margin:6px 0;padding:9px;cursor:pointer}
+#mAudience label:has(:checked){background:#fff9df;border-color:#e0ae18}
+#mAudience input{width:18px;height:18px;flex:none;margin:0;accent-color:#122641}
+#mAudience span{display:block;font-weight:400;color:#536680;font-size:13px}
+#mProof{border:0;border-radius:16px;color:#17263a;width:min(600px,94vw);padding:24px}
+#mProof::backdrop{background:#101d32aa}
+#mProof h3{margin:12px 0}
+#mProofNote,#mProof .row{margin-top:14px}
+#mResult,#mExampleBody{white-space:pre-wrap}
+#mExampleBody{font-size:15px;line-height:1.55;background:#f4f6f9;padding:16px;border-radius:9px}
+#mDrafts button:disabled{opacity:.5;cursor:not-allowed}

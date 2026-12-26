@@ -1,11 +1,4 @@
 (()=>{
-const campaigns=[
- ['Welcome to the seven-day challenge','After student opt-in','Start with one question. Before you check the answer, write down the detail that changed your decision. Spend ten minutes today, then mark Day 1 complete.','Start Day 1'],
- ['What changed your answer?','Days 2–7 · daily, with study consent','Yesterday you found the deciding clue. Today, focus on delegation. Compare two choices from your course and explain why you ruled one out.','Open Day 2'],
- ['Your NurseOnyx demo request','After a school submits its request','Thanks for requesting a walkthrough. We received your preferred time and will confirm by email. Is there a specific skill you would like to see?','Review the demo plan'],
- ['Ready to revisit NCLEX Prep?','Once after 24 hours · separate permission required','If you still want to explore NCLEX Prep, you can review what is included and try three free questions. There is no automatic renewal.','View course'],
- ['How did your lab go?','After a confirmed pilot ends','Which parts of the student chart helped your debrief? Reply with one thing to keep and one thing to improve. Please leave out names and patient details.','Share feedback']]
-
 const kind={challenge:'NCLEX challenge',ambassador:'Student ambassador',demo:'Faculty demo',pilot:'School pilot'}
 const stages=['New','Requested','Review','Contacted','Demo booked','Pilot','Won','Closed','Opted out']
 const path='/rest/v1/nox_marketing'
@@ -67,7 +60,7 @@ function show(which){
  document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===section)))
  m('Graphs').hidden=m('Stats').hidden=!isHome
  m('List').hidden=m('Export').hidden=isEmail
- m('Drafts').hidden=!isEmail
+ m('Drafts').hidden=!isEmail; if(isEmail){updateMail();configure()}
  m('Sub').textContent=isHome?'Recent contacts':section==='referrals'?'Referred students':'All contacts'
  m('All').hidden=!isHome;m('Search').hidden=isHome;m('Search').value=''
  list()
@@ -84,13 +77,14 @@ async function load(){
    all.push(...page)
    if(page.length<250)break
   }
-  rows=all;m('Export').disabled=false
+  rows=all;updateMail();m('Export').disabled=false
   m('Notice').textContent=rows.length+' contacts · '+rows.filter(r=>r.follow_up&&r.follow_up<=et.format(new Date())&&!['Opted out','Closed'].includes(r.stage)).length+' follow-ups due · Eastern time'
   stats();list()
  }catch{m('Notice').textContent='Could not load contacts. Reopen Marketing to retry.'}
 }
 function edit(r){
  selected=r
+ m('Email').disabled=sending||['Closed','Opted out'].includes(r.stage)||rows.some(x=>normalize(x)===normalize(r)&&x.stage==='Opted out')||(r.kind==='challenge'&&!r.launch&&!r.reminders)
  m('Name').textContent=r.name
  m('Detail').textContent=[kind[r.kind],r.email,r.school,r.details,new Date(r.created_at).toLocaleString(),r.stage==='Opted out'?'Do not contact':r.kind==='challenge'?'Study emails requested · '+(r.reminders?'Yes':'No')+' | Launch notice · '+(r.launch?'Yes':'No'):'Request follow-up only'].filter(Boolean).join('\n')
  m('Due').value=r.follow_up||'';m('Notes').value=r.notes;m('Stage').value=r.stage;m('Error').textContent=''
@@ -116,12 +110,139 @@ m('Export').onclick=()=>{
  const a=node('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='NurseOnyx-contacts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 for(const stage of stages)m('Stage').append(node('option',stage))
-m('Drafts').append(node('p','Preview only. All sending is off. No reminders or automated emails are scheduled.'))
-for(const [title,when,body,cta] of campaigns){
- const draft=node('details')
- draft.append(node('summary',title),node('p',when),node('p',body),node('strong',cta+' →'),node('p','Jamie Vaughn, RN · NurseOnyx'))
- m('Drafts').append(draft)
+const purposes={demo:'School demo follow-up',pilot:'Pilot follow-up',ambassador:'Ambassador application',study:'Study reminders',launch:'Enrollment announcement'}
+const templates={
+ demo:['Your NurseOnyx walkthrough','Hi {{first}},\n\nThanks for requesting a demo. In 15 minutes, I can show your faculty how students scan medications, chart assessments and review a printable grading report.\n\nWhich day and time work best for your team?\n\nhttps://www.nurseonyx.com/schools'],
+ pilot:['Your classroom pilot request','Hi {{first}},\n\nThanks for your interest in a two-week NurseOnyx pilot. Which class would you like to include, and what skill would you like to practice?'],
+ ambassador:['Your NurseOnyx application','Hi {{first}},\n\nThanks for applying to represent NurseOnyx. What would you like to organize for your classmates?'],
+ study:['Your seven-day NCLEX challenge','Hi {{first}},\n\nReady for today’s practice? Try a question, read the rationale and write down the cue that changed your decision.\n\nhttps://www.nurseonyx.com/challenge'],
+ launch:['NCLEX Prep enrollment update','Hi {{first}},\n\nYou asked to hear about NCLEX Prep enrollment. You can check availability on our store page.\n\nhttps://www.nurseonyx.com/products']
 }
+m('Drafts').innerHTML=`<div class="row"><div><small>FROM</small><h3>Jamie Vaughn, RN</h3>jamie@nurseonyx.com</div><button id="mHistory">Recent sends</button></div>
+<p id="mSetup" role="status"></p><div hidden id="mLog"></div>
+<fieldset id="mControls"><label>Purpose<select id="mPurpose"></select></label>
+<div class="row"><b id="mCount">Recipients</b><button id="mSelect">Select up to 25</button></div>
+<input type="search" placeholder="Find a contact or school" aria-label="Find a contact or school" id="mFind">
+<div id="mAudience"></div>
+<div class="row"><b>Message</b><button id="mTemplate">Load template</button><button id="mClear">Clear message</button></div>
+<label>Subject<input id="mSubject" maxlength="140"></label><label>Email body<textarea rows="8" id="mBody" maxlength="6000"></textarea></label>
+<p>Use {{first}} for a first name. The signature, mailing address and unsubscribe link are added automatically.</p></fieldset>
+<div class="row"><button id="mTest">Send test to myself</button><button class="gold" id="mPreview">Preview email →</button></div>
+<p id="mResult" role="status"></p>
+<dialog id="mProof"><small>FINAL REVIEW</small><h3 id="mPreviewTitle"></h3><p id="mRecipients"></p><select id="mExample" aria-label="Preview recipient"></select><h3 id="mProofSubject"></h3><div id="mExampleBody"></div><p id="mProofNote"></p><div class="row"><button id="mBack">Back to editor</button><button class="gold" id="mSend">Send</button></div></dialog>`
+for(const [k,title] of Object.entries(purposes))m('Purpose').add(new Option(title,k))
+let ready=false,address='',targets=[],batch='',sending=false,checked=new Set(),configTicket=0
+const normalize=r=>r.email.trim().toLowerCase()
+function eligible(){
+ const purpose=m('Purpose').value,seen=new Set(rows.filter(r=>r.stage==='Opted out').map(normalize))
+ return rows.filter(r=>{
+ const addr=normalize(r)
+ if(seen.has(addr)||r.stage==='Closed')return false
+ if(!(r.kind===purpose||(r.kind==='challenge'&&((purpose==='study'&&r.reminders)||(purpose==='launch'&&r.launch)))))return false
+ seen.add(addr);return true
+ })
+}
+function updateMail(){
+ const all=eligible(),term=m('Find').value.trim().toLowerCase(),visible=all.filter(r=>[r.email,r.name,r.school].join(' ').toLowerCase().includes(term))
+ checked=new Set(all.filter(r=>checked.has(r.id)).map(r=>r.id))
+ m('Count').textContent=checked.size+' selected · '+all.length+' eligible'
+ m('Audience').replaceChildren()
+ for(const r of visible.slice(0,100)){
+  const label=node('label'),input=node('input');input.type='checkbox';input.checked=checked.has(r.id)
+  input.onchange=()=>{
+   if(input.checked&&checked.size>=25){input.checked=false;return}
+   if(input.checked)checked.add(r.id);else checked.delete(r.id)
+   m('Count').textContent=checked.size+' selected · '+all.length+' eligible'
+   m('Select').textContent=checked.size?'Clear selection':'Select up to 25'
+  }
+  const text=node('div');text.append(node('b',r.name),node('span',[r.school,r.email].filter(Boolean).join(' · ')))
+  label.append(input,text);m('Audience').append(label)
+ }
+ if(!visible.length)m('Audience').append(node('p','No eligible contacts match this purpose and search.'))
+ if(visible.length>100)m('Audience').append(node('p','Showing 100. Narrow your search to see others.'))
+ m('Select').textContent=checked.size?'Clear selection':'Select up to 25'
+ m('Select').onclick=()=>{checked=checked.size?new Set():new Set(visible.slice(0,25).map(r=>r.id));updateMail()}
+}
+async function emailApi(payload){
+ const res=await fetch('/api/marketing/email',{method:payload?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+await bearer(),'Content-Type':'application/json'},body:payload?JSON.stringify(payload):undefined})
+ const data=await res.json()
+ if(!res.ok&&!data.status)throw Error()
+ return data
+}
+async function configure(){
+ const n=++configTicket
+ ready=false;m('Test').disabled=true;m('Mode').textContent='Checking email setup…'
+ try{
+  const data=await emailApi()
+  if(n!==configTicket||sending)return
+  ready=data.ready===true;address=data.address
+  m('Mode').textContent=ready?'Manual sending enabled':'Preview mode'
+  m('Test').disabled=!ready
+  m('Setup').textContent=ready?'Each recipient gets a separate email. Verify every address before sending.':'Preview mode · Connect and enable the sender before sending.'
+  m('Log').replaceChildren(node('b','Last 40 attempts · Accepted means submitted to the provider.'))
+  for(const row of data.items)m('Log').append(node('p',new Date(row.sent_at).toLocaleString()+' · '+row.email+' · '+row.subject+' · '+row.status))
+  if(!data.items.length)m('Log').append(node('p','No messages yet.'))
+ }catch{if(n===configTicket)m('Mode').textContent=m('Setup').textContent='Mail service unavailable. You can preview messages.'}
+}
+function template(){const [subject,body]=templates[m('Purpose').value];m('Subject').value=subject;m('Body').value=body}
+function resetMail(){checked.clear();m('Find').value='';updateMail()}
+m('Purpose').onchange=()=>{resetMail();template()}
+m('Template').onclick=()=>{if(confirm('Replace the current message with this template?'))template()}
+m('Clear').onclick=()=>{m('Subject').value=m('Body').value=''}
+m('History').onclick=()=>{m('Log').hidden=!m('Log').hidden;if(!m('Log').hidden)configure()}
+m('Find').oninput=updateMail
+m('Email').onclick=()=>{
+ const r=selected
+ if(!r)return
+ m('Purpose').value=r.kind==='challenge'?(r.reminders?'study':'launch'):r.kind
+ resetMail();template();checked.add(r.id);updateMail();m('Dialog').close();show('emails')
+}
+function proof(test){
+ const chosen=test?[{name:'Jamie',email:'jamie@nurseonyx.com'}]:eligible().filter(r=>checked.has(r.id))
+ const subject=m('Subject').value.trim(),body=m('Body').value.trim()
+ if(sending)return
+ if(!chosen.length||!body||!subject){m('Result').textContent='Choose a recipient and fill in both message fields.';return}
+ const purpose=test?'test':m('Purpose').value
+ targets=chosen;batch=crypto.randomUUID()
+ m('PreviewTitle').textContent=test?'Test to Jamie only':chosen.length+' individual email'+(chosen.length>1?'s':'')
+ m('Recipients').textContent=chosen.map(r=>r.email).join(', ')
+ m('Example').replaceChildren(...chosen.map((r,i)=>new Option(r.name,String(i))))
+ m('Example').hidden=chosen.length===1
+ m('ProofSubject').textContent=subject
+ m('Example').onchange=()=>{
+ const r=chosen[+m('Example').value]
+ m('ExampleBody').textContent=body.replaceAll('{{first}}',()=>r.name.trim().split(/\s+/)[0])+'\n\nJamie Vaughn, RN\nNurseOnyx · jamie@nurseonyx.com\n'+(address||'[Business mailing address]')+'\n\n'+(test?'Test preview · unsubscribe link omitted.':'NurseOnyx marketing email · Unsubscribe: [personal link]')
+ }
+ m('Example').onchange()
+ m('ProofNote').textContent=ready?'Confirm the recipients and message before sending.':'Sending disabled until sender setup is complete.'
+ m('Send').textContent=test?'Confirm test':'Send to '+chosen.length;m('Send').disabled=!ready
+ m('Send').onclick=async()=>{
+  if(sending||!ready||!m('Proof').open)return
+  sending=true;m('Send').disabled=true;m('Proof').close()
+  m('Controls').disabled=m('Preview').disabled=m('Test').disabled=true
+  const results=[]
+  try{
+   for(const r of targets){
+    m('Result').textContent='Submitting '+(results.length+1)+' of '+targets.length+' · Keep this page open.'
+    try{
+     const result=await emailApi({purpose,id:r.id,revision:r.revision,batch,subject,body,confirmed:true})
+     results.push(r.email+' · '+result.status)
+     if(result.status==='Accepted')checked.delete(r.id)
+     if(['Unknown','Limit reached','Rejected'].includes(result.status))break
+    }catch{results.push(r.email+' · Unconfirmed. Check history before retrying.');break}
+    if(results.length<targets.length)await new Promise(resolve=>setTimeout(resolve,700))
+   }
+  }finally{
+   if(results.length<targets.length)results.push((targets.length-results.length)+' unsubmitted.')
+   m('Result').textContent=results.join('\n')
+   m('Controls').disabled=m('Preview').disabled=sending=false;updateMail();configure()
+  }
+ }
+ m('Proof').showModal()
+}
+m('Back').onclick=()=>m('Proof').close()
+m('Test').onclick=()=>proof(true);m('Preview').onclick=()=>proof(false)
+template()
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>show(b.dataset.show))
 m('Close').onclick=()=>m('Dialog').close()
 m('Search').oninput=()=>{limit=30;list()}
