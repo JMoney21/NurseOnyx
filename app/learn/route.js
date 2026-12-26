@@ -1,4 +1,6 @@
+import { addCases } from './nextgen.mjs'
 import { shell, digest, school } from './assets'
+import { addReadiness } from './readiness.mjs'
 import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 export const runtime='nodejs'
@@ -20,8 +22,10 @@ export async function POST(req){
  if(account.access===true){
    const bytes=gunzipSync(Buffer.from(account.bundle||'','base64'),{maxOutputLength:3000000})
    if(createHash('sha256').update(bytes).digest('hex')!==digest)return new Response(null,{status:503})
-   script=bytes.toString('utf8')
+   script=addReadiness(bytes.toString('utf8'))
+   if(account.owner===true)script=addCases(script)
  }
  delete account.bundle
  return Response.json({account,script},{headers})
 }
+
