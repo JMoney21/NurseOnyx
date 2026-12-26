@@ -51,3 +51,16 @@ form{max-width:470px}
 .purchase{border-block:1px solid #e7eaef;padding:20px 0;margin:18px 0;color:#172539}
 @media(max-width:770px){.grid{grid-template-columns:1fr}.intro{margin:28px 0 15px}header .wrap{flex-wrap:wrap;padding:12px 0;gap:12px}img{width:145px}nav{gap:16px;font-size:13px}.feature p{max-width:72%}.feature:before{width:25%;top:35%;height:35%}.strip,.purchase{align-items:start;flex-direction:column}.sub{font-size:12px}.feature:after{left:77%}.tabs{justify-content:space-between}.tabs button{white-space:nowrap}.card,.feature{padding:20px}#identity{font-size:14px}}
 @media(max-width:460px){header nav{width:100%}.feature p{font-size:14px}.login{margin-top:25px}}
+.tabs{flex-wrap:wrap;row-gap:2px}
+#manage .row{flex-wrap:wrap}
+#editor{width:min(510px,94vw);max-height:92dvh;overflow:auto;padding:24px;border:0;border-radius:18px;color:#131d2c}
+#editor::backdrop{background:#071326a8}
+#editor h3{margin:0}
+#editor label{margin:12px 0}
+#editor select,#editor textarea{display:block;width:100%;font:16px system-ui;padding:10px;margin-top:5px;border:1px solid #afb9c5;border-radius:9px;background:white;color:inherit}
+#editor input[type=checkbox]{display:inline-block;width:18px;height:18px;vertical-align:middle;accent-color:#13495c;margin:0 6px 0 0}
+#removeProduct,#editorStatus{color:#a42427}
+#editorStatus:not(:empty){margin:12px 0}
+#catalogRows strong{overflow-wrap:anywhere}
+#catalogRows .link{margin:0}
+#period,#catalogStatus{font-size:14px;color:#536073}

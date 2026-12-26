@@ -87,13 +87,15 @@ function view(id){
   el(b.dataset.view).hidden=!active
  }
  if(id==='orders')purchases()
+ if(id==='manage' && !el('ownerTab').hidden)loadProducts()
 }
 async function openAccount(){
  const token=await bearer()
  user=await api('/auth/v1/user','GET',undefined,token)
  const a=await api('/rest/v1/rpc/nox_learn','POST',{cmd:{op:'read'}},token)
  if(!user.id||a.id!==user.id)throw Error('Please sign in again.')
- profile();course(a);view(location.hash==='#orders'?'orders':'courses')
+ el('ownerTab').hidden=a.owner!==true
+ profile();course(a);view(a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
  el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;say('notice','')
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
@@ -137,3 +139,82 @@ el('logout').onclick=async()=>{
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
 if(session())openAccount().catch(error=>{el('auth').hidden=false;say('notice',error.message)})
 else{el('auth').hidden=false;say('notice','')}
+
+let catalog=[],editing=null,saving=false
+const productsPath='/rest/v1/nox_products'
+function renderProducts(){
+ const rows=el('catalogRows')
+ const term=el('findProduct').value.trim().toLowerCase()
+ rows.replaceChildren()
+ for(const item of catalog){
+  if(!(item.name+' '+item.category).toLowerCase().includes(term))continue
+  const row=document.createElement('div'),info=document.createElement('div'),label=document.createElement('strong'),note=document.createElement('p'),edit=document.createElement('button')
+  row.className='purchase'
+  label.textContent=item.name
+  note.textContent=[item.category,money(item.cents),item.published?'Published':'Draft'].join(' · ')
+  edit.textContent='Edit'
+  edit.className='link'
+  edit.setAttribute('aria-label','Edit '+item.name)
+  edit.onclick=()=>editProduct(item)
+  info.append(label,note);row.append(info,edit);rows.append(row)
+ }
+ if(!rows.childElementCount)rows.textContent='No products found.'
+}
+async function loadProducts(){
+ say('catalogStatus','Loading products…')
+ try{
+  catalog=await api(productsPath+'?order=id.desc','GET',undefined,await bearer())
+  renderProducts()
+  say('catalogStatus',catalog.length+' products · '+catalog.filter(p=>p.published).length+' published')
+ }catch{say('catalogStatus','Cannot load the catalog. Sign in again or select Products to retry.')}
+}
+function showPeriod(){
+ const category=el('pCategory').value
+ say('period',category==='Digital learning'?'Price for 12 months':category==='Software'?'Price per student per year':'Price per item')
+}
+function editProduct(item){
+ editing=item
+ say('editorTitle',item?'Edit product':'Add product')
+ say('editorStatus','')
+ el('pName').value=item?.name||''
+ el('pDescription').value=item?.description||''
+ el('pPrice').value=item?(item.cents/100).toFixed(2):''
+ el('pCategory').value=item?.category||'Study materials'
+ el('pCategory').disabled=item?.id===1
+ el('pIcon').value=item?.icon||'book'
+ el('pPublished').checked=!!item?.published
+ el('removeProduct').hidden=!item
+ showPeriod()
+ el('editor').showModal()
+}
+async function changeProduct(remove){
+ if(saving||el('ownerTab').hidden)return
+ const current=editing
+ if(remove && (!current || !confirm('Delete “'+current.name+'” from the store? This cannot be undone. Existing course access and purchases are preserved.')))return
+ const payload={name:el('pName').value.trim(),description:el('pDescription').value.trim(),cents:Math.round(el('pPrice').valueAsNumber*100),icon:el('pIcon').value,category:el('pCategory').value,published:el('pPublished').checked}
+ if(!remove&&(!payload.name||!payload.description||!Number.isSafeInteger(payload.cents)))return say('editorStatus','Complete the name, description and price.')
+ const path=current?'?id=eq.'+current.id+'&revision=eq.'+encodeURIComponent(current.revision):''
+ if(current&&!remove)payload.revision=crypto.randomUUID()
+ saving=true
+ for(const id of ['saveProduct','closeEditor','removeProduct'])el(id).disabled=true
+ try{
+  const res=await fetch(url+productsPath+path,{method:remove?'DELETE':current?'PATCH':'POST',headers:{apikey:key,Authorization:'Bearer '+await bearer(),Prefer:'return=representation','Content-Type':'application/json'},body:remove?undefined:JSON.stringify(payload)})
+  if(!res.ok)throw Error()
+  const rows=await res.json()
+  if(rows.length!==1)return say('editorStatus','Listing changed elsewhere. Cancel and refresh Products before editing.')
+  el('editor').close()
+  el('findProduct').value=''
+  await loadProducts()
+ }catch{say('editorStatus','Could not save. Check your owner login and refresh Products before retrying.')}
+ finally{
+  saving=false
+  for(const id of ['saveProduct','closeEditor','removeProduct'])el(id).disabled=false
+ }
+}
+el('editor').oncancel=e=>{if(saving)e.preventDefault()}
+el('findProduct').oninput=renderProducts
+el('pCategory').onchange=showPeriod
+el('addProduct').onclick=()=>editProduct(null)
+el('closeEditor').onclick=()=>el('editor').close()
+el('removeProduct').onclick=()=>changeProduct(true)
+el('productForm').onsubmit=e=>{e.preventDefault();return changeProduct(false)}

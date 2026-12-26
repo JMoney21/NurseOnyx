@@ -16,7 +16,24 @@ export function GET(){
 <div id="notice" role="status">Opening your account…</div>
 <section id="desk" hidden>
 <div class="intro row"><div><small>STUDENT DASHBOARD</small><h1 id="hello">My account</h1><p id="identity"></p></div><button id="avatar" aria-label="Edit profile"></button></div>
-<nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button></nav>
+<nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button><button data-view="manage" id="ownerTab" hidden>Products</button></nav>
+<section id="manage" class="card" hidden>
+<div class="row"><div><small>STORE OWNER</small><h3>Products</h3></div><button id="addProduct" class="gold">+ Add product</button></div>
+<p>Publish a listing to accept inquiries. Prices here do not change Stripe prices. Live checkout is off.</p>
+<label>Find a product<input id="findProduct" type="search" placeholder="Search name or category"></label>
+<div id="catalogStatus" role="status"></div><div id="catalogRows"></div>
+<dialog id="editor" aria-labelledby="editorTitle"><form id="productForm">
+<div class="row"><h3 id="editorTitle">Add product</h3><button type="button" id="closeEditor">Cancel</button></div>
+<label>Product name<input id="pName" maxlength="90" required></label>
+<label>Description<textarea id="pDescription" rows="4" required maxlength="500"></textarea></label>
+<label>Price in USD<input id="pPrice" type="number" required min="0" step="0.01" max="999999.99"></label>
+<label>Category<select id="pCategory"><option>Study materials</option><option>Digital learning</option><option>Simulation equipment</option><option>Software</option></select></label>
+<p id="period"></p>
+<label>Product icon<select id="pIcon"><option value="book">Book</option><option value="prep">Digital course</option><option value="cards">Cards</option><option value="kit">Kit</option><option value="med">Medication</option><option value="scan">Barcode</option><option value="monitor">Monitor</option></select></label>
+<label><input type="checkbox" id="pPublished"> Publish on the storefront</label>
+<div id="editorStatus" role="alert"></div>
+<div class="row"><button class="gold" id="saveProduct">Save product</button><button type="button" id="removeProduct">Delete listing</button></div>
+</form></dialog></section>
 <section id="courses" hidden>
 <div class="grid"><article class="feature"><div class="row"><small>EXAM PREP</small><b id="badge"></b></div>
 <h2>NCLEX-RN® Prep</h2><div class="sub">8 lessons　 /　 2,000 practice questions</div>
