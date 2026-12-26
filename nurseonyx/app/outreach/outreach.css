@@ -1,0 +1,52 @@
+body:has(.outreach){margin:0}
+.outreach,.outreach *{box-sizing:border-box}
+.outreach{background:#f5f6f8;color:#151c26;min-height:100vh;font:16px/1.55 system-ui,sans-serif}
+.outreach .wide{width:min(92%,1160px);margin:auto}
+.outreach .narrow{max-width:770px}
+.outreach .flex,.outreach nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.outreach header{background:#10141a;color:white;padding:18px 0}
+.outreach header img{display:block}
+.outreach a,.outreach button{font:inherit;font-weight:700;color:inherit;cursor:pointer}
+.outreach nav a{font-size:15px;color:white;text-decoration:none}
+.outreach nav [aria-current],.outreach nav a:hover,.outreach em,.outreach .hero small{color:#ffce30;font-style:normal}
+.outreach small{font-size:12px;font-weight:800;letter-spacing:.1em}
+.outreach h1,.outreach h2,.outreach h3{line-height:1.18;letter-spacing:-.035em;margin:12px 0}
+.outreach h1{font-size:clamp(33px,3.6vw,46px)}
+.outreach h2{font-size:clamp(23px,2.4vw,31px)}
+.outreach p{color:#586578;margin:8px 0 15px}
+.outreach .hero{padding:46px 0;color:white;background:linear-gradient(110deg,#152237,#233853)}
+.outreach .hero>.flex>div:first-child{flex:1 1 54%}
+.outreach .hero p{max-width:640px;color:#dae2ef;font-size:18px}
+.outreach .progress{background:linear-gradient(120deg,#ffd856,#ffbe14);border-radius:20px;padding:30px;color:#151c26;flex:1 1 265px;max-width:380px}
+.outreach .progress small{color:inherit}
+.outreach .progress div{display:flex;gap:6px;margin:21px 0}
+.outreach .progress i{flex:1;border-radius:5px;height:9px;background:#fff2b6}
+.outreach .progress .complete{background:#007361}
+.outreach .split,.outreach .tri,.outreach .fields{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+.outreach .split{grid-template-columns:1fr 2fr;align-items:start;padding:38px 0}
+.outreach .space{padding:36px 0}
+.outreach .tri{grid-template-columns:repeat(3,1fr);margin-top:25px}
+.outreach .block{background:white;color:#151c26;border-radius:16px;padding:clamp(18px,2.4vw,32px);border:1px solid #e1e5ea;min-width:0}
+.outreach .block+.block{margin-top:20px}
+.outreach .tri .block{margin:0}
+.outreach .block b{display:inline-block;background:#fff1be;font-size:13px;border-radius:12px;padding:4px 12px;color:#745408}
+.outreach .report{flex:1 1 360px;line-height:2.1}
+.outreach .report p{color:#5b6473;font-size:15px}
+.outreach .report strong,.outreach .step span{float:right}
+.outreach .report strong{color:#077965}
+.outreach .report hr+div strong{color:#ad382d}
+.outreach hr{border:0;border-top:1px solid #e5e8ec;margin:22px 0}
+.outreach .cta,.outreach button{display:inline-block;margin-top:8px;font-size:15px;border-radius:9px;border:1px solid transparent;background:#ffce30;color:#141e2d;text-decoration:none;padding:12px 18px}
+.outreach .dark{color:white;background:#131d2c}
+.outreach .ghost{color:white;background:#394c64}
+.outreach .light,.outreach .step{background:white;border-color:#d5dbe4}
+.outreach .step{width:100%;padding:10px 14px;text-align:left}
+.outreach .step[aria-pressed=true]{background:#fff3c3;border-color:#e7b634}
+.outreach button:hover,.outreach .cta:hover{box-shadow:0 2px 8px #08122422;filter:brightness(.96)}
+.outreach label{display:block;font-weight:600;font-size:15px;margin:14px 0}
+.outreach input:not([type=checkbox],[type=hidden]),.outreach select{display:block;font:16px system-ui;width:100%;min-width:0;background:white;color:#151c26;margin-top:6px;border:1px solid #aeb9ca;border-radius:8px;padding:11px}
+.outreach [type=checkbox]{width:18px;height:18px;vertical-align:middle}
+.outreach .fine,.outreach footer.wide{font-size:13px}
+.outreach footer.wide{padding:40px 0;color:#566377}
+.outreach [role=alert]{color:#a92727}
+@media(max-width:790px){.outreach .split,.outreach .tri,.outreach .fields{grid-template-columns:1fr;gap:12px}.outreach nav{gap:12px;justify-content:start}.outreach nav a{font-size:13px}.outreach .hero{padding:28px 0}.outreach .progress{max-width:none;padding:19px}.outreach .report{font-size:14px}.outreach .fields label{margin:6px 0}.outreach .step{width:auto;font-size:13px;margin-right:5px}.outreach .step span{display:none}}

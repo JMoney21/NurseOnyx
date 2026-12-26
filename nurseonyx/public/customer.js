@@ -87,6 +87,7 @@ function view(id){
   el(b.dataset.view).hidden=!active
  }
  if(id==='orders')purchases()
+ if(id==='marketing' && !el('ownerTab').hidden)window.openMarketing?.()
  if(id==='manage' && !el('ownerTab').hidden)loadProducts()
 }
 async function openAccount(){
@@ -94,8 +95,8 @@ async function openAccount(){
  user=await api('/auth/v1/user','GET',undefined,token)
  const a=await api('/rest/v1/rpc/nox_learn','POST',{cmd:{op:'read'}},token)
  if(!user.id||a.id!==user.id)throw Error('Please sign in again.')
- el('ownerTab').hidden=a.owner!==true
- profile();course(a);checkoutOptions(a).catch(()=>{});view(a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
+ el('marketingTab').hidden=el('ownerTab').hidden=a.owner!==true
+ profile();course(a);checkoutOptions(a).catch(()=>{});view(a.owner===true && location.hash==='#marketing'?'marketing':a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
  el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;say('notice','')
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)

@@ -126,7 +126,7 @@ function Featured({ product, selling }) {
           {selling ? <><p>One payment plus applicable tax. Sign in to keep your course and progress together. No automatic renewal.</p>
           <a className="shop-button" href="/account#enroll">Enroll for $49 →</a></> :
           <><p>Full course opens after faculty review and checkout setup. No payment is due today.</p>
-          <a className="shop-button" href={inquiry(product)}>Request launch access →</a></>}<br />
+          <a className="shop-button" href="/challenge#signup">Get launch updates →</a></>}<br />
         <a className="nxAll" href="/account">My courses · Sign in or register</a><br />
         <a href="#catalog" className="nxAll">
           Browse all products ↓
@@ -200,7 +200,7 @@ function Featured({ product, selling }) {
           </>
         ) : (
           <>
-            <small>Sample complete</small>
+            <small>Sample complete</small><p><a className="shop-button" href="/challenge">Start the free 7-day challenge →</a></p>
             <h2>{score} of 3 correct</h2>
             <p>
               Try the questions again or explore the rest of the NurseOnyx

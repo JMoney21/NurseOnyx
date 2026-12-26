@@ -63,8 +63,8 @@ export default function Home(){
       </div>
     </section>
     <aside className="nxShopLink" aria-label="Featured product">
-      <div><small>Digital learning · Coming soon</small><h2>NCLEX-RN® Prep + QBank</h2><p>Study eight core topics and practice with 2,000 questions and answer explanations.</p></div>
-      <a className="nxButton" href="/products#prep">Try 3 questions <span aria-hidden="true">→</span></a>
+      <div><small>Free seven-day study challenge</small><h2>NCLEX-RN® Prep + QBank</h2><p>Start with three free questions and a printable study plan.</p></div>
+      <a className="nxButton" href="/challenge">Start the challenge <span aria-hidden="true">→</span></a>
     </aside>
     <section id="platform">
       <h2>One simulation. Two perspectives.</h2>
@@ -81,9 +81,9 @@ export default function Home(){
         <article><h3>01 · Assign patients</h3><p>Organize students by cohort and give each student a simulated patient assignment.</p></article>
         <article><h3>02 · Change the vitals</h3><p>Adjust a patient’s condition and let students spot the change on the bedside monitor.</p></article>
         <article><h3>03 · Debrief together</h3><p>Use the medication record, flowsheets, and notes to discuss what students noticed and documented.</p></article>
-      </div>{demo}
+      </div>{demo} <a href="/schools#pilot" className="nxButton">Apply for a pilot →</a>
     </section>
-    <footer id="about"><strong>About NurseOnyx</strong><p>NurseOnyx brings charting, barcode scanning, and bedside monitoring together for nursing education. For simulation with fictional patients only.</p><a href="/account">My account →</a> · <a href="/portal">Portal Login →</a></footer>
+    <footer id="about"><strong>About NurseOnyx</strong><p>NurseOnyx brings charting, barcode scanning, and bedside monitoring together for nursing education. For simulation with fictional patients only.</p><a href="/resources">Free guides →</a> · <a href="/ambassadors">Ambassadors →</a> · <a href="/schools">For schools →</a> · <a href="/account">My account →</a> · <a href="/portal">Portal Login →</a></footer>
     <dialog ref={modal} aria-label={panel==='video'?'NurseOnyx platform walkthrough':'Request a demo'} onClose={()=>setPanel('')} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
       <div className={'nxPanel '+(panel==='video'?'nxMovie':'')}>
         <button aria-label="Close" className="nxClose" onClick={()=>modal.current.close()}>×</button>

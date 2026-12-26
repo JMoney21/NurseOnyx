@@ -6,7 +6,7 @@ export function GET(){
  return new Response(`<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
-<script type="application/json" id="config">${config}</script><script src="/customer.js" defer></script></head>
+<script type="application/json" id="config">${config}</script><script src="/customer.js" defer></script><script src="/marketing-center.js" defer></script></head>
 <body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/products">Store</a><a href="/portal">School portal</a><button id="logout" hidden>Sign out</button></nav></div></header>
 <main class="wrap">
 <section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p>Use your learning portal email to find your courses and receipts.</p>
@@ -16,7 +16,24 @@ export function GET(){
 <div id="notice" role="status">Opening your account…</div>
 <section id="desk" hidden>
 <div class="intro row"><div><small>STUDENT DASHBOARD</small><h1 id="hello">My account</h1><p id="identity"></p></div><button id="avatar" aria-label="Edit profile"></button></div>
-<nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button><button data-view="manage" id="ownerTab" hidden>Products</button></nav>
+<nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button><button data-view="manage" id="ownerTab" hidden>Products</button><button data-view="marketing" id="marketingTab" hidden>Marketing</button></nav>
+<section id="marketing" hidden>
+<div class="mSide">
+<small>MARKETING</small>
+<button data-show="overview">Overview</button><button data-show="contacts">Contacts</button><button data-show="emails">Email campaigns</button><button data-show="referrals">Referrals</button>
+<small>PUBLIC PAGES</small>
+<a href="/challenge">Student challenge ↗</a><a href="/schools">School programs ↗</a><a href="/ambassadors">Ambassadors ↗</a><a href="/resources">Study resources ↗</a>
+<p>Sending paused<br>No automated emails.</p>
+</div>
+<div class="mMain"><div class="row"><h2 id="mTitle">Marketing overview</h2><button class="gold" id="mExport">Export CSV ↓</button></div>
+<p id="mNotice" role="status"></p>
+<div id="mStats"></div>
+<div id="mGraphs"><div class="card"><div class="row"><strong>Challenge sign-ups</strong><select id="mPeriod" aria-label="Chart period"><option value="0">Last 7 days</option><option value="7">Prior week</option></select></div><div id="mChart"></div></div>
+<div class="card"><strong>School pipeline</strong><div id="mPipeline"></div></div></div>
+<div id="mList" class="card"><div class="row"><strong id="mSub">Recent contacts</strong><button id="mAll">View all →</button></div><input id="mSearch" type="search" placeholder="Search name, school, source or status" aria-label="Search contacts" hidden><div id="mRows"></div><button id="mMore" hidden>Show more</button></div>
+<div id="mDrafts" class="card" hidden></div></div>
+<dialog id="mDialog"><form id="mForm"><div class="row"><h3 id="mName"></h3><button type="button" id="mClose">Close</button></div>
+<p id="mDetail"></p><label>Status<select id="mStage"></select></label><label>Next follow-up<input type="date" id="mDue"></label><label>Notes<textarea id="mNotes" rows="4" maxlength="3000"></textarea></label><p role="alert" id="mError"></p><button id="mSave" class="gold">Save changes</button></form></dialog></section>
 <section id="manage" class="card" hidden>
 <div class="row"><div><small>STORE OWNER</small><h3>Products</h3></div><button id="addProduct" class="gold">+ Add product</button></div>
 <p>Publish a listing to accept inquiries. Only NCLEX Prep supports checkout. Changing its $49 price or hiding it pauses new sales. Stripe pricing is managed separately.</p>
