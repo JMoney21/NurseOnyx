@@ -43,7 +43,7 @@ function profile(){
 function course(a){
  const active=a.access===true,reserved=a.seat===true,progress=a.rev>0
  say('badge',active?'Active':reserved?'Reserved':'Free preview')
- say('description',active?'Your course is available. Review lessons, build a quiz or revisit missed questions.':reserved?'Your seat is reserved. The full course will open after faculty review.':'No active course yet. Try three questions while faculty review the full bank.')
+ say('description',active?'Your course is available. Review lessons, build a quiz or revisit missed questions.':reserved?'Your seat is reserved. The full course will open after faculty review.':'No active course yet. Try three questions and review the explanations.')
  say('course',active?(progress?'Resume course →':'Start course →'):'Try free questions →')
  el('course').href=active?'/learn':'/products#quiz'
  say('sync',progress?'Study progress saved':a.admin?'Faculty workspace':'Your learning account')
@@ -95,7 +95,7 @@ async function openAccount(){
  const a=await api('/rest/v1/rpc/nox_learn','POST',{cmd:{op:'read'}},token)
  if(!user.id||a.id!==user.id)throw Error('Please sign in again.')
  el('ownerTab').hidden=a.owner!==true
- profile();course(a);view(a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
+ profile();course(a);checkoutOptions(a).catch(()=>{});view(a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
  el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;say('notice','')
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
@@ -218,3 +218,46 @@ el('addProduct').onclick=()=>editProduct(null)
 el('closeEditor').onclick=()=>el('editor').close()
 el('removeProduct').onclick=()=>changeProduct(true)
 el('productForm').onsubmit=e=>{e.preventDefault();return changeProduct(false)}
+
+async function checkoutOptions(account){
+ const query=new URLSearchParams(window.location.search)
+ if(account.access || account.seat){
+  if(query.get('payment')==='return'&&account.access)say('paymentStatus','Your course is available.')
+  return
+ }
+ if(query.get('payment')==='return'){
+  say('paymentStatus','Checking for verified payment. Please do not pay again.')
+  for(let i=0;i<6;i++){
+   await new Promise(resolve=>setTimeout(resolve,2500))
+   if(!session())return
+   const fresh=await api('/rest/v1/rpc/nox_learn','POST',{cmd:{op:'read'}},await bearer())
+   if(fresh.id===user.id && (fresh.access||fresh.seat)){
+    course(fresh)
+    say('paymentStatus',fresh.access?'Your course is available.':'Your seat is reserved.')
+    return
+   }
+  }
+  say('paymentStatus','Payment has not been confirmed here. Refresh or contact jamie@nurseonyx.com before trying again.')
+  return
+ }
+ const response=await fetch('/api/store/enroll',{cache:'no-store'})
+ if(response.ok && (await response.json()).available===true){
+  el('enroll').hidden=false
+  say('description','NCLEX-RN® Prep · $49 plus applicable tax for 12 months. No automatic renewal.')
+  say('badge','Enrollment open')
+  if(query.get('payment')==='cancel')say('paymentStatus','Checkout canceled.')
+ }
+}
+el('enroll').onclick=async()=>{
+ el('enroll').disabled=true
+ say('paymentStatus','Opening secure checkout…')
+ try{
+  const res=await fetch('/api/store/enroll',{method:'POST',headers:{Authorization:'Bearer '+await bearer()}})
+  const result=await res.json()
+  if(!res.ok || new URL(result.url).origin!=='https://checkout.stripe.com')throw Error()
+  location.assign(result.url)
+ }catch{
+  say('paymentStatus','Checkout could not open. Refresh your account and check your access before retrying.')
+  el('enroll').disabled=false
+ }
+}

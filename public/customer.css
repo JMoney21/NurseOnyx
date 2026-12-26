@@ -64,3 +64,5 @@ form{max-width:470px}
 #catalogRows strong{overflow-wrap:anywhere}
 #catalogRows .link{margin:0}
 #period,#catalogStatus{font-size:14px;color:#536073}
+
+#enroll{margin-top:10px}#paymentStatus:not(:empty){margin-top:14px;font-size:14px;background:#121e32;padding:10px;border-radius:8px}

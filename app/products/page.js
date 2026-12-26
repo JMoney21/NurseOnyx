@@ -1,3 +1,4 @@
+import {available} from "../api/store/sales.mjs"
 import Storefront from "./Storefront"
 
 export const dynamic="force-dynamic"
@@ -9,7 +10,7 @@ export default async function Products(){
       headers:{apikey},cache:"no-store",signal:AbortSignal.timeout(10000)
     })
     if(!res.ok)throw Error("Unavailable")
-    return <Storefront items={await res.json()}/>
+    return <Storefront items={await res.json()} selling={await available()}/>
   }catch{
     return <main style={{padding:40}}><h1>Store temporarily unavailable</h1><a href="/products">Retry</a> · <a href="/account">My courses</a></main>
   }

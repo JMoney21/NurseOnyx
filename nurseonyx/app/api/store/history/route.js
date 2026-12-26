@@ -5,7 +5,7 @@ const validId = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 // Read-only. A payment is never a substitute for the learning portal's access checks.
 export async function GET(request){
   const {NEXT_PUBLIC_SUPABASE_URL:db,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:publicKey,
-    STORE_HISTORY_READ_KEY:readKey,STRIPE_TEST_SECRET_KEY:testKey,STORE_TEST_USER_ID:testId}=process.env
+    STORE_HISTORY_READ_KEY:historyKey,NCLEX_STRIPE_KEY:liveKey,STRIPE_TEST_SECRET_KEY:testKey,STORE_TEST_USER_ID:testId}=process.env
   const Authorization=request.headers.get('authorization')
   if(!Authorization?.startsWith('Bearer '))return reply({},401)
   if(!db||!publicKey)return reply({},503)
@@ -15,9 +15,10 @@ export async function GET(request){
     if(!auth.ok)return reply({},auth.status>=500?503:401)
     const {id}=await auth.json()
     if(!validId.test(id))return reply({},401)
+    const readKey=historyKey||liveKey
     const sandbox=!readKey && id===testId && testKey?.startsWith('sk_test_')
     const key=sandbox?testKey:readKey
-    if(!sandbox && !key?.startsWith('rk_live_'))return reply({configured:false})
+    if(!sandbox && !/^(rk|sk)_live_/.test(key))return reply({configured:false})
     const args=new URLSearchParams({query:"metadata['learner']:'"+id+"' AND metadata['sku']:'nurseonyx-prep-12m' AND status:'succeeded'",limit:'100','expand[]':'data.latest_charge'})
     const res=await fetch('https://api.stripe.com/v1/payment_intents/search?'+args,{...options,headers:{Authorization:'Bearer '+key}})
     if(!res.ok)return reply({},503)

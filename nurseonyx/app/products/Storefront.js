@@ -75,7 +75,7 @@ const sample = [
     review: "Draft for faculty review",
   },
 ];
-function Featured({ product }) {
+function Featured({ product, selling }) {
   const [i, I] = useState(0),
     [p, P] = useState([]),
     [feedback, F] = useState(false),
@@ -101,7 +101,7 @@ function Featured({ product }) {
   return (
     <section id="prep" className="shop-hero nxPrep">
       <div>
-        <div className="shop-kicker">DIGITAL LEARNING　 /　 FREE PREVIEW</div>
+        <div className="shop-kicker">DIGITAL LEARNING　 /　 {selling?"OPEN FOR ENROLLMENT":"FREE PREVIEW"}</div>
         <h1>{product.name}</h1>
         <p>{product.description}</p>
         <div className="nxSpecs">
@@ -123,8 +123,10 @@ function Featured({ product }) {
         <div className="nxPrice">
           <b>{usd(product.cents)}</b> for 12 months · One payment
         </div>
-          <p>Full course opens after faculty review. No payment is due today.</p>
-          <a className="shop-button" href={inquiry(product)}>Request launch access →</a><br />
+          {selling ? <><p>One payment plus applicable tax. Sign in to keep your course and progress together. No automatic renewal.</p>
+          <a className="shop-button" href="/account#enroll">Enroll for $49 →</a></> :
+          <><p>Full course opens after faculty review and checkout setup. No payment is due today.</p>
+          <a className="shop-button" href={inquiry(product)}>Request launch access →</a></>}<br />
         <a className="nxAll" href="/account">My courses · Sign in or register</a><br />
         <a href="#catalog" className="nxAll">
           Browse all products ↓
@@ -221,7 +223,7 @@ function inquiry(product) {
   const subject=product.id===1?"Notify me when NCLEX Prep opens":"Product inquiry · "+product.name
   return "mailto:jamie@nurseonyx.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(product.id===1?"Please email me when the full NCLEX-RN Prep course opens for enrollment.":"I’m interested in "+product.name+". Could you send availability and ordering details?")
 }
-export default function Products({ items }) {
+export default function Products({ items, selling }) {
   const prep=items.find(p=>p.id===1)
   const kit=items.find(p=>p.id===3)
   const [cat, setCat] = useState("All products");
@@ -253,7 +255,7 @@ export default function Products({ items }) {
           <a href="/portal">Portal</a>
         </nav>
       </header>
-      {prep && <Featured product={prep} />}
+      {prep && <Featured product={prep} selling={selling} />}
       {kit && <section className="shop-feature">
         <Art kind={kit.icon} />
         <div>
@@ -287,7 +289,7 @@ export default function Products({ items }) {
             <article key={product.id}>
               <div className="shop-art">
                 <Art kind={product.icon} />
-                <span>{product.id===1 ? "FREE PREVIEW" : product.id===13 ? "PILOT" : "INQUIRE"}</span>
+                <span>{product.id===1 ? (selling?"ENROLL NOW":"FREE PREVIEW") : product.id===13 ? "PILOT" : "INQUIRE"}</span>
               </div>
               <div className="shop-info">
                 <small>{product.category}</small>
@@ -295,7 +297,7 @@ export default function Products({ items }) {
                 <p>{product.description}</p>
                 <strong>{usd(product.cents)}{product.id===1?" / 12 months":product.category==="Software"?" / student / year":product.category==="Digital learning"?" / year":""}</strong>
                 {product.id===1 ? (
-                  <a className="shop-button" href="#quiz">Try 3 free questions →</a>
+                  <a className="shop-button" href={selling?"/account#enroll":"#quiz"}>{selling?"Enroll for $49 →":"Try 3 free questions →"}</a>
                 ) : product.id===13 ? (
                   <a className="shop-button" href="/portal">Access portal</a>
                 ) : (
@@ -308,7 +310,7 @@ export default function Products({ items }) {
         {!filtered.length && <p>No matching products.</p>}
       </section>
       <footer>
-        Independent exam prep. Faculty review pending. Practice variants share
+        Independent exam prep. Practice variants share
         scenarios. No NCSBN affiliation or endorsement.
         <br />© {new Date().getFullYear()} NurseOnyx Clinical Education Systems
         · Educational simulation only.

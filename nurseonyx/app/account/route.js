@@ -19,7 +19,7 @@ export function GET(){
 <nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button><button data-view="manage" id="ownerTab" hidden>Products</button></nav>
 <section id="manage" class="card" hidden>
 <div class="row"><div><small>STORE OWNER</small><h3>Products</h3></div><button id="addProduct" class="gold">+ Add product</button></div>
-<p>Publish a listing to accept inquiries. Prices here do not change Stripe prices. Live checkout is off.</p>
+<p>Publish a listing to accept inquiries. Only NCLEX Prep supports checkout. Changing its $49 price or hiding it pauses new sales. Stripe pricing is managed separately.</p>
 <label>Find a product<input id="findProduct" type="search" placeholder="Search name or category"></label>
 <div id="catalogStatus" role="status"></div><div id="catalogRows"></div>
 <dialog id="editor" aria-labelledby="editorTitle"><form id="productForm">
@@ -37,7 +37,9 @@ export function GET(){
 <section id="courses" hidden>
 <div class="grid"><article class="feature"><div class="row"><small>EXAM PREP</small><b id="badge"></b></div>
 <h2>NCLEX-RN® Prep</h2><div class="sub">8 lessons　 /　 2,000 practice questions</div>
-<p id="description"></p><a class="gold" id="course" href="/learn">Open course →</a></article>
+<p id="description"></p><a class="gold" id="course" href="/learn">Open course →</a>
+<button type="button" class="gold" id="enroll" hidden>Buy 12 months · $49</button>
+<div role="status" id="paymentStatus"></div></article>
 <aside class="card"><small>STUDY PLAN</small><h3 id="countdown">Set an exam date</h3><p id="target">See how much study time you have left.</p><button class="link" id="edit">Edit study plan →</button></aside></div>
 <div class="card strip row"><div><small>LEARNING PORTAL</small><h3 id="sync"></h3><p id="detail"></p></div><a id="portalLink" href="/learn">Open portal ↗</a></div>
 </section>
