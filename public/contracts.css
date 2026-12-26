@@ -1,0 +1,41 @@
+.ctHead,.ctTools,.ctBrand,.ctLine{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ctHead{margin-bottom:20px}.ctHead h2{font-size:30px;letter-spacing:-1px}.ctHead button,.ctTools button{font-size:14px}
+.ctGrid{display:grid;grid-template-columns:38% 1fr;gap:24px;align-items:start}
+#ctForm,.ctRight{background:white;border-radius:16px;border:1px solid #d9dfea;min-width:0;padding:22px}
+.ctType{display:flex;background:#edf1f6;padding:4px;border-radius:10px}
+.ctType button{flex:1;font-size:14px;padding:9px 2px;border-radius:7px}
+.ctType [aria-pressed=true]{background:#112441;color:#ffcf37}
+#ctFields fieldset{min-width:0;border:0;border-bottom:1px solid #ddd;padding:0 0 10px;margin:20px 0}
+#ctFields legend{font-weight:750;font-size:18px;padding:0}
+#contracts label{margin:12px 0;font-size:13px}
+#contracts input:not([type=checkbox]),#ctMode{padding:9px 11px;font-size:16px;width:100%;border-radius:7px;border:1px solid #b9c3d3;background:white;color:#14243c}
+#contracts input[type=checkbox]{display:inline;width:16px;height:16px;vertical-align:middle}
+.ctSig p,#ctInfo{font-size:13px}
+#ctTyped,.ctLine em{font:italic 24px Georgia;color:#16365f}
+#ctHand canvas{width:100%;touch-action:none;border:1px dashed #345175;border-radius:8px;margin-top:8px}
+#ctReview{margin-top:18px;width:100%}
+.ctRight{position:sticky;top:10px;padding:0;overflow:hidden;background:#e4e9f0}
+.ctTools{background:#102039;color:white;padding:14px 20px}
+.ctTools small{color:#ffcf37;letter-spacing:.08em}
+#ctPaper{max-height:calc(100dvh - 240px);overflow:auto;padding:18px;min-height:240px}
+#ctPaper article{background:white;box-shadow:0 2px 9px #14263d22;padding:6%;margin-bottom:15px;font:13px/1.4 Arial;color:#172e49;overflow-wrap:anywhere}
+.ctBrand{border-bottom:2px solid #edb824;padding-bottom:12px;font:bold 10px Arial;letter-spacing:1px}
+.ctBrand img{width:142px}
+#ctPaper h2{font:bold 1.8em/1.2 Arial;margin:.8em 0 .4em}
+#ctPaper h3{font:bold 1.16em/1.2 Arial;margin:1em 0 .3em}
+#ctPaper p{color:inherit;margin:.42em 0}
+#ctPaper dl{display:grid;grid-template-columns:29% 1fr;font-size:.94em}
+#ctPaper dt,#ctPaper dd{padding:.48em .7em;border-bottom:1px solid white;margin:0;background:#e7eef6;font-weight:bold}
+#ctPaper dd{background:#f6f8fb;font-weight:400}
+.ctLine canvas{width:45%;height:auto}
+#ctApprove,#ctInfo:not(:empty){background:white;padding:12px 18px}
+@media(max-width:800px){.ctGrid{display:block}#ctForm{max-width:none}.ctRight{margin-top:15px;position:static}.ctHead h2{font-size:23px}#ctPaper{padding:6px}#ctPaper article{font-size:11px}.ctTools{padding:12px}.ctBrand img{width:110px}}
+@media print{
+@page{size:letter;margin:.6in}
+body:has(#contracts:not([hidden])) :is(header,footer,.intro,.tabs,.ctHead,#ctForm,.ctTools,#ctApprove,#ctInfo,#notice){display:none!important}
+body:has(#contracts:not([hidden])),#contracts .ctGrid,#contracts .ctRight,#ctPaper,main.wrap:has(#contracts:not([hidden])){margin:0;padding:0;display:block;width:100%;border:0;background:white;position:static;overflow:visible;max-height:none}
+#ctPaper article{padding:0;margin:0;box-shadow:none;font:10.5pt/1.29 Arial;break-before:page}
+#ctPaper article:first-child{break-before:auto}
+#ctPaper dt,#ctPaper dd{border-bottom:1px solid #ccd5dd;padding:.42em}
+.ctLine,.ctBrand,#ctPaper h3{break-inside:avoid}
+}
