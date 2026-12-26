@@ -41,6 +41,7 @@ function profile(){
  say('target',el('exam').value?'NCLEX target · '+day(date+'T12:00:00'):'See how much study time you have left.')
 }
 function course(a){
+ if(a.suspended&&!a.owner){say('badge','Paused');say('description','NCLEX Prep access is paused. Contact support for assistance.');say('course','Contact support');el('course').href='mailto:jamie@nurseonyx.com';say('sync','Account linked');say('detail','Your saved work is retained.');return}
  const active=a.access===true,reserved=a.seat===true,progress=a.rev>0
  say('badge',active?'Active':reserved?'Reserved':'Free preview')
  say('description',active?'Your course is available. Review lessons, build a quiz or revisit missed questions.':reserved?'Your seat is reserved. The full course will open after faculty review.':'No active course yet. Try three questions and review the explanations.')
@@ -87,6 +88,7 @@ function view(id){
   el(b.dataset.view).hidden=!active
  }
  if(id==='orders')purchases()
+ if(id==='sales' && !el('ownerTab').hidden)window.openSales?.()
  if(id==='contracts' && !el('ownerTab').hidden)window.contractDesk?.()
  if(id==='marketing' && !el('ownerTab').hidden)window.openMarketing?.()
  if(id==='manage' && !el('ownerTab').hidden)loadProducts()
@@ -96,8 +98,8 @@ async function openAccount(){
  user=await api('/auth/v1/user','GET',undefined,token)
  const a=await api('/rest/v1/rpc/nox_learn','POST',{cmd:{op:'read'}},token)
  if(!user.id||a.id!==user.id)throw Error('Please sign in again.')
- el('contractTab').hidden=el('marketingTab').hidden=el('ownerTab').hidden=a.owner!==true
- profile();course(a);checkoutOptions(a).catch(()=>{});view(a.owner===true && location.hash==='#contracts'?'contracts':a.owner===true && location.hash==='#marketing'?'marketing':a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
+ el('salesTab').hidden=el('contractTab').hidden=el('marketingTab').hidden=el('ownerTab').hidden=a.owner!==true
+ profile();course(a);checkoutOptions(a).catch(()=>{});view(a.owner===true && location.hash==='#sales'?'sales':a.owner===true && location.hash==='#contracts'?'contracts':a.owner===true && location.hash==='#marketing'?'marketing':a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
  el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;say('notice','')
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
@@ -223,7 +225,7 @@ el('productForm').onsubmit=e=>{e.preventDefault();return changeProduct(false)}
 
 async function checkoutOptions(account){
  const query=new URLSearchParams(window.location.search)
- if(account.access || account.seat){
+ if(account.suspended || account.access || account.seat){
   if(query.get('payment')==='return'&&account.access)say('paymentStatus','Your course is available.')
   return
  }

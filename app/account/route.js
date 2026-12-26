@@ -6,7 +6,7 @@ export function GET(){
  return new Response(`<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
-<script type="application/json" id="config">${config}</script><script src="/customer.js?v=contracts1" defer></script><script src="/marketing-center.js" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script></head>
+<script type="application/json" id="config">${config}</script><script src="/customer.js?v=owner2" defer></script><script src="/marketing-center.js" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js" defer></script></head>
 <body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/products">Store</a><a href="/portal">School portal</a><button id="logout" hidden>Sign out</button></nav></div></header>
 <main class="wrap">
 <section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p>Use your learning portal email to find your courses and receipts.</p>
@@ -16,7 +16,7 @@ export function GET(){
 <div id="notice" role="status">Opening your account…</div>
 <section id="desk" hidden>
 <div class="intro row"><div><small>STUDENT DASHBOARD</small><h1 id="hello">My account</h1><p id="identity"></p></div><button id="avatar" aria-label="Edit profile"></button></div>
-<nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button><button data-view="manage" id="ownerTab" hidden>Products</button><button data-view="marketing" id="marketingTab" hidden>Marketing</button><button id="contractTab" data-view="contracts" hidden>Contracts</button></nav><section id="contracts" hidden></section>
+<nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button><button data-view="manage" id="ownerTab" hidden>Products</button><button data-view="marketing" id="marketingTab" hidden>Marketing</button><button id="contractTab" data-view="contracts" hidden>Contracts</button><button data-view="sales" id="salesTab" hidden>Customers &amp; orders</button></nav><section id="sales" hidden></section><section id="contracts" hidden></section>
 <section id="marketing" hidden>
 <div class="mSide">
 <small>MARKETING</small>

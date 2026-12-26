@@ -1,0 +1,28 @@
+#sales .sh,#salesSearch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#sales h2{font-size:30px;letter-spacing:-1px}
+#sales h3{font-size:20px;margin:9px 0 3px}
+#salesStats,.shopGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
+#salesStats>div{background:#102138;color:white;padding:16px 22px;border-radius:14px}
+#salesStats small{color:#ffcf38}
+#salesStats strong{font-size:29px;display:block}
+#salesGate{background:#fff2ca;padding:11px 16px;border-radius:9px;color:#594211}
+.shopGrid{grid-template-columns:1.03fr 1fr;align-items:start}
+.shopBox{background:white;border:1px solid #d4ddea;border-radius:14px;padding:21px;min-width:0;font-size:14px;overflow-wrap:anywhere}
+#salesModes button,#sales select,.shopAction{padding:9px 13px;border:1px solid #d5dde6;border-radius:8px;background:white;color:#263852;font:600 14px system-ui}
+#salesModes button[aria-pressed=true]{background:#12243d;color:white}
+#salesSearch{margin:16px 0;max-width:none}
+#salesSearch input{flex:1;margin:0}
+#salesList{margin:12px 0}
+#salesList button{width:100%;display:block;text-align:left;padding:14px;border:1px solid #e1e5ea;border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
+#salesList button[aria-pressed=true]{border-color:#c28c00;background:#fffaea}
+#salesList b,#salesList small{display:block}
+#salesList small{margin-top:6px;letter-spacing:.03em}
+#salesList span:not(.shopTag){font-weight:400;color:#54657b}
+.shopTag{float:right;padding:3px 8px;font-size:12px;border-radius:7px;background:#dff3f2;color:#0c5c57}
+#sales p{font-size:13px;margin-bottom:12px}
+.shopLine{border-bottom:1px solid #edf1f5;padding:7px 0}
+#saleDetail a{display:block;margin-top:14px;color:#005a70;text-decoration:underline}
+#saleDetail textarea{display:block;width:100%;padding:10px;border:1px solid #afb9c5;border-radius:9px;margin-top:10px;min-height:70px;font:14px system-ui}
+#saleDetail .shopAction{margin:10px 6px 12px 0}
+#saleDetail .gold{margin-right:8px}
+@media(max-width:800px){.shopGrid{grid-template-columns:minmax(0,1fr)}#salesStats{gap:5px}#salesStats>div{padding:10px}#salesStats small{letter-spacing:0}.shopBox{padding:13px}#salesList{max-height:350px;overflow:auto}}
