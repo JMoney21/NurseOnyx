@@ -43,7 +43,7 @@ export default function Home(){
     setPanel(which);
     modal.current.showModal();
   }
-  const links=<><a href="#platform">Platform</a><a href="#faculty">For Educators</a><a href="/products">Products</a><a href="#about">About</a></>;
+  const links=<><a href="#platform">Platform</a><a href="#faculty">For Educators</a><a href="/products">Products</a><a href="#about">About</a><a href="/account">My Account</a></>;
   const demo=<button className="nxButton" onClick={()=>open('demo')}>Request a Demo <span aria-hidden="true">→</span></button>;
   return <main className="nxHome">
     <header>
@@ -83,7 +83,7 @@ export default function Home(){
         <article><h3>03 · Debrief together</h3><p>Use the medication record, flowsheets, and notes to discuss what students noticed and documented.</p></article>
       </div>{demo}
     </section>
-    <footer id="about"><strong>About NurseOnyx</strong><p>NurseOnyx brings charting, barcode scanning, and bedside monitoring together for nursing education. For simulation with fictional patients only.</p><a href="/portal">Portal Login →</a></footer>
+    <footer id="about"><strong>About NurseOnyx</strong><p>NurseOnyx brings charting, barcode scanning, and bedside monitoring together for nursing education. For simulation with fictional patients only.</p><a href="/account">My account →</a> · <a href="/portal">Portal Login →</a></footer>
     <dialog ref={modal} aria-label={panel==='video'?'NurseOnyx platform walkthrough':'Request a demo'} onClose={()=>setPanel('')} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
       <div className={'nxPanel '+(panel==='video'?'nxMovie':'')}>
         <button aria-label="Close" className="nxClose" onClick={()=>modal.current.close()}>×</button>
@@ -95,4 +95,5 @@ export default function Home(){
     </dialog>
   </main>;
 }
+
 

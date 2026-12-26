@@ -1,0 +1,53 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f4f5f7;color:#131d2c;font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1100px,91%);margin:auto}
+.row,nav,.purchase{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{background:#050608;color:white;border-bottom:3px solid #ffc729}
+header .wrap{min-height:80px}
+img{width:195px;display:block}
+a,button{color:inherit;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+button{padding:0;border:0;background:none}
+a:hover,button:hover{text-decoration:underline}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #379dec;outline-offset:4px}
+nav{font-size:14px;gap:27px}
+#logout{color:#ffd242}
+.intro{margin:48px 0 28px}
+small{font-size:11px;font-weight:800;letter-spacing:.15em;color:#586577}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.05em;line-height:1.15;margin:6px 0}
+p,#records{color:#5e6a7d;margin-top:8px}
+#avatar{flex:none;width:51px;height:51px;border-radius:50%;background:#101928;color:#ffcf36;font-size:22px}
+.tabs{justify-content:start;border-bottom:1px solid #ccd3db;margin-bottom:25px;color:#596575}
+.tabs button{padding:12px 0;border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{color:#111923;border-color:#e9ac05}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.card,.feature{padding:clamp(22px,3vw,36px);border-radius:18px;background:white;border:1px solid #dee2e8;box-shadow:0 5px 16px #112c4906}
+.feature{position:relative;isolation:isolate;color:white;overflow:hidden;background:linear-gradient(115deg,#101a2c 28%,#182c48);border:0}
+.feature:after{content:"";position:absolute;z-index:-1;inset:0 0 0 62%;background:linear-gradient(90deg,#152338,transparent),repeating-linear-gradient(90deg,#adc4de17 0 1px,transparent 1px 22px),repeating-linear-gradient(#adc4de17 0 1px,transparent 1px 22px)}
+.feature:before{content:"";position:absolute;right:0;top:25%;height:48%;width:35%;background:#ffcb2d;filter:drop-shadow(0 0 8px gold);clip-path:polygon(0 55%,20% 55%,25% 46%,29% 55%,40% 55%,44% 69%,50% 5%,56% 87%,61% 55%,70% 55%,77% 43%,83% 55%,100% 55%,100% 57%,82% 57%,77% 46%,71% 57%,62% 57%,56% 95%,50% 17%,44% 76%,39% 57%,28% 57%,25% 49%,21% 57%,0 57%);z-index:-1}
+.feature small{color:#ffd341}
+#badge{font-size:12px;padding:5px 12px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff38}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;margin:17px 0 2px}
+.sub{font-size:14px;color:#d9e2ec}
+.feature p{color:#c8d2e2;max-width:62%;font-size:15px;margin:18px 0 24px}
+.gold{display:inline-block;background:#ffce33;color:#111820;padding:13px 22px;border-radius:9px;font-size:15px;font-weight:750}
+h3{font-size:24px;letter-spacing:-.03em;line-height:1.25;margin-top:14px}
+.link,.card a,#copy{text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.link,#copy{margin:24px 0 5px}
+.strip{margin-top:20px}
+.strip h3{margin-top:7px;font-size:20px}
+#portalLink{flex:none}
+footer.wrap{font-size:13px;color:#606b7a;margin:36px auto}
+.login{max-width:475px;margin:7vh auto 0}
+.login h1{font-size:32px}
+label{display:block;margin:18px 0;font-size:14px;font-weight:700}
+input{display:block;width:100%;min-width:0;font:16px system-ui;border:1px solid #afb9c5;border-radius:9px;padding:12px;margin-top:6px;background:white;color:#101a29}
+form{max-width:470px}
+#notice:not(:empty){text-align:center;margin:17px 0}
+#saved{display:inline-block;margin:10px}
+#member{margin-top:22px}
+.purchase{border-block:1px solid #e7eaef;padding:20px 0;margin:18px 0;color:#172539}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.intro{margin:28px 0 15px}header .wrap{flex-wrap:wrap;padding:12px 0;gap:12px}img{width:145px}nav{gap:16px;font-size:13px}.feature p{max-width:72%}.feature:before{width:25%;top:35%;height:35%}.strip,.purchase{align-items:start;flex-direction:column}.sub{font-size:12px}.feature:after{left:77%}.tabs{justify-content:space-between}.tabs button{white-space:nowrap}.card,.feature{padding:20px}#identity{font-size:14px}}
+@media(max-width:460px){header nav{width:100%}.feature p{font-size:14px}.login{margin-top:25px}}

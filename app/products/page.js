@@ -224,7 +224,7 @@ function Featured() {
         <div className="nxPrice">
           <b>$49</b> / year　·　Planned price
         </div>
-        <a className="nxAll" href="/learn">Learning portal · Sign in or register</a><br />
+        <a className="nxAll" href="/account">My courses · Sign in or register</a><br />
         <a href="#catalog" className="nxAll">
           Browse all products ↓
         </a>
@@ -339,6 +339,7 @@ export default function Products() {
           <a href="/products" aria-current="page">
             Products
           </a>
+          <a href="/account">My Account</a>
           <a href="/portal">Portal</a>
         </nav>
       </header>
@@ -427,3 +428,4 @@ export default function Products() {
     </main>
   );
 }
+
