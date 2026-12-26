@@ -6,7 +6,7 @@ const options=()=>({cache:'no-store',redirect:'error',signal:AbortSignal.timeout
 export const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}})
 function config(){
  const {NCLEX_STRIPE_KEY:key,NCLEX_PRICE_ID:price,NCLEX_WEBHOOK_SECRET:secret,SUPABASE_STORE_SECRET:service,NEXT_PUBLIC_SUPABASE_URL:db,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:anon}=process.env
- return {key,price,secret,service,db,anon}
+ return {key,price,secret,service:service||process.env.SUPABASE_SERVICE_ROLE_KEY,db,anon}
 }
 async function stripe(path,body,idem){
  const headers={Authorization:'Bearer '+config().key}

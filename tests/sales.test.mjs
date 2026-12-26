@@ -20,11 +20,11 @@ test('NCLEX only, closed by default, signed verification and refund handling',as
  t.after(()=>global.fetch=previous)
  let ready=false,access=false
  const records=[]
- Object.assign(process.env,{NCLEX_SALES:'off',NCLEX_STRIPE_KEY:'rk_live_mock',NCLEX_PRICE_ID:price,NCLEX_WEBHOOK_SECRET:secret,SUPABASE_STORE_SECRET:'sb_secret_example',NEXT_PUBLIC_SUPABASE_URL:'https://example.test',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'test'})
+ Object.assign(process.env,{NCLEX_SALES:'off',NCLEX_STRIPE_KEY:'rk_live_mock',NCLEX_PRICE_ID:price,NCLEX_WEBHOOK_SECRET:secret,SUPABASE_STORE_SECRET:'',SUPABASE_SERVICE_ROLE_KEY:'sb_secret_example',NEXT_PUBLIC_SUPABASE_URL:'https://example.test',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'test'})
  let fields
  global.fetch=async(url,opts)=>{
   if(url.endsWith('nox_store_ready'))return Response.json(ready)
-  if(url.endsWith('nox_record_prep')){records.push(JSON.parse(opts.body));return new Response(null,{status:204})}
+  if(url.endsWith('nox_record_prep')){assert.equal(opts.headers.apikey,'sb_secret_example');records.push(JSON.parse(opts.body));return new Response(null,{status:204})}
   if(url.endsWith('nox_learn'))return Response.json({access,seat:false,id:uid})
   if(url.includes('/prices/'))return Response.json({active:true,livemode:true,currency:'usd',unit_amount:4900,id:price,type:'one_time',tax_behavior:'exclusive',product:{active:true,metadata:{sku},tax_code:'txcd_20060058'}})
   if(url.endsWith('/sessions')){
@@ -40,6 +40,10 @@ test('NCLEX only, closed by default, signed verification and refund handling',as
  process.env.NCLEX_SALES='enabled'
  assert.equal((await enroll(request)).status,409)
  ready=true
+ const stripeKey=process.env.NCLEX_STRIPE_KEY
+ delete process.env.NCLEX_STRIPE_KEY
+ assert.equal(await available(),false)
+ process.env.NCLEX_STRIPE_KEY=stripeKey
  assert.equal((await enroll(request)).status,200)
  assert.equal(fields.get('line_items[0][price]'),price)
  assert.equal(fields.get('payment_intent_data[metadata][learner]'),uid)

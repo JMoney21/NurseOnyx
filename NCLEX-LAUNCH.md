@@ -11,6 +11,6 @@ The only supported SKU is nurseonyx-prep-12m. No physical product or school lice
    - NCLEX_STRIPE_KEY — restricted live key for Checkout Session creation and reading, prices, products, Payment Intents, search and charges
    - NCLEX_PRICE_ID — matching live price
    - NCLEX_WEBHOOK_SECRET — endpoint signing secret
-   - SUPABASE_STORE_SECRET — Supabase server secret, kept exclusively on the server to call nox_record_prep
+   - SUPABASE_SERVICE_ROLE_KEY — existing Supabase server secret (optional dedicated override SUPABASE_STORE_SECRET), kept exclusively on the server to call nox_record_prep
 5. Verify webhook delivery and the fulfillment flow in an isolated environment before enabling NCLEX_SALES=enabled in production and redeploying. Run node --test tests/*.mjs. Automated Stripe tests use simulated responses only. Confirm the store enrollment link appears only for NCLEX. Verify enrollment, tax, receipt, course delivery and refund using an authorized purchase. Monitor failed Stripe deliveries.
 6. To pause sales, unset NCLEX_SALES and redeploy. Keep webhook credentials and price ID to fulfill existing sessions. Do not rotate prices without reconciling open sessions and older refunds.
