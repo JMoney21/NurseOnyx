@@ -54,12 +54,17 @@ function list(){
  m('More').hidden=section==='overview'||found.length<=n
 }
 function show(which){
+ if(section==='partners' && which!=='partners' && !window.brandDesk.leave())return
  section=which;limit=30
+ const brands=which==='partners'
+ m('Partners').hidden=!brands
+ m('Notice').hidden=m('Mode').hidden=brands
+ if(brands)window.brandDesk.open()
  const isHome=section==='overview',isEmail=section==='emails'
- m('Title').textContent=({overview:'Marketing overview',contacts:'Contacts',emails:'Email campaigns',referrals:'Referrals'})[section]
+ m('Title').textContent=({partners:'Founding Brand Partners',overview:'Marketing overview',contacts:'Contacts',emails:'Email campaigns',referrals:'Referrals'})[section]
  document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===section)))
  m('Graphs').hidden=m('Stats').hidden=!isHome
- m('List').hidden=m('Export').hidden=isEmail
+ m('List').hidden=m('Export').hidden=isEmail||brands
  m('Drafts').hidden=!isEmail; if(isEmail){updateMail();configure()}
  m('Sub').textContent=isHome?'Recent contacts':section==='referrals'?'Referred students':'All contacts'
  m('All').hidden=!isHome;m('Search').hidden=isHome;m('Search').value=''
