@@ -54,7 +54,7 @@ function list(){
  m('More').hidden=section==='overview'||found.length<=n
 }
 function show(which){
- section=which;limit=30
+ section=which;limit=30; if(typeof partnerPanel!=='undefined')partnerPanel.hidden=true
  const isHome=section==='overview',isEmail=section==='emails'
  m('Title').textContent=({overview:'Marketing overview',contacts:'Contacts',emails:'Email campaigns',referrals:'Referrals'})[section]
  document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===section)))
@@ -242,6 +242,39 @@ function proof(test){
 }
 m('Back').onclick=()=>m('Proof').close()
 m('Test').onclick=()=>proof(true);m('Preview').onclick=()=>proof(false)
+
+/* Founding partners: draft-only workspace, no delivery calls. */
+const partnerPanel=node('section'); partnerPanel.hidden=true; partnerPanel.className='card';
+m('Drafts').after(partnerPanel);
+const partnerNav=node('button','Brand partnerships');partnerNav.type='button';m('Drafts').before(partnerNav);
+const seed=[['FIGS','stat@wearfigs.com','Apparel',15],['Clove','group-orders@goclove.com','Footwear',20],['Uniform Advantage','','Uniforms',20],['Scrubs & Beyond','','Retail',20],['JAANUU','support@jaanuu.com','Apparel',20],['Eko Health','','Clinical technology',15],['Littmann','','Clinical equipment',10],['Nurse Yard','support@nurseyard.com','Wellness',20]];
+const pp='/rest/v1/nox_partnerships';
+const stagesP=['Pending','Contacted','Replied','Negotiating','Secured','Declined','Opted out'];
+let partners=[],current=null;
+partnerPanel.innerHTML='<h2>Founding Brand Partners 2027</h2><p>Draft only · No automatic sending. Verify contact addresses before outreach.</p><p id="pStatus" role="status"></p><button id="pSeed">Add founding targets</button> <button id="pNew">New contact</button><div id="pList"></div><form id="pForm" hidden><label>Company<input id="pCompany" required maxlength="150"></label><label>Contact email<input id="pEmail" type="email"></label><label>Category<input id="pCategory"></label><label>Target discount (%)<input id="pDiscount" type="number" min="0" max="100"></label><label>Status<select id="pStage"></select></label><label>Last outreach date<input id="pDate" type="date"></label><label>Notes<textarea id="pNotes"></textarea></label><button type="submit">Save contact</button></form><hr><h3>Email campaign composer</h3><label>Sequence<select id="pStep"><option value="0">Day 1 · Invitation</option><option value="1">Day 7 · Follow-up</option><option value="2">Day 14 · Final follow-up</option></select></label><button id="pTemplate">Load personalized draft</button><label>Subject<input id="pSubject"></label><label>Body<textarea id="pBody" rows="12"></textarea></label><button id="pSaveDraft">Save draft</button> <button id="pCopy">Copy email</button> <button id="pHtml">Download branded HTML</button><div id="pPreview" style="margin-top:16px;background:#fff;color:#171717;padding:20px;border-top:5px solid #eab308;white-space:pre-wrap"></div>';
+const p=id=>document.getElementById('p'+id);
+for(const s of stagesP)p('Stage').add(new Option(s,s));
+const pStatus=s=>p('Status').textContent=s;
+async function partnerRequest(method='GET',body,query=''){
+ const res=await fetch(url+pp+query,{method,headers:{apikey:key,Authorization:'Bearer '+await bearer(),'Content-Type':'application/json',Prefer:'return=representation'},body:body===undefined?undefined:JSON.stringify(body)});
+ if(!res.ok)throw Error('Partnership storage unavailable. Apply supabase/partnerships.sql and verify owner access.');
+ return res.json();
+}
+function due(r){if(!r.last_outreach||r.stage!=='Contacted')return '';const d=new Date(r.last_outreach+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+(r.step===0?7:14));return r.step>=2?'Sequence complete':'Next review '+d.toISOString().slice(0,10)}
+function renderPartners(){p('List').replaceChildren();for(const r of partners){const b=node('button',r.company+' · '+r.stage+' · '+(r.email||'Contact form required')+' '+due(r));b.type='button';b.style.display='block';b.onclick=()=>editPartner(r);p('List').append(b)}}
+async function loadPartners(){try{partners=await partnerRequest('GET',undefined,'?select=*&order=company.asc');renderPartners();pStatus(partners.length+' contacts · draft mode')}catch(e){pStatus(e.message)}}
+function editPartner(r){current=r;p('Form').hidden=false;for(const [id,k] of [['Company','company'],['Email','email'],['Category','category'],['Discount','discount'],['Stage','stage'],['Date','last_outreach'],['Notes','notes']])p(id).value=r?.[k]??(id==='Stage'?'Pending':'');p('Step').value=String(r?.step??0);p('Subject').value=r?.draft_subject||'';p('Body').value=r?.draft_body||'';previewPartner()}
+p('New').onclick=()=>editPartner(null);
+p('Seed').onclick=async()=>{try{for(const [company,email,category,discount] of seed){if(!partners.some(r=>r.company===company))await partnerRequest('POST',{company,email,category,discount})}await loadPartners()}catch(e){pStatus(e.message)}};
+p('Form').onsubmit=async e=>{e.preventDefault();try{const data={company:p('Company').value.trim(),email:p('Email').value.trim(),category:p('Category').value,discount:Number(p('Discount').value),stage:p('Stage').value,last_outreach:p('Date').value||null,notes:p('Notes').value};const out=await partnerRequest(current?'PATCH':'POST',data,current?'?id=eq.'+current.id:'');editPartner(out[0]);await loadPartners()}catch(e){pStatus(e.message)}};
+function previewPartner(){p('Preview').textContent='NURSEONYX | FOUNDING PARTNERS\n\n'+p('Subject').value+'\n\n'+p('Body').value+'\n\n[Business mailing address] · [Unsubscribe link]'}
+p('Template').onclick=()=>{const company=p('Company').value||'your company',category=p('Category').value||'healthcare',discount=p('Discount').value||'15',step=Number(p('Step').value);const subjects=[company+' × NurseOnyx | Founding Brand Partnership','Following up | NurseOnyx partnership','Final invitation | NurseOnyx founding partners'];const bodies=['Hello '+company+' Team,\n\nI am Jamie Vaughn, RN, founder of NurseOnyx, a nursing education and clinical simulation platform. We are inviting trusted '+category+' brands to join our founding member benefits program. We would love to explore an exclusive '+discount+'% member discount, affiliate opportunities, featured placement and collaborative promotions. Could you connect me with your partnerships team?','Hello '+company+' Team,\n\nI wanted to follow up on our founding brand partnership invitation. We would welcome a conversation about member discounts and affiliate opportunities. Is someone available for a brief introduction?','Hello '+company+' Team,\n\nI wanted to reach out one final time about our founding partner program. We are flexible on discount structures and promotional opportunities. Thank you for your consideration.'];p('Subject').value=subjects[step];p('Body').value=bodies[step]+'\n\nJamie Vaughn, RN\nFounder | NurseOnyx\nhttps://www.nurseonyx.com';previewPartner()};
+p('Subject').oninput=p('Body').oninput=previewPartner;
+p('SaveDraft').onclick=async()=>{if(!current){pStatus('Save the contact first.');return}try{const out=await partnerRequest('PATCH',{draft_subject:p('Subject').value,draft_body:p('Body').value,step:Number(p('Step').value)},'?id=eq.'+current.id);current=out[0];await loadPartners();pStatus('Draft saved. No email sent.')}catch(e){pStatus(e.message)}};
+p('Copy').onclick=async()=>{try{await navigator.clipboard.writeText(p('Subject').value+'\n\n'+p('Body').value);pStatus('Draft copied.')}catch{pStatus('Copy unavailable; select the draft manually.')}};
+p('Html').onclick=()=>{const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');const html='<!doctype html><html><meta charset="utf-8"><body style="background:#f4f4f4;font-family:Arial"><div style="max-width:620px;margin:auto;background:white"><header style="background:#101010;color:#ffd21a;padding:24px;font-size:24px;font-weight:bold">NURSEONYX</header><main style="padding:24px;color:#222"><h2>'+esc(p('Subject').value)+'</h2><div style="white-space:pre-wrap">'+esc(p('Body').value)+'</div></main><footer style="padding:24px;border-top:3px solid #ffd21a">[Business mailing address] · [Unsubscribe link]</footer></div></body></html>';const a=node('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='nurseonyx-partnership-draft.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+partnerNav.onclick=()=>{partnerPanel.hidden=!partnerPanel.hidden;if(!partnerPanel.hidden)loadPartners()};
+
 template()
 document.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>show(b.dataset.show))
 m('Close').onclick=()=>m('Dialog').close()
