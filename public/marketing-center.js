@@ -54,14 +54,14 @@ function list(){
  m('More').hidden=section==='overview'||found.length<=n
 }
 function show(which){
- if(section==='partners' && which!=='partners' && !window.brandDesk.leave())return
+ if(['partners','schools'].includes(section) && which!==section && !window.brandDesk.leave())return
  section=which;limit=30
- const brands=which==='partners'
+ const brands=['partners','schools'].includes(which)
  m('Partners').hidden=!brands
  m('Notice').hidden=m('Mode').hidden=brands
- if(brands)window.brandDesk.open()
+ if(brands)window.brandDesk.open(which)
  const isHome=section==='overview',isEmail=section==='emails'
- m('Title').textContent=({partners:'Founding Brand Partners',overview:'Marketing overview',contacts:'Contacts',emails:'Email campaigns',referrals:'Referrals'})[section]
+ m('Title').textContent=({schools:'School prospects',partners:'Founding Brand Partners',overview:'Marketing overview',contacts:'Contacts',emails:'Email campaigns',referrals:'Referrals'})[section]
  document.querySelectorAll('[data-show]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.show===section)))
  m('Graphs').hidden=m('Stats').hidden=!isHome
  m('List').hidden=m('Export').hidden=isEmail||brands

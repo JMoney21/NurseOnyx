@@ -6,7 +6,7 @@ export function GET(){
  return new Response(`<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
-<script type="application/json" id="config">${config}</script><script src="/customer.js?v=owner2" defer></script><link rel="stylesheet" href="/partners.css"><script src="/partners.js" defer></script><script src="/marketing-center.js?v=partners1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
+<script type="application/json" id="config">${config}</script><script src="/customer.js?v=owner2" defer></script><link rel="stylesheet" href="/partners.css?v=reach2"><script src="/partners.js?v=reach2" defer></script><script src="/marketing-center.js?v=reach2" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
 <body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/products">Store</a><a href="/portal">School portal</a><button id="logout" hidden>Sign out</button></nav></div></header>
 <main class="wrap">
 <section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p>Use your learning portal email to find your courses and receipts.</p>
@@ -20,7 +20,7 @@ export function GET(){
 <section id="marketing" hidden>
 <div class="mSide">
 <small>MARKETING</small>
-<button data-show="overview">Overview</button><button data-show="contacts">Contacts</button><button data-show="emails">Email campaigns</button><button data-show="partners">Brand partners</button><button data-show="referrals">Referrals</button>
+<button data-show="overview">Overview</button><button data-show="contacts">Contacts</button><button data-show="emails">Email campaigns</button><button data-show="schools">School prospects</button><button data-show="partners">Brand partners</button><button data-show="referrals">Referrals</button>
 <small>PUBLIC PAGES</small>
 <a href="/challenge">Student challenge ↗</a><a href="/schools">School programs ↗</a><a href="/ambassadors">Ambassadors ↗</a><a href="/resources">Study resources ↗</a>
 <p id="mMode">Manual email only</p>

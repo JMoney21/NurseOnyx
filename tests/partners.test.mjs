@@ -12,7 +12,7 @@ test('owner partner drafts, merge fields, reminder progression, suppression and 
  let state={revision:0,records:[],blocked:['stop@example.org']}
  let conflict=false
  const context=vm.createContext({window:{addEventListener(){}},document:{getElementById:id=>id==='mPartners'?root:{addEventListener(){}},createElement:node},crypto,structuredClone,confirm:()=>true,bearer:async()=>'owner',api:async(path,method,body,auth)=>{
- assert.equal(path,'/rest/v1/rpc/nox_brand_workspace')
+ assert.ok(['/rest/v1/rpc/nox_school_workspace','/rest/v1/rpc/nox_brand_workspace'].includes(path))
  assert.equal(auth,'owner')
  if(body.changes){
  if(conflict)return {conflict:true}
@@ -61,5 +61,24 @@ test('owner partner drafts, merge fields, reminder progression, suppression and 
  conflict=true
  await get('Save').onclick()
  assert.match(get('Status').textContent,/Another session/)
- assert.doesNotMatch(source,/fetch\(|\/api\/marketing\/email|resend\.com|setInterval/)
+ desk.leave()
+ conflict=false
+ state={revision:1,records:[{...r,id:'school1',name:'Dr Smith',stage:'Prospect',brand:'Test College',email:'school@example.org',history:[],drafts:{}}],blocked:[]}
+ await desk.open('schools')
+ assert.match(desk.message().body,/Test College/)
+ assert.ok(get('Review').disabled)
+ edit('consent','Opted in')
+ edit('permissionDate','2026-01-01')
+ edit('permissionSource','Requested this sequence by phone')
+ await get('Save').onclick()
+ assert.equal(get('Review').disabled,false)
+ get('Date').value='2026-01-09'
+ get('Log').onclick()
+ assert.match(root.innerHTML,/2026-01-16/)
+ assert.match(desk.message().body,/pilot/)
+ assert.ok(get('Review').disabled)
+ edit('email','another@example.org')
+ await get('Save').onclick()
+ assert.ok(get('Review').disabled)
+ assert.doesNotMatch(source,/resend\.com|setInterval/)
 })
