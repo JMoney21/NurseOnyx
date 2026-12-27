@@ -29,14 +29,20 @@ const suppressed=r=>r.stage==='Do not contact'||!!address(r)&&(blocked.includes(
 const due=r=>!paused(r)&&!suppressed(r)&&next(r)<steps.length&&r.due&&r.due<=today()
 function template(i){
  if(school)return [
- ['A 15-minute simulation demo for {{brand}}',`I’m Jamie Vaughn, RN, founder of NurseOnyx. When a student scans the wrong wristband, how does your faculty review what happened after the alert?
+ ['A simulated EHR for nursing students at {{brand}}',`I’m Jamie Vaughn, RN, founder of NurseOnyx. Where do your students practice managing a nursing shift from the first chart review through handoff?
 
-I’d love to show {{brand}} how NurseOnyx supports {{angle}}. In 15 minutes, we can walk through a simulated medication pass, a new order that needs acknowledgment, and the printable grading report instructors can use during debriefing.
+NurseOnyx is a simulated electronic health record built for nursing education. Students review provider notes, labs and imaging, organize hourly tasks, and document assessments, vital signs, intake and output, wounds and line care. They also work with the electronic MAR, verify medications by barcode, update care plans and give SBAR handoff.
 
-Would a short walkthrough be useful for your faculty? Reply with a convenient time or request a demo at https://www.nurseonyx.com/schools#demo`],
- ['Would a medication-pass pilot fit {{brand}}?',`I’m following up once about NurseOnyx. One way to try it at {{brand}} is to use a single skills-lab scenario. Students work in the simulated chart while faculty introduce a new order and review the student’s response.
+Faculty can assign patients, change vital signs and introduce timed orders while students stay in the chart. Then you can review nursing notes and printable grading reports together.
 
-Would you prefer a 15-minute faculty demo or a conversation about a small pilot? You can reply here or visit https://www.nurseonyx.com/schools. If the timing isn’t right, I’ll leave it here.`]
+Could I show your team at {{brand}} both views in 15 minutes? We can focus on {{angle}}. Reply with a time that works or request a walkthrough at https://www.nurseonyx.com/schools#demo`],
+ ['Could we try a case your faculty already teach at {{brand}}?',`I’m following up once about a NurseOnyx EHR pilot for {{brand}}.
+
+Imagine a student caring for a simulated patient with heart failure. The instructor changes the oxygen saturation. What does the student notice on the monitor? How do they communicate the change, acknowledge a new order and document the reassessment?
+
+During a debrief, faculty can open the flowsheet, notes and care plan with the student and ask what changed their priorities. We can also use one of your own cases for a two-week classroom pilot.
+
+Would a 15-minute walkthrough help you decide? Reply with a convenient time or visit https://www.nurseonyx.com/schools#demo. If the timing isn’t right, I’ll leave it here.`]
  ][i]
  return [
  ['A NurseOnyx member discount with {{brand}}?',`I’m Jamie Vaughn, RN, founder of NurseOnyx. We help nursing students practice clinical documentation, medication safety and NCLEX prep.
@@ -54,7 +60,8 @@ Does {{brand}} already have an affiliate or student program we should apply thro
 If the timing is right, could you share the best next step? Otherwise I’ll close the loop here. Thanks for your time.`]
  ][i]
 }
-const expand=t=>t.replace(/{{(name|brand|angle)}}/g,(_,k)=>current[k].trim()||({name:current.brand+' team',brand:'your brand',angle:school?'nursing simulation':'clinical essentials'})[k])
+const focus=()=>['medication administration and clinical documentation','simulation debriefing and medication safety',''].includes(current.angle.trim())?'a full shift from chart review to handoff':current.angle.trim()
+const expand=t=>t.replace(/{{(name|brand|angle)}}/g,(_,k)=>school&&k==='angle'?focus():current[k].trim()||({name:current.brand+' team',brand:'your brand',angle:school?'nursing simulation':'clinical essentials'})[k])
 function message(){
  const subject=expand(key('Subject').value)
  const body=expand(key('Body').value)
@@ -96,10 +103,17 @@ function layout(){
  <div class="bpPair">${field('brand',school?'School':'Brand')}<label>Stage<select name="stage">${options(stages,current.stage)}</select></label>
  ${field('name','Contact name')}${field('role','Role')}${field('email','Email','email')}${field('phone','Phone','tel')}${field('channel','Contact route')}${field('source','Source URL','url')}</div>
  <a id="bpSource" target="_blank" rel="noopener noreferrer">Visit contact page ↗</a>
- <label>${school?'Demo focus':'Member need · completes “shopping for…”'}<input name="angle" maxlength="300" value="${esc(current.angle)}"></label>
+ <label>${school?'Demo focus':'Member need · completes “shopping for…”'}<input name="angle" maxlength="300" value="${esc(school?focus():current.angle)}"></label>
  <details><summary>${school?'Demo, pilot & notes':'Offer, discount code & notes'}</summary>${field('offer',school?'Pilot details':'Proposed terms or code')}${school?field('demo','Demo date','date'):''}<label>Private notes<textarea name="notes" maxlength="5000">${esc(current.notes)}</textarea></label></details>
  <div class="bpPermission">
- ${school?'<details><summary>First contact · phone script</summary><p>Hi, this is Jamie Vaughn, RN, with NurseOnyx. Who coordinates nursing simulation? May I email you a short demo invitation and one follow-up about our simulated EHR? Which address should I use?</p></details>':''}
+ ${school?`<details><summary>First contact · phone script</summary>
+ <p>Hi, this is Jamie Vaughn. I’m a registered nurse and the founder of NurseOnyx. Could you connect me with whoever oversees simulation or clinical documentation for your nursing program?</p>
+ <b>When you reach faculty</b>
+ <p>What do your students use to practice charting a full shift before clinicals?</p>
+ <p>We built NurseOnyx so students can work through a shift in a simulated EHR, from reviewing their patients’ charts and planning hourly care to documenting assessments, managing medications and giving SBAR handoff. While they work, faculty can change vital signs or introduce new orders and then review how students responded.</p>
+ <p>Could I show your team both sides of the chart in 15 minutes? May I email you an invitation and one follow-up? Which address works best?</p>
+ <b>If they ask what’s included</b>
+ <p>Students can review labs, imaging and provider notes, follow bedside telemetry, chart flowsheets and intake and output, and document wounds, lines and drains on a body map. They can use the MAR with barcode checks, update care plans, write notes and message the care team. Faculty manage cohorts, assign patients, run scenarios and use printable grading reports for debriefing.</p></details>`:''}
  <label>Permission for this sequence<select name="consent">${options(['No opt-in','Opted in'],current.consent)}</select></label>
  ${field('permissionDate','Opt-in date','date')}${field('permissionSource','How did they opt in? Include evidence')}
  <small>Only record explicit permission for this email address. A public listing doesn’t count. Mark opt-outs Do not contact.</small></div>

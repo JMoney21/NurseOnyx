@@ -63,9 +63,11 @@ test('owner partner drafts, merge fields, reminder progression, suppression and 
  assert.match(get('Status').textContent,/Another session/)
  desk.leave()
  conflict=false
- state={revision:1,records:[{...r,id:'school1',name:'Dr Smith',stage:'Prospect',brand:'Test College',email:'school@example.org',history:[],drafts:{}}],blocked:[]}
+ state={revision:1,records:[{...r,id:'school1',name:'Dr Smith',stage:'Prospect',brand:'Test College',angle:'medication administration and clinical documentation',email:'school@example.org',history:[],drafts:{}}],blocked:[]}
  await desk.open('schools')
  assert.match(desk.message().body,/Test College/)
+ for(const term of ['electronic health record','SBAR','labs','grading reports','a full shift'])assert.ok(desk.message().body.includes(term),term)
+ assert.match(root.innerHTML,/phone script[\s\S]*bedside telemetry/)
  assert.ok(get('Review').disabled)
  edit('consent','Opted in')
  edit('permissionDate','2026-01-01')
