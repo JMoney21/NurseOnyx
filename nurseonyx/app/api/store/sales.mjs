@@ -11,14 +11,27 @@ function config(){
 async function stripe(path,body,idem){
  const headers={Authorization:'Bearer '+config().key}
  if(idem)headers['Idempotency-Key']=idem
+ if(body)headers['Content-Type']='application/x-www-form-urlencoded'
  const r=await fetch('https://api.stripe.com/v1/'+path,{...options(),method:body?'POST':'GET',headers,body})
  if(!r.ok){
   // Log only a bounded category. Stripe error messages can contain credentials.
   let code='stripe-'+r.status
+  const error=(await r.json().catch(()=>null))?.error
+  const message=error?.message||''
   if(r.status===403){
-   const message=(await r.json().catch(()=>null))?.error?.message||''
-   if(/rak_price_read/i.test(message))code='stripe-price-permission'
+   if(/rak_checkout_session_write|checkout.sessions.write/i.test(message))code='stripe-checkout-write'
+   else if(/rak_checkout_session_read/i.test(message))code='stripe-checkout-read'
+   else if(/rak_price_read/i.test(message))code='stripe-price-permission'
    else if(/rak_product_read/i.test(message))code='stripe-product-permission'
+   else if(/rak_payment_intent|payment.intent/i.test(message))code='stripe-payment-permission'
+   else if(/rak_tax|automatic.tax|stripe tax/i.test(message))code='stripe-tax-permission'
+  }else if(r.status===400){
+   if(/automatic_tax|automatic tax|stripe tax|tax settings|head office|origin address/i.test(message))code='stripe-tax-setup'
+   else if(/payment.method|card payments/i.test(message))code='stripe-payment-method'
+   else if(/urlencoded|content.type/i.test(message))code='stripe-format'
+   else if(error?.param==='line_items[0][price]')code='stripe-price'
+   else if(error?.code==='parameter_unknown')code='stripe-parameter'
+   else if(error?.code==='resource_missing')code='stripe-resource'
   }
   throw Object.assign(Error('Stripe unavailable'),{storeCode:code})
  }
@@ -91,27 +104,48 @@ export async function enrollmentStatus(request){
  }catch{ /* Keep the public result when the owner session cannot be verified. */ }
  return reply(response)
 }
-export async function enroll(req){
- const {db,anon,price}=config()
- const Authorization=req.headers.get('authorization')
- if(req.headers.get('origin')!==origin||!Authorization?.startsWith('Bearer '))return reply({},403)
- if(!await available())return reply({available:false},409)
- try{
-  const auth=await fetch(db+'/rest/v1/rpc/nox_learn',{...options(),method:'POST',headers:{apikey:anon,Authorization,'Content-Type':'application/json'},body:JSON.stringify({cmd:{op:'read'}})})
-  if(!auth.ok)return reply({},401)
-  const {id,access,seat,suspended}=await auth.json()
-  if(!uuid.test(id)||suspended===true||access!==false||seat!==false)return reply({existing:true},409)
-  const body=new URLSearchParams({mode:'payment',client_reference_id:id,'metadata[sku]':sku,
+// Live checkout and the manually invoked, unpublished release check share the
+// same request encoding, price, tax settings, metadata and return destinations.
+export function sessionFields(id,price){
+ return new URLSearchParams({mode:'payment',client_reference_id:id,'metadata[sku]':sku,
    'payment_intent_data[metadata][learner]':id,'payment_intent_data[metadata][sku]':sku,
    'line_items[0][price]':price,'line_items[0][quantity]':'1',
    'payment_method_types[0]':'card','automatic_tax[enabled]':'true',billing_address_collection:'required',
-   success_url:origin+'/account?payment=return',cancel_url:origin+'/account?payment=cancel'})
+   success_url:origin+'/account?payment=return',cancel_url:origin+'/account?payment=cancel#enroll'})
+}
+export async function createCheckoutSession(body,idem){
+ return stripe('checkout/sessions',body,idem)
+}
+export function validCheckoutSession(s,id){
+ return s?.livemode===true&&s.status==='open'&&s.amount_subtotal===4900&&s.client_reference_id===id&&
+  s.currency==='usd'&&typeof s.url==='string'&&/^https:\/\/checkout\.stripe\.com\//.test(s.url)&&new URL(s.url).origin==='https://checkout.stripe.com'
+}
+function problem(reason,status,category){
+ console.warn('[nox-checkout] '+reason)
+ return reply({error:category},status)
+}
+export async function enroll(req){
+ const {db,anon,price}=config()
+ const Authorization=req.headers.get('authorization')
+ if(req.headers.get('origin')!==origin)return problem('origin',403,'origin')
+ if(!Authorization?.startsWith('Bearer '))return reply({error:'signin'},401)
+ if(!await available())return reply({available:false,error:'closed'},409)
+ let stage='account'
+ try{
+  const auth=await fetch(db+'/rest/v1/rpc/nox_learn',{...options(),method:'POST',headers:{apikey:anon,Authorization,'Content-Type':'application/json'},body:JSON.stringify({cmd:{op:'read'}})})
+  if(!auth.ok)return auth.status===401||auth.status===403?reply({error:'signin'},401):problem('account-service',503,'account')
+  const {id,access,seat,suspended}=await auth.json()
+  if(!uuid.test(id)||typeof access!=='boolean'||typeof seat!=='boolean')return problem('account-shape',503,'account')
+  if(suspended===true||access||seat)return reply({existing:true,error:suspended?'paused':access?'active':'reserved'},409)
+  stage='stripe'
+  const body=sessionFields(id,price)
   const idem=createHash('sha256').update(body.toString()+Math.floor(Date.now()/86400000)).digest('hex')
-  const s=await stripe('checkout/sessions',body,idem)
-  if(s.livemode!==true||s.status!=='open'||s.amount_subtotal!==4900||s.client_reference_id!==id||
-     s.currency!=='usd'||new URL(s.url).origin!=='https://checkout.stripe.com')throw Error()
+  const s=await createCheckoutSession(body,idem)
+  if(!validCheckoutSession(s,id))return problem('session-response',502,'unavailable')
   return reply({url:s.url})
- }catch{return reply({},503)}
+ }catch(e){
+  return problem(e?.storeCode||stage+'-unreachable',503,stage==='account'?'account':'unavailable')
+ }
 }
 function authentic(raw,header,secret){
  const fields=(header||'').split(',').map(x=>x.trim().split('='))
