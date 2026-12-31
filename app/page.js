@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import './onyx-home.css';
 
 import {Header, Footer} from './site/Chrome'
@@ -40,6 +40,14 @@ function RequestForm(){
 }
 
 export default function Home(){
+  // Some email configurations return to the site root. Never forward tokens.
+  useEffect(()=>{
+    const fragment=new URLSearchParams(window.location.hash.slice(1))
+    if(fragment.get('type')==='signup'||fragment.get('error_code')==='otp_expired'){
+      const failed=fragment.has('error')||fragment.has('error_code')
+      window.location.replace('/account?signup='+(failed?'expired':'confirmed'))
+    }
+  },[])
   const modal=useRef(null);
   const [panel,setPanel]=useState('')
   const [index,choose]=useState(0)

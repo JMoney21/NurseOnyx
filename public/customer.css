@@ -45,7 +45,9 @@ footer.wrap{font-size:13px;color:#606b7a;margin:36px auto}
 label{display:block;margin:18px 0;font-size:14px;font-weight:700}
 input{display:block;width:100%;min-width:0;font:16px system-ui;border:1px solid #afb9c5;border-radius:9px;padding:12px;margin-top:6px;background:white;color:#101a29}
 form{max-width:470px}
-#notice:not(:empty){text-align:center;margin:17px 0}
+#notice:not(:empty){margin:13px 0;padding:10px 12px;border-radius:8px;background:#fff6db;color:#5c4002;font-size:14px}
+#loginMessage:not([hidden]){margin:15px 0 8px;padding:10px 13px;border-left:4px solid #f1b806;background:#fff7df;color:#442b00;font-weight:700;border-radius:3px 7px 7px 3px}
+#auth input{width:100%}
 #saved{display:inline-block;margin:10px}
 #member{margin-top:22px}
 .purchase{border-block:1px solid #e7eaef;padding:20px 0;margin:18px 0;color:#172539}

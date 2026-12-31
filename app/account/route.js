@@ -5,15 +5,15 @@ export function GET(){
  const config=JSON.stringify({url,key}).replaceAll('<','\\u003c')
  return new Response(`<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
-<script type="application/json" id="config">${config}</script><script src="/customer.js?v=prep3" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=school-demo2" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js?v=prep5" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
+<meta name="robots" content="noindex"><title>My account | NurseOnyx</title><link href="/customer.css?v=signin6" rel="stylesheet">
+<script type="application/json" id="config">${config}</script><script src="/customer.js?v=prep6" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=school-demo2" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js?v=prep5" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
 <body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/schools">For schools</a><a href="/products">Products</a><a href="/resources">Free guides</a><a href="/portal">Portal login</a><button id="logout" hidden>Sign out</button></nav></div></header>
 <main class="wrap">
-<section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p id="accountHint">Use your learning portal email to find your courses and receipts.</p>
+<section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><div role="status" id="loginMessage" hidden></div><p id="accountHint">Use your learning portal email to find your courses and receipts.</p>
+<div id="notice" role="status">Opening your account…</div>
 <form id="credentials"><label>Email address<input type="email" id="email" autocomplete="email" required></label><label>Password<input type="password" id="password" autocomplete="current-password" required></label>
 <button class="gold" id="submit">Sign in →</button></form>
 <button class="link" id="switch">Create an account</button> · <a href="/learn">School sign-in</a></section>
-<div id="notice" role="status">Opening your account…</div>
 <section id="desk" hidden>
 <div class="intro row"><div><small>STUDENT DASHBOARD</small><h1 id="hello">My account</h1><p id="identity"></p></div><button id="avatar" aria-label="Edit profile"></button></div>
 <nav class="tabs"><button data-view="courses">My courses</button><button data-view="orders">Purchases</button><button data-view="profile">Profile</button><button data-view="manage" id="ownerTab" hidden>Products</button><button data-view="marketing" id="marketingTab" hidden>Marketing</button><button id="contractTab" data-view="contracts" hidden>Contracts</button><button data-view="sales" id="salesTab" hidden>Customers &amp; orders</button></nav><section id="sales" hidden></section><section id="contracts" hidden></section>

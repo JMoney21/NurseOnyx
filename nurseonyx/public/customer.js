@@ -2,6 +2,36 @@
 const el=id=>document.getElementById(id)
 const {url,key}=JSON.parse(el('config').textContent)
 const storageKey='nox-learner'
+const signupKey='nox-signup-return'
+const confirmPath='/auth/v1/signup?redirect_to='+encodeURIComponent('https://www.nurseonyx.com/account')
+function afterSignup(email,immediate){
+ const enroll=location.hash==='#enroll'
+ try{sessionStorage.setItem(signupKey,JSON.stringify({email,enroll,until:Date.now()+30*60*1000}))}catch{}
+ // Leave the credentials behind and load the login screen in its default mode.
+ location.replace('/account?signup='+(immediate?'created':'pending')+(enroll?'#enroll':''))
+}
+function signupMessage(){
+ const hash=location.hash||''
+ const awaiting=location.search==='?signup=pending'
+ const created=location.search==='?signup=created'
+ const confirmed=location.search==='?signup=confirmed'||/(?:^#|&)type=signup(?:&|$)/.test(hash)
+ const expired=location.search==='?signup=expired'||/^#(?:error=|error_code=)/.test(hash)
+ if(!awaiting&&!created&&!confirmed&&!expired)return
+ let pending=null
+ try{pending=JSON.parse(sessionStorage.getItem(signupKey)||'null')}catch{}
+ if(!pending?.until||pending.until<Date.now())pending=null
+ const enroll=hash==='#enroll'||pending?.enroll===true
+ // Do not keep email confirmation credentials in history, redirects or storage.
+ window.history.replaceState(null,'','/account'+(enroll?'#enroll':''))
+ if(!pending||created||confirmed||expired)sessionStorage.removeItem(signupKey)
+ if(session())return
+ if(pending?.email)el('email').value=pending.email
+ say('authTitle','Sign in')
+ say('accountHint',expired?'This confirmation link is invalid or has expired. Try signing in if you already confirmed your email.':awaiting?'Check your inbox. Open the confirmation link, then sign in below.':created?'Your account is ready. Sign in with your email and password.':'Sign in with the email and password you used to register.')
+ say('loginMessage',expired?'Confirmation link expired':awaiting?'One more step':created?'Account created':'Email confirmation received')
+ el('loginMessage').hidden=false
+ if(pending?.email)el('password').focus?.({preventScroll:true})
+}
 const say=(id,text)=>{el(id).textContent=text}
 const session=()=>JSON.parse(sessionStorage.getItem(storageKey)||'null')
 const save=s=>sessionStorage.setItem(storageKey,JSON.stringify(s))
@@ -11,6 +41,7 @@ let user,joining=false,refresh,loadingOrders=false
 async function api(path,method='GET',data,token){
  const response=await fetch(url+path,{method,cache:'no-store',headers:{apikey:key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)})
  const result=await response.json().catch(()=>null)
+ if(!response.ok&&result?.error_code==='email_not_confirmed')throw Error('Confirm your email using the link in your inbox, then sign in.')
  if(!response.ok)throw Error(response.status===401?'Your session expired. Sign in again.':result?.msg||result?.error_description||'Unable to complete this request. Please try again.')
  return result
 }
@@ -105,7 +136,10 @@ async function openAccount(){
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
 el('edit').onclick=el('avatar').onclick=()=>view('profile')
 el('switch').onclick=()=>{
+ if(el('submit').disabled)return
  joining=!joining
+ el('loginMessage').hidden=true
+ say('accountHint',joining?'Use an email you can access. We’ll send a confirmation link.':location.hash==='#enroll'?'Sign in to continue to NCLEX-RN® Prep.':'Sign in with your email and password.')
  say('authTitle',joining?'Create your account':'Welcome back')
  say('switch',joining?'Already registered? Sign in':'Create an account')
  say('submit',joining?'Create account →':'Sign in →')
@@ -114,14 +148,18 @@ el('switch').onclick=()=>{
 }
 el('credentials').onsubmit=async e=>{
  e.preventDefault()
- el('submit').disabled=true;say('notice','Please wait…')
+ if(el('submit').disabled)return
+ const creating=joining,email=el('email').value.trim()
+ el('submit').disabled=true;el('switch').disabled=true;say('notice','Please wait…')
  try{
-  const s=await api(joining?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email:el('email').value.trim(),password:el('password').value})
+  const s=await api(creating?confirmPath:'/auth/v1/token?grant_type=password','POST',{email,password:el('password').value})
   el('password').value=''
-  if(!s.access_token){if(joining)el('switch').click();return say('notice','Check your email to confirm your account, then sign in.')}
+  if(creating)return afterSignup(email,!!s?.access_token)
+  if(!s?.access_token)throw Error('Sign in again after confirming your email.')
+  sessionStorage.removeItem(signupKey)
   save(s);await openAccount()
  }catch(error){say('notice',error.message)}
- finally{el('submit').disabled=false}
+ finally{el('submit').disabled=false;el('switch').disabled=false}
 }
 el('preferences').onsubmit=async e=>{
  e.preventDefault()
@@ -142,8 +180,10 @@ el('logout').onclick=async()=>{
 }
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
 if(location.hash==='#enroll')say('accountHint','Sign in or create an account for NCLEX-RN® Prep. We’ll check for existing school access before you pay.')
+if(!session())el('auth').hidden=false
+signupMessage()
 if(session())openAccount().catch(error=>{el('auth').hidden=false;say('notice',error.message)})
-else{el('auth').hidden=false;say('notice','')}
+else{el('auth').hidden=false;say('notice',location.search==='?signin=expired'?'Your session expired. Sign in again to continue enrollment.':'')}
 
 let catalog=[],editing=null,saving=false
 const productsPath='/rest/v1/nox_products'
@@ -254,16 +294,35 @@ async function checkoutOptions(account){
   if(query.get('payment')==='cancel')say('paymentStatus','Checkout canceled.')
  }else if(location.hash==='#enroll')say('paymentStatus','Enrollment is temporarily unavailable. Your card has not been charged by this request.')
 }
+function signInForCheckout(){
+ sessionStorage.removeItem(storageKey)
+ location.replace('/account?signin=expired#enroll')
+}
 el('enroll').onclick=async()=>{
+ if(el('enroll').disabled)return
  el('enroll').disabled=true
  say('paymentStatus','Opening secure checkout…')
  try{
-  const res=await fetch('/api/store/enroll',{method:'POST',headers:{Authorization:'Bearer '+await bearer()}})
-  const result=await res.json()
-  if(!res.ok || new URL(result.url).origin!=='https://checkout.stripe.com')throw Error()
+  let token
+  try{token=await bearer()}catch{return signInForCheckout()}
+  if(!token)return signInForCheckout()
+  const res=await fetch('/api/store/enroll',{method:'POST',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+token}})
+  const result=await res.json().catch(()=>({}))
+  if(res.status===401||result.error==='signin')return signInForCheckout()
+  if(res.status===409&&result.existing){
+   el('enroll').hidden=true
+   const fresh=await api('/rest/v1/rpc/nox_learn','POST',{cmd:{op:'read'}},token)
+   if(fresh.id!==user?.id)return signInForCheckout()
+   course(fresh)
+   say('paymentStatus',fresh.suspended?'This account is paused. Contact support.':fresh.access?'You already have access. Open your course above.':'Your seat is reserved. You do not need to pay again.')
+   return
+  }
+  if(result.error==='closed')return say('paymentStatus','New enrollment is temporarily closed. No payment was taken.')
+  if(result.error==='origin')return location.replace('https://www.nurseonyx.com/account#enroll')
+  if(result.error==='account')return say('paymentStatus','We could not verify your account. Refresh this page and try again.')
+  if(!res.ok||typeof result.url!=='string'||new URL(result.url).origin!=='https://checkout.stripe.com')throw Error()
   location.assign(result.url)
  }catch{
-  say('paymentStatus','Checkout could not open. Refresh your account and check your access before retrying.')
-  el('enroll').disabled=false
- }
+  say('paymentStatus','We couldn’t open Stripe. No payment was taken here. Try again or contact jamie@nurseonyx.com.')
+ }finally{el('enroll').disabled=false}
 }
