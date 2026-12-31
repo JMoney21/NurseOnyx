@@ -26,12 +26,12 @@ begin
  end loop;
  if not nox_learning.bank_ready() then raise exception 'Revision pending'; end if;
 end $$;
-do $
+do $$
 declare f text:=pg_get_functiondef('public.nox_owner_orders(jsonb)'::regprocedure);
 begin
  if position('''bank_ready''' in f)=0 then
   if position('''approved'',(select count(*)' in f)=0 then raise exception 'Check orders'; end if;
   execute replace(f,'''approved'',(select count(*)','''bank_ready'',nox_learning.bank_ready(),''approved'',(select count(*)');
  end if;
-end $;
+end $$;
 commit;

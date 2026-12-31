@@ -6,7 +6,7 @@ export function GET(){
  return new Response(`<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
-<script type="application/json" id="config">${config}</script><script src="/customer.js?v=prep3" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=school-demo2" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js?v=prep3" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
+<script type="application/json" id="config">${config}</script><script src="/customer.js?v=prep3" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=school-demo2" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js?v=prep4" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
 <body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/schools">For schools</a><a href="/products">Products</a><a href="/resources">Free guides</a><a href="/portal">Portal login</a><button id="logout" hidden>Sign out</button></nav></div></header>
 <main class="wrap">
 <section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p id="accountHint">Use your learning portal email to find your courses and receipts.</p>
@@ -37,6 +37,13 @@ export function GET(){
 <section id="manage" class="card" hidden>
 <div class="row"><div><small>STORE OWNER</small><h3>Products</h3></div><button id="addProduct" class="gold">+ Add product</button></div>
 <p>Published study materials appear under Coming soon without prices. Only NCLEX Prep supports checkout. Changing its $49 price or hiding it pauses new sales. Stripe pricing is managed separately. The EHR pilot links to the school application. School pricing is set in the site and outreach copy.</p>
+<section aria-label="Owner study materials">
+ <small>PRIVATE STUDY MATERIALS</small>
+ <h3>Download and print</h3>
+ <p>Open a student edition to practice, save a standalone copy or print the materials. The full kit includes PharmMaster. Only the owner can open these editions here.</p>
+ <div class="row"><a class="gold" href="/study.html?product=pharm">Open PharmMaster →</a><a class="gold" href="/study.html?product=kit">Open the Survival Kit →</a></div>
+ <p>Use fictional case details. These files are separate from the reviewed NCLEX-RN® bank.</p>
+</section>
 <label>Find a product<input id="findProduct" type="search" placeholder="Search name or category"></label>
 <div id="catalogStatus" role="status"></div><div id="catalogRows"></div>
 <dialog id="editor" aria-labelledby="editorTitle"><form id="productForm">

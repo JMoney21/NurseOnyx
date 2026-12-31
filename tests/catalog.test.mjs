@@ -11,13 +11,14 @@ test('owner edits, conflict checks, delete confirmation and blocked customer',as
  const nodes=Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],{value:'',close(){},showModal(){},replaceChildren(){},append(){}}]))
  nodes.config.textContent=html.match(/id="config">([^<]+)/)[1]
  let writes=[],confirmed=false
- const ctx={crypto:{randomUUID},confirm:()=>confirmed,document:{getElementById:id=>nodes[id],querySelectorAll:()=>[]},window:{addEventListener(){}},sessionStorage:{getItem:()=>null},fetch:async(url,opts)=>{
+ const ctx={location:{hash:'#enroll'},crypto:{randomUUID},confirm:()=>confirmed,document:{getElementById:id=>nodes[id],querySelectorAll:()=>[]},window:{addEventListener(){}},sessionStorage:{getItem:()=>null},fetch:async(url,opts)=>{
   if(opts.method==='GET')return Response.json([])
   writes.push([url,opts.method,opts.body&&JSON.parse(opts.body)])
   return Response.json([{id:21}])
  }}
  vm.createContext(ctx)
  vm.runInContext(fs.readFileSync('public/customer.js','utf8'),ctx)
+ assert.match(nodes.accountHint.textContent,/existing school access/)
  ctx.sessionStorage.getItem=()=>'{"access_token":"demo"}'
  ctx.editProduct(null)
  nodes.pName.value='Course'

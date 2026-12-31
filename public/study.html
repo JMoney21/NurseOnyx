@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>NurseOnyx | Study desk</title>
+<style>
+:root{--ink:#141d2a;--o:#845512;--gold:#ffcd50;--muted:#4e6072;--line:#d8dfe5;--teal:#006259;--shade:#edf3f4;--ac:#266a75}
+*{box-sizing:border-box}
+body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0;color:var(--ink);background:#f3f5f6}
+header{background:#0b0e12;color:white;border-bottom:3px solid #e8af27}
+.wrap{width:min(1120px,92%);margin:auto}
+.head,.row,.bar,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.head,.bar{justify-content:space-between}
+.head{min-height:80px;padding:13px 0}header img{display:block;width:180px}header a{color:#f9ce74}
+button,input,select{font:inherit;padding:10px 14px;min-height:44px;max-width:100%;color:inherit;background:white;border:1px solid #bbc7cf;border-radius:9px}
+input,select{font-size:16px;min-width:0}button{font-weight:650;cursor:pointer;font-size:14px}
+button:hover:not(:disabled){box-shadow:0 3px 8px #18284222;border-color:#607488}button:disabled{cursor:default}
+a{color:#16566d;font-weight:600;text-underline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f8ca0;outline-offset:3px}
+.gold,.gold:hover{background:var(--gold);color:#171610;border-color:#e5aa1e}
+.dark,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+h1,h2,h3,p{margin:0 0 12px}h1,h2,h3{line-height:1.14;letter-spacing:-.035em}h1{font-size:clamp(30px,4vw,46px)}h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:21px}
+.intro{padding:33px 0 6px}.intro p,.muted,footer{color:var(--muted)}
+nav{gap:7px;padding:10px 0 20px}nav button{border:1px solid var(--line)}
+small,.tag,dt{display:block;letter-spacing:1.2px;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--o);line-height:1.45}
+.tag{padding-bottom:8px}main{padding-bottom:36px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:22px;align-items:start}
+.paper,aside,.tin,.block{border-radius:16px;padding:26px;border:1px solid var(--line);background:white;box-shadow:0 4px 10px #20304404;min-width:0}
+aside{padding:21px}aside p{font-size:14px;margin:12px 0;color:var(--muted)}
+aside label{display:block;font-weight:650;font-size:14px;margin:14px 0 6px}aside select,aside input,aside button{width:100%}
+.hero{background:linear-gradient(120deg,#111b2e,#1c3444);padding:28px 30px;color:white;border-radius:15px 15px 0 0;position:relative}
+.hero small{color:#ffdb80}.hero h2{margin:28px 0 5px;font-size:clamp(26px,4vw,44px);overflow-wrap:anywhere}
+.hero span{font-size:14px;color:#d7e4eb}.hero button{background:none;border-color:#7990a4;color:white}.hero button[aria-pressed=true]{color:#201d14;background:var(--gold)}
+.panel{background:white;border:1px solid var(--line);border-radius:0 0 15px 15px;padding:28px}
+.quizq{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.32}
+dl{margin:18px 0}dt{color:var(--teal)}dd{margin:3px 0 14px}
+.callout,.answer,.notice{background:#fff6da;padding:16px 18px;border-left:4px solid #dea31f;border-radius:3px 8px 8px 3px;margin:16px 0}
+.answer{background:#e3f4ee;border-color:var(--teal);color:#103e37}.notice{background:#edf4f7;border-color:#446e81}
+.track{height:7px;background:#e6ebee;border-radius:10px;overflow:hidden;margin:9px 0 15px}.track div{background:var(--teal);height:100%}
+.foot{padding-top:19px;margin-top:20px;border-top:1px solid var(--line)}
+.choices{display:grid;gap:10px;margin:20px 0}.choices button{text-align:left;font-size:16px;font-weight:500}
+.choices .yes{border:2px solid #14806e;background:#e3f4ee}.choices .no{border:2px solid #b65230;background:#fff0e7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:17px}
+.tin{border-top:5px solid var(--ac);padding:20px}.tin li{margin-bottom:4px}.tin ul{padding-left:18px;margin-bottom:6px}.tin h3{margin:7px 0 12px}
+.steps{display:flex;gap:8px;overflow:auto;padding:4px 2px 15px}.steps button{flex:0 0 auto}
+details{margin:15px 0}summary{font-weight:700;cursor:pointer}details p{margin-top:10px}
+ul{padding-left:22px}.paper p{max-width:74ch}.paper h3{margin:24px 0 10px}
+footer{padding-bottom:32px;font-size:14px}.blank{min-height:96px;margin-top:7px;background:repeating-linear-gradient(white,white 29px,#d3dde5 29px,#d3dde5 30px)}
+#press{display:none}
+@media(max-width:790px){.layout{grid-template-columns:minmax(0,1fr);gap:14px}.head img{width:146px}.head{gap:12px}.head a{font-size:13px}.panel,.paper,.hero,aside{padding:19px}.intro{padding:23px 0 3px}.intro p{font-size:14px}.quizq{font-size:20px}nav{gap:6px}nav button{padding:8px 10px;font-size:13px}.bar>select{width:100%}.hero .bar{gap:5px}.hero h2{margin-top:18px}.hero button{font-size:13px;padding:7px 10px}.row{gap:7px}.row button{flex:auto}}
+@page{size:letter portrait;margin:0}
+@media print{
+ *{box-shadow:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{margin:0;font:11.5pt/1.38 Arial,sans-serif;background:white;color:#141d2a}
+ body>:not(#press){display:none!important}#press{display:block!important}
+ .sheet{width:8.5in;height:10.98in;break-after:page;position:relative;padding:.55in .6in}.sheet:last-child{break-after:auto}
+ .cut{padding:0;display:grid;grid-template-columns:repeat(2,3.75in);grid-template-rows:repeat(4,2.46in);justify-content:center;align-content:center}
+ .cut section{position:relative;border:.45pt dashed #8995a2;padding:.14in .16in;break-inside:avoid;font:10pt/1.21 Arial,sans-serif}
+ .cut section:before{content:"";display:block;position:absolute;left:0;top:.15in;width:3pt;height:.24in;background:var(--ac)}
+ .cut section b{font-size:10.2pt}.cut section small,.cut section a,.folio{font:700 7.4pt/1.18 Arial;color:var(--ac);letter-spacing:.45pt}
+ .cut h2{font-size:16pt;line-height:1.1;margin:12pt 0 8pt}.cut h3{font-size:12pt;letter-spacing:-.2pt;margin:5pt 0 4pt}
+ .cut p{margin:0 0 4pt}.cut .cue{font:700 11.3pt/1.22 Arial}.cut .pcopy{font:9.6pt/1.18 Arial}
+ .cut .back h3{font:700 10.5pt/1.08 Arial;margin:3pt 0}.footnote,.folio{position:absolute;bottom:.13in;left:.16in;right:.16in;font-size:7pt;line-height:1.1;letter-spacing:.3pt}
+ .folio{bottom:.27in;left:.5in;right:.5in;text-align:center;color:#4a5a6a}
+ .badges{grid-template-columns:repeat(2,3.375in);grid-template-rows:repeat(4,2.125in)}
+ .badges section{padding:.12in .13in}.badges ul,.pocket ul{margin:3pt 0 0;padding-left:12pt}
+ .badges ul{font:9.3pt/1.2 Arial}.badges li,.pocket li{margin-bottom:2pt}
+ .pocket{grid-template-rows:repeat(2,4.9in)}.pocket section{font-size:10.3pt;line-height:1.34;padding:.19in}.pocket h2{font-size:16pt}
+ .pocket p{margin-top:8pt}.pocket ul{margin:10pt 0}
+ .running{font-size:9pt;color:#775817;border-top:3pt solid #1c2d3d;padding-top:8pt;display:flex;justify-content:space-between;font-weight:bold;letter-spacing:.5pt}
+ .sheet>h2{font-size:23pt;margin:18pt 0}.sheet>h3{font-size:14pt;margin-top:17pt}
+ .sheet .case{border-left:3pt solid #dea31f;margin:10pt 0;padding:8pt 12pt;background:#fff7de}
+ .sheet .rule{height:21pt;border-bottom:.5pt solid #abbcc8}.sheet .qline{padding:10pt 0 0;min-height:94pt}
+ .sheet .solution{font:10pt/1.3 Arial;margin-bottom:5pt;min-height:48pt;border-bottom:.6pt solid #bdcdd4;padding:4pt}
+ .sourceList{columns:2;font-size:9.4pt;overflow-wrap:anywhere}.sourceList div{break-inside:avoid;margin:0 0 9pt}
+}
+
+@media print{
+ .sheet .instruction{font-size:10pt}.sheet li{margin-bottom:3pt}
+ .sheet .reading{margin-top:17pt;font-size:10.5pt;border-top:.8pt solid #9db2bd;padding-top:10pt}
+ .refrow{font-size:8.6pt;line-height:1.15;min-height:37pt;overflow-wrap:anywhere}.refrow b{font-size:10.5pt}
+ .sheet .formfield{height:80pt;padding-top:9pt}.solution small{text-transform:none}
+ .drugindex{columns:2;column-gap:22pt;font-size:9.5pt}.drugindex div{display:flex;align-items:center;height:20pt;gap:7pt;border-bottom:.5pt solid #cfdde3;break-inside:avoid}
+ .drugindex b{font-size:8pt;flex-shrink:0}.drugindex a{font-weight:500;text-decoration:none}
+ .sheet.cover{font-size:10.6pt;line-height:1.33}
+ .coverbar{background:#0e1219;padding:14pt 20pt;display:flex;align-items:center;justify-content:space-between;border-bottom:4pt solid #f7c64d}
+ .coverbar img{width:137pt}.coverbar span{font-size:8.8pt;font-weight:bold;letter-spacing:1pt;color:#ffda70}
+ .sheet.cover h1{font-size:30pt;margin:20pt 0 8pt}.sheet.cover .lead{font-size:14pt;color:#255765}
+ .sheet.cover h3{margin:14pt 0 5pt}.sheet.cover .short{margin:8pt 0}.short b{color:#006259}
+ .sheet.cover .pair{display:flex;gap:10pt;padding:5pt 0;border-bottom:1px solid #cfdde3}.pair span{flex:1}
+}
+</style></head>
+<body><div id="screen"><div class="wrap intro"><small>NurseOnyx</small><h1>Study materials</h1><p role="status" id="status">Checking your account…</p><a href="/account#manage">Sign in or return to Products →</a></div></div><div id="press"></div>
+<script id="reader">
+function startStudy(D,kit,logo,online){
+'use strict'
+const $=id=>document.getElementById(id)
+const esc=x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))
+const medURL=i=>'https://medlineplus.gov/druginfo/meds/'+D.refs[i]+'.html'
+const links=ids=>ids.split(',').map(s=>D.sources[+s]).map(([title,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`).join(' · ')
+const groups=['Heart & blood pressure','Blood & circulation','Hormones & metabolism','Airway & allergy','Antibiotics','Pain & muscle care','Brain & behavior','Digestion & nutrition','Neuro & infection','Specialty care']
+const C=D.cards, indices=C.map((_,i)=>i), topics=kit?['PharmMaster','Quiz','Study guide','Dosage Mastery','Pocket RN','Clinical cards','Worksheets','Print desk','Sources']:['PharmMaster','Quiz','Print desk','Sources']
+const title=kit?'Nursing School Survival Kit':'PharmMaster'
+const logoURL=logo||'/gold-brand.webp'
+const K='nox-study-v1-'+(kit?'kit':'pharm')
+let P={status:{},stars:{},index:0,math:{},lesson:0,done:{},problem:0}
+let memoryOnly=false
+try{P={...P,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{memoryOnly=true}
+function save(){try{localStorage.setItem(K,JSON.stringify(P))}catch{memoryOnly=true}if(memoryOnly&&$('storage'))$('storage').textContent='Progress lasts for this session only.'}
+let tab=topics[0],id=Math.min(199,Math.max(0,+P.index||0)),filter=-1,term='',kind='All',back=false,quiz=null,quizTopic=-1,quizMode=1,quizSource='All',sheet=0
+const pad=(n,l=2)=>String(n).padStart(l,'0'),grp=i=>Math.floor(i/20)
+function shuffle(a){const v=a.slice();for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[j],v[i]]=[v[i],v[j]]}return v}
+const opt=(arr,k)=>arr.map((a,i)=>`<option value="${i}" ${i===k?'selected':''}>${esc(a)}</option>`).join('')
+const groupOpts=k=>`<option value="-1">All 200 medications</option>`+opt(groups,k)
+const subsets=['All','Saved','Revisit','Learned','New']
+const subopts=k=>opt(subsets,subsets.indexOf(k))
+const select=(f,s,q='')=>indices.filter(i=>(f<0||grp(i)===f)&&(s==='All'||(s==='Saved'?P.stars[i]:s===(P.status[i]||'New')))&&(!q||C[i].join(' ').toLowerCase().includes(q.toLowerCase().trim())))
+const btn=(label,act,cls='',extra='')=>`<button data-act="${act}" class="${cls}" ${extra}>${esc(label)}</button>`
+const prog=(val,max)=>`<div class="track" aria-hidden="true"><div style="width:${max?100*val/max:0}%"></div></div>`
+const sub=(name,action)=>btn(name,action,'dark')
+const attr=v=>'aria-pressed="'+!!v+'"'
+const clear=()=>{filter=-1;kind='All';term=''}
+
+document.title=title+' | NurseOnyx'
+document.getElementById('screen').innerHTML=`<header><div class="wrap head"><img alt="NurseOnyx" src="${logoURL}"><div class="row">${online?'<a href="/account#manage">My products</a>'+btn('Save offline copy','download','gold'):'<small style="color:#ffcd50">STUDENT EDITION</small>'}</div></div></header>
+<div class="wrap"><div class="intro"><div class="tag">STUDENT EDITION　 /　 ${kit?'Clinical practice':'200 medications'}</div><h1>${title}</h1><p>${kit?'Study one case, practice a calculation or print a set for clinical day.':'Recall the class and purpose, then explain the safety concern in your own words.'}</p><p id="feedback" role="status"></p></div>
+<nav id="nav" aria-label="Study tools"></nav><main id="root"></main><footer>For study and simulation only. Use fictional details. Follow current labels, your instructor and facility policy in clinical settings. Each card highlights selected risks and uses. <span id="storage">Study progress is stored in this browser. Use a personal device.</span> Source links require internet access.</footer></div>`
+const root=$('root')
+function draw(){
+ $('nav').innerHTML=topics.map((name,i)=>btn(name,'tab:'+i,'',attr(tab===name))).join('')
+ root.innerHTML=({'PharmMaster':study,Quiz:quizView,'Study guide':lesson,'Dosage Mastery':mathView,'Pocket RN':pockets,'Clinical cards':badges,Worksheets:worksheets,'Print desk':press,Sources:sources})[tab]()
+ if(memoryOnly)$('storage').textContent='Progress lasts for this session only.'
+}
+function go(next){tab=next;draw();$('nav').scrollIntoView({block:'start'})}
+function study(){
+ const ids=select(filter,kind,term)
+ if(!ids.includes(id)){id=ids[0]??id;back=false}
+ const learned=indices.filter(i=>P.status[i]==='Learned').length
+ const side=`<aside><small>My progress</small><h3>${learned} of 200 learned</h3>${prog(learned,200)}
+ <form id="search"><label for="term">Find a drug, class or risk</label><input type="search" id="term" value="${esc(term)}" placeholder="e.g. warfarin" maxlength="80"><button style="margin-top:6px">Search</button></form>
+ <label for="topic">Topic</label><select id="topic">${groupOpts(filter)}</select>
+ <label for="set">Deck</label><select id="set">${subopts(kind)}</select>
+ ${ids.length?`<label for="jump">Jump to a card</label><select id="jump">${ids.map(i=>`<option value="${i}" ${i===id?'selected':''}>${pad(i+1,3)} · ${esc(C[i][0])}</option>`).join('')}</select>`:''}
+ <p>${ids.length} matching cards · ${indices.filter(i=>P.stars[i]).length} saved</p>${btn('Clear filters','clear')}</aside>`
+ if(!ids.length)return `<div class="layout"><section class="paper"><h2>No cards in this set</h2><p>Change the topic or try another word. Saved and Revisit fill up as you study.</p>${btn('Show all cards','clear','gold')}</section>${side}</div>`
+ const [name,cls,use,risk,cue,why]=C[id]
+ return `<div class="layout"><section><div class="hero"><div class="bar"><small>PM ${pad(id+1,3)}　/　${esc(groups[grp(id)])}</small>${btn(P.stars[id]?'★ Saved':'☆ Save','star','',attr(P.stars[id]))}</div><h2>${esc(name)}</h2><span>${ids.indexOf(id)+1} / ${ids.length} in this set　 ·　 ${esc(P.status[id]||'New')}</span></div>
+ <div class="panel"><small>Clinical question</small><p class="quizq">${esc(cue)}</p>
+ ${back?`<div class="answer"><b>Clinical reasoning</b><br>${esc(why)}</div><dl><dt>Class</dt><dd>${esc(cls)}</dd><dt>Why it is used</dt><dd>${esc(use)}</dd><dt>Watch for</dt><dd>${esc(risk)}</dd></dl><p><a href="${medURL(id)}" target="_blank" rel="noopener noreferrer">Read the MedlinePlus entry ↗</a></p><div class="row">${btn('Revisit','again')}${btn('Learned & next','learned','gold')}${btn('Hide answer','flip')}</div>`:`<p class="muted">Name the class, one use and one important risk, then answer the question.</p>${btn('Reveal answer','flip','gold')}`}
+ <div class="bar foot">${btn('← Previous','prev')}${btn('Random card','random')}${btn('Next →','next')}</div></div></section>${side}</div>`
+}
+function advance(step,status){
+ let a=select(filter,kind,term)
+ if(!a.length)return
+ let j=a.indexOf(id),next=a[(j+step+a.length)%a.length]
+ if(status)P.status[id]=status
+ id=next;P.index=id;back=false;save();draw()
+}
+function newQuiz(ids){
+ const list=shuffle(ids).slice(0,10)
+ quiz={rows:list.map(i=>{const visited=new Set([C[i][quizMode]]),wrong=[]
+ // Draw alternatives from distinct classes in other topics. Keep broad
+ // categories like analgesics and antiseizure drugs out of the distractors.
+ for(const x of shuffle([0,2,11,13,15,17,18,19,20,23,25,26,29,31,33,34,35,37,39,40,41,43,44,45,46,47,48,50,51,52,58,59,60,63,67,68,69,70,72,80,84,88,90,91,92,98,104,113,117,119,120,123,127,128,136,140,142,145,151,153,156,158,166,168,169,172,173,174,177,180,184,185,186,188,190,191,194,195,198])){
+ if(grp(i)===grp(x))continue
+ const v=C[x][quizMode];if(!visited.has(v)){wrong.push(x);visited.add(v)}if(wrong.length===3)break}
+ return {i,opts:shuffle([i,...wrong]),shown:false,picked:null}}),pos:0,mode:quizMode}
+}
+function quizView(){
+ if(!quiz){
+ const ids=select(quizTopic,quizSource)
+ return `<section class="paper"><small>PharmMaster / recall</small><h2>Practice quiz</h2><p>Match the drug class, or answer the clinical question aloud and score yourself against the explanation. Each round draws up to ten cards without repeats.</p>
+ <div class="row"><select aria-label="Quiz topic" id="qt">${groupOpts(quizTopic)}</select><select id="qs" aria-label="Deck">${subopts(quizSource)}</select><select id="qm" aria-label="Question style"><option value="1" ${quizMode===1?'selected':''}>Drug class</option><option value="5" ${quizMode===5?'selected':''}>Clinical reasoning</option></select></div><div class="foot">${ids.length?btn('Start '+Math.min(ids.length,10)+' questions','newquiz','gold'):'No matching cards. Choose another set.'}</div></section>`
+ }
+ const {rows,pos,mode}=quiz,wrong=rows.filter(r=>r.picked!==null&&r.i!==r.picked)
+ if(pos>=rows.length)return `<section class="paper"><small>Round complete${mode===5?' · Self-scored':''}</small><h2>${rows.length-wrong.length} of ${rows.length} correct</h2><p>${wrong.length?'Missed cards are marked Revisit. Try those decisions once more.':'All correct. Switch topics to make a new set.'}</p><div class="row">${wrong.length?btn('Retry missed','retry','gold'):''}${btn('New round','stopquiz')}</div>${wrong.map(({i})=>`<div class="notice"><b>${esc(C[i][0])}</b> · ${esc(C[i][1])}<p>${esc(C[i][5])}</p></div>`).join('')}</section>`
+ const {i,opts,picked,shown}=rows[pos]
+ if(mode===5)return `<section class="paper"><div class="bar"><small>Clinical reasoning · ${pos+1} / ${rows.length}</small>${btn('End round','stopquiz')}</div>${prog(pos,rows.length)}<h2>${esc(C[i][0])}</h2><p class="quizq">${esc(C[i][4])}</p>
+ ${!shown?'<p>Explain the decision aloud, then compare your reasoning.</p>'+btn('Compare answer','compare','gold'):`<div class="answer">${esc(C[i][5])}</div><p>${esc(C[i][1])} · ${esc(C[i][3])}</p><div class="row">${btn('Review this one','grade:0')}${btn('I got it','grade:1','gold')}</div>`}</section>`
+ return `<section class="paper"><div class="bar"><small>Question ${pos+1} / ${rows.length}</small>${btn('End round','stopquiz')}</div>${prog(pos+(picked===null?0:1),rows.length)}<h2>${esc(C[i][0])}</h2><p class="quizq">${mode===1?'Which class best fits this medication?':esc(C[i][4])}</p><div class="choices">${opts.map((x,j)=>btn('ABCD'[j]+'. '+C[x][mode],'pick:'+x,picked===null?'':x===i?'yes':x===picked?'no':'',picked===null?'':'disabled')).join('')}</div>
+ ${picked===null?'':`<div role="status" class="${picked===i?'answer':'callout'}"><b>${picked===i?'Correct':'Review this one'} · ${esc(C[i][1])}</b><p>${esc(C[i][2])} ${esc(C[i][5])}</p><b>Watch for</b>　${esc(C[i][3])}</div>${btn(pos+1===rows.length?'See results':'Next question →','stepquiz','gold')}`}</section>`
+}
+
+
+const bullets=text=>'<ul>'+text.split('~').map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul>'
+const rules=n=>'<div class="rule"></div>'.repeat(n)
+const check=(v,l)=>btn(v?'✓ '+l:l,'done','',attr(v))
+const chapters=()=>D.guide.map((g,i)=>pad(i+1)+' · '+g[0]+(P.done[i]?' ✓':''))
+function lesson(){
+ const i=P.lesson,[name,first,second,q,a,steps,refs]=D.guide[i],n=D.guide.filter((_,k)=>P.done[k]).length
+ return `<div class="layout"><article class="paper"><small>Clinical study guide · ${pad(i+1)} / 16</small><h2>${esc(name)}</h2>
+ <p>${esc(first)}</p><p>${esc(second)}</p><h3>What would you do?</h3><div class="callout">${esc(q)}</div><details><summary>Compare your reasoning</summary><div class="answer">${esc(a)}</div></details>
+ <h3>Before moving on</h3>${bullets(steps)}<p class="muted">Read further · ${links(refs)}</p>
+ <div class="row foot">${check(P.done[i],'Studied')}${btn('Next lesson →','nextlesson','gold')}</div></article>
+ <aside><small>Study path</small><h3>${n} of 16 complete</h3>${prog(n,16)}<label for="lesson">Choose a lesson</label><select id="lesson">${opt(chapters(),i)}</select><p>Read the case aloud, decide what to do first and explain why. Open the answer when ready.</p>${btn('Print this lesson','print:lesson')}</aside></div>`
+}
+let feedback=null
+function mathView(){
+ const i=P.problem,g=Math.floor(i/10),j=i%10,[name,rule,unit,rows]=D.math[g], [q,setup,a]=rows[j]
+ const n=Object.values(P.math).filter(v=>v===true).length
+ return `<div class="layout"><article class="paper"><small>Dosage Mastery · ${pad(i+1,3)} / 100</small><h2>${esc(name)}</h2>
+ <div class="steps">${rows.map((_,k)=>btn((P.math[g*10+k]===true?'✓ ':P.math[g*10+k]===false?'↺ ':'')+pad(k+1),'problem:'+(g*10+k),'',attr(k===j))).join('')}</div>
+ <p class="quizq">${esc(q)}</p><p>Use the unit shown. Include a zero before a decimal point and leave off unnecessary zeros at the end of a decimal.</p>
+ <form id="calc"><label for="num"><b>Your answer in ${esc(unit)}</b></label><div class="row"><input id="num" inputmode="decimal" autocomplete="off" maxlength="16" size="13" required value="${esc(feedback?.value||'')}"><span>${esc(unit)}</span><button class="gold">Check answer</button></div><div role="alert" id="calcError"></div></form>
+ ${feedback?`<div role="status" class="${feedback.ok?'answer':'callout'}"><b>${feedback.ok?'Correct':feedback.value?'Check your setup':'Worked solution'}</b><p>${esc(setup)} ${g===8?'→':'='} <b>${a} ${esc(unit)}</b></p>${esc(rule)}</div>`:`<details><summary>Show the calculation rule</summary><p>${esc(rule)}</p></details>`}
+ <div class="row foot">${btn('← Previous','prevproblem')}${btn('Show solution','reveal')}${btn('Next problem →','nextproblem','gold')}</div></article>
+ <aside><small>Practice sets</small><h3>${n} of 100 correct</h3>${prog(n,100)}
+ <label for="mathgroup">Skill</label><select id="mathgroup">${opt(D.math.map(([name],k)=>pad(k+1)+' · '+name),g)}</select><p>✓ Correct　 ↺ Review again</p>${Object.values(P.math).includes(false)?btn('Try a missed problem','missed'):''}<p>Fictional orders for arithmetic practice. Confirm doses, limits, equipment and rounding with your instructor. Never program a device from an exercise.</p><p>${links('22')}</p></aside></div>`
+}
+function setProblem(i){P.problem=(i+100)%100;feedback=null;save();draw()}
+function checkMath(value){
+ const i=P.problem,r=D.math[Math.floor(i/10)][3][i%10],ok=Number(value)===r[2]&&value!==''
+ feedback={value,ok}
+ if(value||P.math[i]!==true)P.math[i]=ok
+ save();draw()
+}
+const printBtn=(name='Print',what)=>btn(name,'print:'+what,'gold')
+function pockets(){
+ return `<div class="bar"><h2>Pocket RN</h2>${printBtn('Print all 16','pocket')}</div><p>Keep a set of prompts for simulation lab. Use the full lesson for context and references.</p>
+ <div class="grid">${D.guide.map(([name,,,q,a,steps],i)=>`<article class="tin"><small>Pocket RN　/　${pad(i+1)}</small><h3>${esc(name)}</h3>${bullets(steps)}<details><summary>Test yourself</summary><p>${esc(q)}</p><div class="answer">${esc(a)}</div></details>${btn('Open lesson','lesson:'+i)}</article>`).join('')}</div>`
+}
+function badges(){
+ return `<div class="bar"><h2>Clinical badge cards</h2>${printBtn('Print both sides','badges')}</div><p>Eight front-and-back cards for simulation. Check local ranges and policies before applying any example.</p><div class="grid">${D.badges.map(([name,steps,b,check],i)=>`<article class="tin"><small>Badge　/　${pad(i+1)}</small><h3>${esc(name)}</h3>${bullets(steps)}<details><summary>${esc(b)} · turn over</summary>${bullets(check)}</details></article>`).join('')}</div>`
+}
+function worksheets(){
+ const [name,...fields]=D.sheets[sheet]
+ return `<article class="paper"><div class="bar"><select aria-label="Worksheet" id="sheet">${opt(D.sheets.map(s=>s[0]),sheet)}</select>${printBtn('Print blank sheet','one')}</div><h2 class="foot">${esc(name)}</h2><p>Print the sheet and write by hand. Use fictional cases only. Keep patient information off these pages.</p>${fields.map(s=>`<h3>${esc(s)}</h3><div class="blank"></div>`).join('')}</article>`
+}
+const printJobs=()=>[['PharmMaster','200 double-sided cards · 50 pages','deck'],['Drug index','Find a card by name and open its reference.','index'],...(kit?[['Clinical study guide','16 lessons with practice cases and references.','guide'],['Dosage Mastery','100 problems and step-by-step answers.','math'],['Pocket RN','16 cutouts · 4 single-sided pages','pocket'],['Clinical badge cards','8 double-sided cards · 2 pages','badges'],['Worksheets','6 reusable forms for fictional cases.','sheets']]:[])]
+function press(){return `<article class="paper"><small>US Letter • 8.5 × 11 inches</small><h2>Print desk</h2><p>Choose actual size (100%), portrait orientation, no margins and no browser headers or footers. For double-sided sets, flip on the long edge. Print pages 1–2 first and match the small ID numbers before printing the full set.</p><p>Backs are reversed across the sheet for cutting. For other documents, use single-sided printing. You can also save each set as a PDF.</p></article>
+ <div class="grid">${printJobs().map(([name,s,code])=>`<article class="tin"><h3>${name}</h3><p>${s}</p>${printBtn('Print / save PDF',code)}</article>`).join('')}</div>`}
+function sources(){
+ return `<article class="paper"><small>Reading list</small><h2>Check your sources</h2><p>These study prompts cover selected uses and concerns. Check the exact formulation and current labeling. Source links open online.</p>${kit?'<h3>Clinical and calculation references</h3><ol>'+D.sources.map((_,i)=>'<li>'+links(String(i))+'</li>').join('')+'</ol>':'<p>'+links('6,23,24,25,26')+'</p>'}<h3>MedlinePlus drug information</h3><ol>${indices.map(i=>`<li><a href="${medURL(i)}" target="_blank" rel="noopener noreferrer">${esc(C[i][0])}</a></li>`).join('')}</ol></article>`
+}
+
+
+const tone=['#22627b','#993b51','#447445','#1a7166','#525098','#a04a1d','#69548b','#745122','#275893','#444f61']
+const PM=i=>'PM '+pad(i+1,3)
+const folio=v=>`<span class="folio">NURSEONYX　　 /　　 STUDY &amp; SIMULATION ONLY　　 /　　 ${esc(v)}</span>`
+function printPage(label,n,title,contents){
+ return `<div class="sheet"><div class="running"><span>NURSEONYX　 /　 ${esc(label.toUpperCase())}</span><span>${esc(n)}</span></div><h2>${esc(title)}</h2>${contents}${folio(label+'　 ·　 '+n)}</div>`
+}
+function card(i,reverse){
+ const [name,cls,use,risk,cue,why]=C[i]
+ return `<section class="${reverse?'back':'front'}" style="--ac:${tone[grp(i)]}"><small>${PM(i)}　 /　 ${reverse?esc(name):esc(groups[grp(i)])}</small>`+(reverse?
+ `<h3>${esc(cls)}</h3><p class="pcopy"><b>Use</b>　${esc(use)}</p><p class="pcopy"><b>Watch</b>　${esc(risk)}</p><p class="pcopy"><b>Why</b>　${esc(why)}</p><a class="footnote" href="${medURL(i)}">MedlinePlus　 /　 ${D.refs[i]}　 ↗</a>`:
+ `<h2>${esc(name)}</h2><p class="cue">${esc(cue)}</p><span class="footnote"><b style="color:var(--ac);font-size:7.5pt">NURSEONYX</b>　 /　 CLASS　 •　 USE　 •　 RISK</span>`)+`</section>`
+}
+function badge(i,rev){
+ const [name,a,name2,b]=D.badges[i]
+ return `<section style="--ac:${tone[i]}"><small>NOX　 /　 ${pad(i+1)}　 /　 ${rev?'B':'A'}　 ·　 SIMULATION</small><h3>${esc(rev?name2:name)}</h3>${bullets(rev?b:a)}</section>`
+}
+function cut(count,fn,key){
+ let all=''
+ for(let k=0;k<count;k+=8)for(const rev of [false,true]){
+  all+=`<div class="sheet cut ${key}">`+Array.from({length:8},(_,i)=>fn(k+(rev?i^1:i),rev)).join('')+folio((key==='badges'?'Clinical badge cards':'PharmMaster')+'　 /　 Sheet '+(k/8+1)+'　 /　 '+(rev?'Back':'Front'))+'</div>'
+ }
+ return all
+}
+function printIndex(){
+ const sorted=indices.slice().sort((a,b)=>C[a][0].localeCompare(C[b][0],'en'))
+ return [0,50,100,150].map((start,i)=>printPage('PharmMaster',pad(i+1)+' / 04','Medication index',`<p>Choose a name to open its MedlinePlus entry. Each PM number matches a card.</p><div class="drugindex">${sorted.slice(start,start+50).map(j=>`<div><b style="color:${tone[grp(j)]}">${PM(j)}</b><a href="${medURL(j)}">${esc(C[j][0])}</a></div>`).join('')}</div>
+ <p style="margin-top:13pt;font-size:9pt">Verify formulation, indication and current product labeling. These cards cover selected teaching points. Further reading includes ${links('6,23,24,25,26')}.</p>`)).join('')
+}
+function printLesson(i){
+ const [name,p1,p2,q,a,steps,refs]=D.guide[i]
+ return printPage('Clinical study guide',pad(i+1)+' / 16',name,`<p>${esc(p1)}</p><p>${esc(p2)}</p><h3>Practice case</h3><div class="case">${esc(q)}</div><small>Write your first action and the reason for it</small>${rules(3)}<h3>Compare your reasoning</h3><p>${esc(a)}</p><h3>Four things to remember</h3>${bullets(steps)}<div class="reading"><small>Read further</small>${links(refs)}</div>`)
+}
+function printSources(){
+ return [0,14].map((k,i)=>printPage('Clinical study guide','References '+(i+1)+' / 2',i?'Clinical references, continued':'Clinical references','<p>Follow a title to check the current guidance. Confirm local policies and scope with your instructor.</p>'+D.sources.slice(k,k+14).map(([t,url],j)=>`<div class="refrow"><b>${pad(k+j+1)}.　<a href="${esc(url)}">${esc(t)}</a></b><br>${esc(url)}</div>`).join(''))).join('')
+}
+function pocketSheets(){
+ return [0,4,8,12].map(start=>`<div class="sheet cut pocket">`+D.guide.slice(start,start+4).map(([t,,,q,a,steps],j)=>`<section style="--ac:${tone[(start+j)%10]}"><small>POCKET RN　 /　 ${pad(start+j+1)}</small><h2>${esc(t)}</h2>${bullets(steps)}<small>Try this case</small><p>${esc(q)}</p><p><b>Check</b>　${esc(a)}</p><span class="footnote">NURSEONYX　 /　 STUDY ONLY　 /　 LESSON ${pad(start+j+1)}</span></section>`).join('')+folio('Pocket RN　 /　 '+(1+start/4)+' of 4')+'</div>').join('')
+}
+function workbook(){
+ const nums=(i,j)=>pad(10*i+j+1,3)
+ const pages=D.math.map(([t,rule,u,questions],i)=>[0,5].map(j=>printPage('Dosage Mastery',`Practice ${pad(i*2+1+j/5)} / 20`,t,
+ `<div class="case">${esc(rule)}</div><p class="instruction">Show your work and include ${esc(u)} in the answer. Fictional orders for arithmetic practice only.</p>`+
+ questions.slice(j,j+5).map(([q],k)=>`<div class="qline"><b style="color:var(--teal)">${nums(i,k+j)}</b>　${esc(q)}${rules(2)}</div>`).join(''))).join('')).join('')
+ const key=D.math.map(([t,rule,u,questions],i)=>printPage('Dosage Mastery',`Answer key ${pad(i+1)} / 10`,t,`<div class="case">${esc(rule)}</div>`+questions.map(([,s,a],j)=>`<div class="solution"><small>${nums(i,j)}　 /　 ${a} ${esc(u)}</small>${esc(s)} ${i===8?'→':'='} <b>${a} ${esc(u)}</b></div>`).join(''))).join('')
+ return pages+key
+}
+function formSheet(i){
+ const [t,...fields]=D.sheets[i]
+ return printPage('Practice worksheets',pad(i+1)+' / 06',t,`<p>Use fictional cases only.　　Simulation date _______________________</p>`+fields.map(a=>`<div class="formfield"><b>${esc(a)}</b>${rules(2)}</div>`).join(''))
+}
+function introPage(){
+ const menu=kit?[
+ ['Clinical study guide','Work through 16 cases. Cover the suggested response before you write down a first action. Check the reasoning, then follow the links to read further.'],
+ ['Dosage Mastery','Try five problems at a time. Use the setups in the last ten pages to track where a unit or a rounding decision went wrong.'],
+ ['Pocket RN & clinical badge cards','Cut the pocket guides from single-sided sheets. Print the eight smaller badges on both sides. Use the matching lesson when you need the full context.'],
+ ['Worksheets','Choose a shift report, SBAR call, day planner, care plan, medication map or exam correction log. Use fictional information only.']
+ ]:groups.slice(0,5).map((t,i)=>[pad(i*20+1,3)+'–'+pad(i*20+20,3)+'　 '+t,pad(i*20+101,3)+'–'+pad(i*20+120,3)+'　 '+groups[i+5]])
+ return `<div class="sheet cover"><div class="coverbar"><img alt="NurseOnyx" src="${logoURL}"><span>STUDENT EDITION</span></div>
+ <h1>${title}</h1><p class="lead">${kit?'Start with one case, five dosage problems and ten medication cards.':'Study 200 medication cards by topic. Build a shorter set from the ones you miss.'}</p>
+ <h3>Open the interactive edition</h3><p>Extract the ZIP, then open <b>${kit?'Nursing-School-Survival-Kit':'PharmMaster'}.html</b> in a browser with JavaScript enabled. The activities work offline. Progress stays in that browser when storage is available. On phones that show a file preview, use the PDFs or open the HTML in a full browser. Reference links need internet access.</p>
+ <h3>${kit?'PharmMaster · 200 cards':'Practice with the cards'}</h3><p>Say the medication class, one use and one risk. Answer the question before flipping. Mark a difficult card for review and try it again tomorrow. The alphabetical index links each drug to MedlinePlus.</p>
+ ${kit?'':'<h3>Find a topic by card number</h3>'}
+ ${menu.map(([a,b])=>kit?`<p class="short"><b>${esc(a)}</b>　${esc(b)}</p>`:`<div class="pair"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}
+ <h3>Print and cut</h3><p>Use US Letter, portrait and actual size (100%). For double-sided sets, flip on the long edge. Test pages 1–2 and match the IDs before cutting. The single-card PharmMaster file alternates fronts and backs for phone review or a print shop. It has no bleed.</p>
+ <div class="case" style="font-size:10pt">For study and simulation only. Medication cards highlight selected uses and risks. Check current labeling, local policies and instructor guidance. Never use these materials as patient orders.</div>
+ ${folio('Getting started')}</div>`
+}
+const jobs={intro:introPage,deck:()=>cut(200,card,''),index:printIndex}
+if(kit)Object.assign(jobs,{lesson:()=>printLesson(P.lesson),guide:()=>D.guide.map((_,i)=>printLesson(i)).join('')+printSources(),math:workbook,badges:()=>cut(8,badge,'badges'),pocket:pocketSheets,one:()=>formSheet(sheet),sheets:()=>D.sheets.map((_,i)=>formSheet(i)).join('')})
+function buildPrint(key){
+ $('press').innerHTML=jobs[key]()
+}
+function toPrint(key){buildPrint(key);window.print()}
+window.addEventListener('beforeprint',()=>{if(!$('press').children.length)buildPrint('intro')})
+window.addEventListener('afterprint',()=>{$('press').replaceChildren()})
+
+
+async function download(){
+ const note=$('feedback')
+ note.textContent='Preparing your offline copy…'
+ try{
+  const img=await fetch('/gold-brand.webp',{credentials:'omit',redirect:'error'})
+  if(!img.ok)throw Error()
+  const file=await img.blob()
+  const logoData=await new Promise((resolve,reject)=>{const f=new FileReader();f.onload=()=>resolve(f.result);f.onerror=reject;f.readAsDataURL(file)})
+  if(!/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/i.test(logoData))throw Error()
+  const intro='<!doctype html><html lang="en">'+document.head.outerHTML+'<body><div id="screen"></div><div id="press"></div><script id="reader">'
+  const html=intro+$('reader').textContent+'<\/script><script>startStudy('+JSON.stringify(D).replaceAll('<','\\u003c')+','+kit+','+JSON.stringify(logoData)+',false)<\/script></body></html>'
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
+  a.download=title.replaceAll(' ','-')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+  note.textContent='Open the saved HTML file in your browser to study offline.'
+ }catch{note.textContent='Could not save the file. Check your connection and try again.'}
+}
+const screen=$('screen')
+screen.addEventListener('submit',e=>{
+ e.preventDefault()
+ if(e.target.id==='search'){term=$('term').value.trim();back=false;draw();root.scrollIntoView({block:'start'})}
+ if(e.target.id==='calc'){
+  const s=$('num').value.trim()
+  if(!/^(0|[1-9]\d*)(\.\d*[1-9])?$/.test(s)){$('calcError').textContent='Enter a number only. Use 0.5 instead of .5 and 5 instead of 5.0.';return}
+  checkMath(s)
+ }
+})
+screen.addEventListener('change',e=>{
+ const v=Number(e.target.value)
+ switch(e.target.id){
+  case 'topic':filter=v;back=false;break
+  case 'set':kind=subsets[v];back=false;break
+  case 'jump':id=P.index=v;back=false;break
+  case 'qt':quizTopic=v;break
+  case 'qs':quizSource=subsets[v];break
+  case 'qm':quizMode=v;break
+  case 'lesson':P.lesson=v;break
+  case 'mathgroup':return setProblem(10*v)
+  case 'sheet':sheet=v;break
+  default:return
+ }
+ save();draw()
+})
+screen.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-act]')
+ if(!b||b.disabled)return
+ const [act,k]=b.dataset.act.split(':'),n=Number(k)
+ switch(act){
+  case 'tab':return go(topics[n])
+  case 'print':return toPrint(k)
+  case 'download':return download()
+  case 'flip':back=!back;break
+  case 'clear':clear();back=false;break
+  case 'star':P.stars[id]=!P.stars[id];break
+  case 'prev':return advance(-1)
+  case 'next':return advance(1)
+  case 'random':return advance(1+Math.floor(Math.random()*Math.max(1,select(filter,kind,term).length-1)))
+  case 'learned':return advance(1,'Learned')
+  case 'again':return advance(1,'Revisit')
+  case 'newquiz':newQuiz(select(quizTopic,quizSource));break
+  case 'compare':quiz.rows[quiz.pos].shown=true;break
+  case 'grade':{
+   const item=quiz.rows[quiz.pos]
+   if(!item.shown)return
+   item.picked=n?item.i:-1
+   if(!n)P.status[item.i]='Revisit'
+   quiz.pos++;break
+  }
+  case 'pick':{
+    const item=quiz.rows[quiz.pos]
+    if(item.picked===null){item.picked=n;if(n!==item.i)P.status[item.i]='Revisit'}
+    break
+  }
+  case 'stepquiz':quiz.pos++;break
+  case 'stopquiz':quiz=null;break
+  case 'retry':newQuiz(quiz.rows.filter(r=>r.i!==r.picked).map(r=>r.i));break
+  case 'lesson':P.lesson=n;save();return go('Study guide')
+  case 'done':P.done[P.lesson]=!P.done[P.lesson];break
+  case 'nextlesson':P.lesson=(P.lesson+1)%16;save();return go('Study guide')
+  case 'problem':return setProblem(n)
+  case 'prevproblem':return setProblem(P.problem-1)
+  case 'nextproblem':return setProblem(P.problem+1)
+  case 'missed':return setProblem(Array.from({length:100},(_,j)=>(P.problem+j+1)%100).find(x=>P.math[x]===false)??0)
+  case 'reveal':return checkMath('')
+  default:return
+ }
+ save();draw()
+ if(['newquiz','stepquiz','retry'].includes(act))root.scrollIntoView({block:'start'})
+})
+draw()
+}
+
+</script>
+<script>
+
+(async()=>{
+ const kit=new URLSearchParams(location.search).get('product')==='kit'
+ const info=document.getElementById('status')
+ try{
+  const token=JSON.parse(sessionStorage.getItem('nox-learner')||'null')?.access_token
+  if(!token){info.textContent='Sign in with your NurseOnyx owner account and select Products to open the study materials.';return}
+  const r=await fetch('/api/study?product='+(kit?'kit':'pharm'),{method:'POST',redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(20000)})
+  if(r.status===401||r.status===403){info.textContent='An active owner session is required. Sign in again to open Products.';return}
+  if(!r.ok)throw Error()
+  const data=await r.json()
+  if(!data?.cards||kit&&!data.guide)throw Error()
+  startStudy(data,kit,'',true)
+ }catch{info.textContent='The materials could not load. Return to Products and try again.'}
+})()
+</script></body></html>

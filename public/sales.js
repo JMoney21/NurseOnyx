@@ -3,6 +3,18 @@ const root=el('sales')
 if(!root)return
 root.innerHTML=`<div class="sh"><div><small>STORE OWNER　 /　 NCLEX PREP</small><h2>Customers &amp; orders</h2></div><button id="reloadSales">↻ Refresh</button></div>
 <div id="salesStats"></div><p id="salesGate"></p>
+<div class="shopBox">
+ <div class="sh"><strong id="checkoutState" role="status">Checking the $49 checkout…</strong>
+ <button id="checkStore" type="button">Check checkout</button></div>
+ <details id="checkoutSetup" hidden><summary>Connect live Stripe checkout</summary>
+ <ol>
+  <li>Use the live NurseOnyx account in <a href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener noreferrer">Stripe API keys ↗</a>. Create a restricted key for your own integration with custom permissions.</li>
+  <li>Allow Checkout Sessions write and read. Give Prices, Products, Payment Intents and Charges read access. Keep other permissions off.</li>
+  <li>In <a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer">Vercel ↗</a>, open the nurse-onyx project and select Settings → Environment Variables. Store the live key as <code>NCLEX_STRIPE_KEY</code> for Production only. Mark it Sensitive. Never enter a key on this page or in chat.</li>
+  <li>Redeploy Production and check again. If the key is already in place, check the active $49 price, published listing, webhook settings and sales switch before creating another key.</li>
+ </ol></details>
+ <p>This check reads the store status. No order is created or card charged.</p>
+</div>
 <div class="shopGrid"><div class="shopBox"><div class="sh"><div id="salesModes"><button id="payments">Orders</button><button id="people">Accounts</button></div><select aria-label="Filter" id="salesFilter"></select></div>
 <form id="salesSearch"><input id="salesQuery" type="search" maxlength="120" aria-label="Search" placeholder="Name, email or ID"><button class="gold">Search</button></form>
 <div id="salesList"></div><div class="sh"><button id="salesPrev">← Back</button><span id="salesPage"></span><button id="salesNext">Next →</button></div></div>
@@ -107,9 +119,23 @@ el('salesSearch').onsubmit=e=>{e.preventDefault();page=0;load()}
 el('salesFilter').onchange=()=>{page=0;load()}
 el('payments').onclick=()=>choose('orders')
 el('people').onclick=()=>choose('accounts')
-el('reloadSales').onclick=()=>load()
+async function checkStore(){
+ if(el('salesTab').hidden||el('checkStore').disabled)return
+ el('checkStore').disabled=true
+ say('checkoutState','Checking the $49 checkout…')
+ try{
+  const res=await fetch('/api/store/enroll',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)})
+  if(!res.ok)throw Error()
+  const open=(await res.json()).available===true
+  say('checkoutState',open?'$49 checkout enabled · 12 months':'$49 checkout is currently closed')
+  el('checkoutSetup').hidden=open
+ }catch{say('checkoutState','Unable to verify checkout. Try again.')}
+ finally{el('checkStore').disabled=false}
+}
+el('checkStore').onclick=checkStore
+el('reloadSales').onclick=()=>{load();checkStore()}
 el('salesPrev').onclick=()=>{if(page>0){page--;load()}}
 el('salesNext').onclick=()=>{page++;load()}
-window.openSales=()=>choose(mode)
+window.openSales=()=>{choose(mode);checkStore()}
 if(!root.hidden&&!el('salesTab').hidden)window.openSales()
 })()
