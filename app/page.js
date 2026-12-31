@@ -3,10 +3,14 @@
 import {useRef, useState} from 'react';
 import './onyx-home.css';
 
-const audiences = [
-  ['Students','Scan medications and document care.','Explore the EHR','/clinical'],
-  ['Instructors','Change vital signs as the scenario unfolds.','See faculty tools','#faculty']
-];
+import {Header, Footer} from './site/Chrome'
+import {annualPrice, pricingUnit} from './site/info'
+
+const views = [
+  ['overview','Chart review','Review active orders and lab results alongside the patient’s vital signs. Ask students which findings change their priorities.'],
+  ['flowsheets','Flowsheets','Students chart their assessment by hour. Compare two entries to see whether the record shows what changed.'],
+  ['mar','Medication record','Students check due times, scan the patient’s wristband and medication, then document the simulated dose.']
+]
 
 function RequestForm(){
   const [state,setState]=useState('idle');
@@ -24,11 +28,12 @@ function RequestForm(){
   if(state==='done') return <div role="status"><h2>Request received</h2><p>Thank you. Our team will follow up by email to arrange your demo.</p></div>;
   return <form onSubmit={submit}>
     <h2>Request a demo</h2>
-    <p>Tell us who to contact about a walkthrough for your program.</p>
+    <p>See both sides of a case in 15 minutes. We’ll email you to arrange a time.</p>
     <label>Your name<input required autoComplete="name" name="name" maxLength={100} pattern=".*\S.*"/></label>
     <label>School or organization<input required name="school" autoComplete="organization" maxLength={160} pattern=".*\S.*"/></label>
     <label>Work email<input required type="email" autoComplete="email" name="email" maxLength={254}/></label>
     <input type="hidden" name="website" defaultValue=""/>
+    <p className="nxFine">We use these details to arrange your demo. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> and <a href="/terms" target="_blank" rel="noopener noreferrer">terms of use</a>.</p>
     <button className="nxButton" disabled={state==='sending'}>{state==='sending'?'Sending…':'Send request →'}</button>
     {state==='error' && <p role="alert">We couldn’t save your request. Check your details and try again later.</p>}
   </form>;
@@ -36,64 +41,73 @@ function RequestForm(){
 
 export default function Home(){
   const modal=useRef(null);
-  const menu=useRef(null);
-  const [panel,setPanel]=useState('');
+  const [panel,setPanel]=useState('')
+  const [index,choose]=useState(0)
+  const [screen,title,detail]=views[index]
   function open(which){
-    menu.current.open=false;
-    setPanel(which);
-    modal.current.showModal();
+    setPanel(which)
+    modal.current.showModal()
   }
-  const links=<><a href="#platform">Platform</a><a href="#faculty">For Educators</a><a href="/products">Products</a><a href="#about">About</a><a href="/account">My Account</a></>;
-  const demo=<button className="nxButton" onClick={()=>open('demo')}>Request a Demo <span aria-hidden="true">→</span></button>;
-  return <main className="nxHome">
-    <header>
-      <a href="/" className="nxLogo"><img src="/gold-brand.webp" alt="NurseOnyx Clinical Education Systems"/></a>
-      <nav>{links}</nav>
-      <a className="nxLogin" href="/portal">Portal Login</a>
-      {demo}
-      <details ref={menu}><summary aria-label="Menu">☰</summary><nav onClick={()=>menu.current.open=false}>{links}{demo}</nav></details>
-    </header>
-    <section className="nxHero">
-      <img className="nxLab" src="/onyx-lab.webp" alt="Simulation lab with a medication record, bedside monitor and barcode scanner" fetchPriority="high"/>
-      <div className="nxCopy">
-        <div className="nxTag">Nursing Simulation EHR</div>
-        <h1>Practice the shift.<br/><span>Own the bedside.</span></h1>
-        <p>Students scan medications, chart assessments, and respond to changing vital signs in one simulated patient record.</p>
-        <div className="nxActions">{demo}<button className="nxButton nxWatch" onClick={()=>open('video')}><span aria-hidden="true">▶</span> Watch Walkthrough</button></div>
-      </div>
-    </section>
-    <aside className="nxShopLink" aria-label="Featured product">
-      <div><small>Free seven-day study challenge</small><h2>NCLEX-RN® Prep + QBank</h2><p>Start with three free questions and a printable study plan.</p></div>
-      <a className="nxButton" href="/challenge">Start the challenge <span aria-hidden="true">→</span></a>
-    </aside>
-    <section id="platform">
-      <h2>One simulation. Two perspectives.</h2>
-      <div className="nxGrid">{audiences.map(([title,desc,link,url],i)=>
-        <a key={title} href={url}>
-          <div><h3>For {title}</h3><p>{desc}</p><strong>{link} →</strong></div>
-          <img src={'/onyx-'+i+'.webp'} alt=""/>
-        </a>)}</div>
-    </section>
-    <section id="faculty">
-      <div className="nxTag">For educators</div>
-      <h2>Run a shift in your simulation lab.</h2>
-      <div className="nxSteps">
-        <article><h3>01 · Assign patients</h3><p>Organize students by cohort and give each student a simulated patient assignment.</p></article>
-        <article><h3>02 · Change the vitals</h3><p>Adjust a patient’s condition and let students spot the change on the bedside monitor.</p></article>
-        <article><h3>03 · Debrief together</h3><p>Use the medication record, flowsheets, and notes to discuss what students noticed and documented.</p></article>
-      </div>{demo} <a href="/schools#pilot" className="nxButton">Apply for a pilot →</a>
-    </section>
-    <footer id="about"><strong>About NurseOnyx</strong><p>NurseOnyx brings charting, barcode scanning, and bedside monitoring together for nursing education. For simulation with fictional patients only.</p><a href="/resources">Free guides →</a> · <a href="/ambassadors">Ambassadors →</a> · <a href="/schools">For schools →</a> · <a href="/account">My account →</a> · <a href="/portal">Portal Login →</a></footer>
-    <dialog ref={modal} aria-label={panel==='video'?'NurseOnyx platform walkthrough':'Request a demo'} onClose={()=>setPanel('')} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
-      <div className={'nxPanel '+(panel==='video'?'nxMovie':'')}>
-        <button aria-label="Close" className="nxClose" onClick={()=>modal.current.close()}>×</button>
-        {panel==='video'?<>
-          <div className="nxMovieTitle">NurseOnyx walkthrough <a href="/nurseonyx-tour.mp4" target="_blank" rel="noopener noreferrer">Open video ↗</a></div>
-          <video controls playsInline autoPlay aria-label="NurseOnyx walkthrough with captions" src="/nurseonyx-tour.mp4"/>
-        </>:panel==='demo'?<RequestForm/>:null}
-      </div>
-    </dialog>
-  </main>;
+  const demo=<button className="nxButton" onClick={()=>open('demo')}>Request a demo <span aria-hidden="true">→</span></button>
+  return <>
+    <Header onDemo={()=>open('demo')}/>
+    <main className="nxHome">
+      <section className="nxHero">
+        <img className="nxLab" src="/onyx-lab.webp" alt="Nursing simulation lab with a bedside monitor, barcode scanner and medication chart" fetchPriority="high"/>
+        <div className="nxCopy">
+          <div className="nxTag">Simulated EHR for nursing programs</div>
+          <h1>Practice the shift.<br/><span>Own the bedside.</span></h1>
+          <p>Students review orders, scan medications and chart care in a simulated EHR. Change the patient’s condition, then use their chart to debrief what they noticed and did.</p>
+          <div className="nxActions">{demo}<button className="nxButton nxWatch" onClick={()=>open('video')}><span aria-hidden="true">▶︎</span> Watch walkthrough</button></div>
+          <div className="nxRate"><b>{annualPrice}</b> {pricingUnit} <a href="#faculty">See pilot options ↓</a></div>
+        </div>
+      </section>
+      <section id="platform" className="nxSplit">
+        <div>
+          <div className="nxTag">Inside NurseOnyx</div>
+          <h2>Explore the EHR</h2>
+          <p>Step through a fictional patient’s chart. No login needed.</p>
+          <div className="nxSelect" role="group" aria-label="Choose a screen">
+            {views.map(([id,name],i)=><button key={id} aria-pressed={i===index} onClick={()=>choose(i)}>{name}</button>)}
+          </div>
+          <p aria-live="polite">{detail}</p>
+        </div>
+        <button type="button" className="nxScreen" onClick={()=>open('screen')} aria-label={'Enlarge '+title}>
+          <img src={'/screens/'+screen+'.webp'} alt={title+' in the NurseOnyx student EHR'} width="1440" height="900"/>
+          <span>Enlarge screen</span>
+        </button>
+      </section>
+      <section id="faculty">
+        <div className="nxTag">For educators</div>
+        <h2>Try one case with one class.</h2>
+        <div className="nxSteps">
+          <article><h3>01　Assign patients</h3><p>Choose a case your faculty already teach and give students their simulated assignments.</p></article>
+          <article><h3>02　Change the vitals</h3><p>Adjust oxygen saturation on the bedside monitor or introduce a new order midway through the shift.</p></article>
+          <article><h3>03　Debrief together</h3><p>Compare the student’s chart with a printable grading report. Ask what changed their priorities and where they documented it.</p></article>
+        </div>
+        <p>School access costs <b>{annualPrice} {pricingUnit}.</b> Start with a 15-minute demo or apply for a two-week pilot.</p>
+        <div className="nxActions">{demo}<a href="/schools#pilot" className="nxButton nxWatch">Apply for a pilot →</a></div>
+      </section>
+      <section id="about" className="nxAbout">
+        <div className="nxTag">About NurseOnyx</div>
+        <h2>Jamie Vaughn, RN</h2>
+        <p>I’m a registered nurse from West Virginia and the founder of NurseOnyx. At shift change, I want to know what changed for my patient, what the last nurse did and what still needs attention.</p>
+        <p>I built NurseOnyx so nursing students can practice answering those questions in a simulated electronic health record before they’re responsible for a real patient.</p>
+        <a href="mailto:jamie@nurseonyx.com">Contact Jamie →</a>
+      </section>
+      <dialog ref={modal} aria-label={panel==='video'?'NurseOnyx walkthrough':panel==='screen'?title:'Request a demo'} onClose={()=>setPanel('')} onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
+        <div className={'nxPanel '+(panel==='video'?'nxMovie':panel==='screen'?'nxZoom':'')}>
+          <button aria-label="Close" className="nxClose" onClick={()=>modal.current.close()}>×</button>
+          {panel==='video'?<>
+            <div className="nxMovieTitle">NurseOnyx walkthrough <a href="/nurseonyx-tour.mp4" target="_blank" rel="noopener noreferrer">Open video</a></div>
+            <video controls playsInline autoPlay aria-label="NurseOnyx walkthrough" src="/nurseonyx-tour.mp4"/>
+          </>:panel==='screen'?<>
+            <div className="nxMovieTitle">{title}<a href={'/screens/'+screen+'.webp'} target="_blank" rel="noopener noreferrer">Full size</a></div>
+            <div className="nxPan" tabIndex={0}><img src={'/screens/'+screen+'.webp'} alt={detail}/></div>
+          </>:panel==='demo'?<RequestForm/>:null}
+        </div>
+      </dialog>
+    </main>
+    <Footer/>
+  </>
 }
-
-

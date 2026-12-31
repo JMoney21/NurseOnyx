@@ -107,3 +107,6 @@ form{max-width:470px}
 #mMore,#mAll{color:#007460}
 @media(max-width:970px){#marketing{grid-template-columns:100%}.mSide{display:flex;flex-wrap:wrap;gap:4px}.mSide :is(a,button){width:auto;padding:8px;font-size:13px}.mSide small{display:none}.mSide p{margin:4px;padding:6px;width:100%}.mSide br{display:none}}
 @media(max-width:710px){#mStats{grid-template-columns:1fr 1fr}#mGraphs{grid-template-columns:100%}#mRows button{grid-template-columns:1.3fr 1fr}#marketing .card{padding:13px}#mChart{font-size:10px}.mSide br{display:block}}
+header .wrap,header nav{flex-wrap:wrap}
+header nav{gap:12px 22px}
+header img{mix-blend-mode:lighten;filter:contrast(1.3)}

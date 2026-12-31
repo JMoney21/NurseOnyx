@@ -1,0 +1,7 @@
+.noxPolicy{width:min(89%,760px);margin:auto;padding:clamp(35px,6vw,92px) 0;line-height:1.65;font-family:system-ui,sans-serif;font-size:17px;color:#243141;overflow-wrap:anywhere}
+.noxPolicy h1,.noxPolicy h2{color:#111921;letter-spacing:-.03em;line-height:1.14}
+.noxPolicy h1{font-size:clamp(37px,4vw,54px);margin:14px 0 23px}
+.noxPolicy h2{font-size:24px;margin:32px 0 10px}
+.noxPolicy p{margin:12px 0}
+.noxPolicy a{color:#745004;text-underline-offset:3px}
+.noxPolicy small{font-weight:700;color:#745004}

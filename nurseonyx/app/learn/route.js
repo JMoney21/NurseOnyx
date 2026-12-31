@@ -7,7 +7,7 @@ export const runtime='nodejs'
 export const dynamic='force-dynamic'
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL
 const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'}
+const headers={'X-Robots-Tag':'noindex','Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY'}
 export function GET(){
  if(!key||!url)return new Response('Learning service unavailable',{status:503})
  return new Response(shell.replace('__CONFIG__',()=>JSON.stringify({url,key}).replaceAll('<','\\u003c')),{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})

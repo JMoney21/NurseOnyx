@@ -5,9 +5,9 @@ export function GET(){
  const config=JSON.stringify({url,key}).replaceAll('<','\\u003c')
  return new Response(`<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
-<script type="application/json" id="config">${config}</script><script src="/customer.js?v=owner2" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=free1" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
-<body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/products">Store</a><a href="/portal">School portal</a><button id="logout" hidden>Sign out</button></nav></div></header>
+<meta name="robots" content="noindex"><title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
+<script type="application/json" id="config">${config}</script><script src="/customer.js?v=owner2" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=school-demo2" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
+<body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/schools">For schools</a><a href="/products">Products</a><a href="/resources">Free guides</a><a href="/portal">Portal login</a><button id="logout" hidden>Sign out</button></nav></div></header>
 <main class="wrap">
 <section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p>Use your learning portal email to find your courses and receipts.</p>
 <form id="credentials"><label>Email address<input type="email" id="email" autocomplete="email" required></label><label>Password<input type="password" id="password" autocomplete="current-password" required></label>
@@ -36,7 +36,7 @@ export function GET(){
 <p id="mDetail"></p><label>Status<select id="mStage"></select></label><label>Next follow-up<input type="date" id="mDue"></label><label>Notes<textarea id="mNotes" rows="4" maxlength="3000"></textarea></label><p role="alert" id="mError"></p><button id="mEmail" type="button">Compose email</button> <button id="mSave" class="gold">Save changes</button></form></dialog></section>
 <section id="manage" class="card" hidden>
 <div class="row"><div><small>STORE OWNER</small><h3>Products</h3></div><button id="addProduct" class="gold">+ Add product</button></div>
-<p>Publish a listing to accept inquiries. Only NCLEX Prep supports checkout. Changing its $49 price or hiding it pauses new sales. Stripe pricing is managed separately.</p>
+<p>Published study materials appear under Coming soon without prices. Only NCLEX Prep supports checkout. Changing its $49 price or hiding it pauses new sales. Stripe pricing is managed separately. The EHR pilot links to the school application. School pricing is set in the site and outreach copy.</p>
 <label>Find a product<input id="findProduct" type="search" placeholder="Search name or category"></label>
 <div id="catalogStatus" role="status"></div><div id="catalogRows"></div>
 <dialog id="editor" aria-labelledby="editorTitle"><form id="productForm">
@@ -53,7 +53,7 @@ export function GET(){
 </form></dialog></section>
 <section id="courses" hidden>
 <div class="grid"><article class="feature"><div class="row"><small>EXAM PREP</small><b id="badge"></b></div>
-<h2>NCLEX-RN® Prep</h2><div class="sub">8 lessons　 /　 2,000 practice questions</div>
+<h2>NCLEX-RN® Prep</h2><div class="sub">8 lessons and 2,000 practice items, including variants that share patient scenarios</div>
 <p id="description"></p><a class="gold" id="course" href="/learn">Open course →</a>
 <button type="button" class="gold" id="enroll" hidden>Buy 12 months · $49</button>
 <div role="status" id="paymentStatus"></div></article>
@@ -67,5 +67,5 @@ export function GET(){
 <label>Target NCLEX date (optional)<input type="date" id="exam" min="2000-01-01" max="2100-12-31"></label>
 <button class="gold">Save changes</button><span id="saved" role="status"></span></form>
 <p id="member"></p><button class="link" id="copy">Copy account ID for support</button></section>
-</section></main><footer class="wrap">NurseOnyx　 /　 Independent nursing education</footer></body></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; connect-src 'self' "+new URL(url).origin+"; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"}})
+</section></main><footer class="wrap">NurseOnyx　 /　 <a href="/privacy">Privacy policy</a>　 /　 <a href="/terms">Terms of use</a></footer></body></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; connect-src 'self' "+new URL(url).origin+"; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"}})
 }

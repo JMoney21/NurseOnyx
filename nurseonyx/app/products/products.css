@@ -15,28 +15,6 @@
   color: inherit;
   text-decoration: none;
 }
-.nox-shop header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 6%;
-  border-bottom: 1px solid #80651c;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.nox-shop header img {
-  width: 240px;
-  max-width: 100%;
-  display: block;
-}
-.nox-shop nav {
-  display: flex;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-.nox-shop nav a[aria-current] {
-  color: #ffd21a;
-}
 .shop-hero {
   padding: 70px 7%;
   background:
@@ -81,11 +59,6 @@
   background: linear-gradient(120deg, #28200d, #12171c);
   border: 1px solid #80651c;
   border-radius: 16px;
-}
-.shop-feature svg {
-  width: 120px;
-  flex: none;
-  color: #ffd21a;
 }
 .nox-shop h2,
 .nox-shop h3 {
@@ -146,29 +119,6 @@
   display: flex;
   flex-direction: column;
 }
-.shop-art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: 170px;
-  background: radial-gradient(ellipse, #453511, #15191e 75%);
-  color: #ffd21a;
-}
-.shop-art svg {
-  width: 88px;
-  height: 88px;
-}
-.shop-art span {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  background: #0a0c10;
-  border: 1px solid #80651c;
-  padding: 5px 8px;
-  border-radius: 4px;
-}
 .shop-info {
   padding: 20px;
   display: flex;
@@ -179,20 +129,6 @@
 .shop-info p {
   margin: 0 0 8px;
   flex: 1;
-}
-.shop-info strong {
-  font-size: 23px;
-  color: #ffd21a;
-}
-.shop-info button:disabled {
-  cursor: default;
-  opacity: 0.65;
-}
-.nox-shop footer {
-  border-top: 1px solid #80651c;
-  padding: 24px;
-  text-align: center;
-  color: #aeb6bf;
 }
 .nox-shop :focus-visible {
   outline: 2px solid #ffd21a;
@@ -237,33 +173,11 @@ body:has(.nox-shop) {
   line-height: 1.6;
   font-size: clamp(16px, 1.2vw, 20px);
 }
-.nxSpecs,
-.nxPrice,
 .nxQuizTop,
 .nxBars {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.nxSpecs {
-  gap: clamp(14px, 2.8vw, 42px);
-  padding: 20px 0;
-  margin: 22px 0;
-  border-block: 1px solid #ffffff30;
-  color: #cfd3da;
-  font-size: 14px;
-}
-.nxSpecs b,
-.nxPrice b {
-  display: block;
-  color: #ffcf22;
-  font-size: clamp(24px, 2.3vw, 38px);
-  letter-spacing: -0.035em;
-  line-height: 1.2;
-}
-.nxPrice {
-  margin: 22px 0;
-  font-size: 15px;
 }
 .nox-shop .nxAll {
   font-weight: 700;
@@ -371,17 +285,6 @@ body:has(.nox-shop) {
     gap: 28px;
     padding: 30px 5%;
   }
-  .nxSpecs {
-    justify-content: space-between;
-    font-size: 12px;
-  }
-  .nox-shop header {
-    padding: 14px 5%;
-    gap: 12px;
-  }
-  .nox-shop header img {
-    width: 165px;
-  }
   .nox-shop .shop-feature {
     margin: 24px 5%;
   }
@@ -389,3 +292,17 @@ body:has(.nox-shop) {
     padding-inline: 5%;
   }
 }
+
+.nox-shop{overflow-wrap:anywhere}
+.nox-shop .shop-feature{justify-content:space-between;flex-wrap:wrap}
+.nox-shop .shop-feature>div{flex:1 1 360px}
+.nox-shop .shop-feature p,.nox-shop .shop-catalog p,.shopNote{color:#c8d0da}
+.nox-shop .shop-feature strong{font-size:19px}
+.nox-shop .courseInfo{max-width:68ch;padding:14px 0 26px}
+.nox-shop .courseInfo b{color:#ffcf22}
+.nox-shop .shop-catalog>h2{font-size:clamp(30px,3vw,40px)}
+.nox-shop details{border-top:1px solid #555966;padding:23px 0}
+.nox-shop summary{cursor:pointer;color:#ffcf22;font-weight:700}
+.nox-shop .shop-info{padding:22px}
+.nox-shop .shopNote{padding:0 7% 36px;margin:0;font-size:14px}
+@media(max-width:600px){.nox-shop .shop-feature>div{flex:auto}.nox-shop .shop-feature{gap:20px;align-items:start}.nox-shop .shop-feature>div{width:100%}}

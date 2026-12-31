@@ -45,7 +45,7 @@ export default function SignUp({kind}){
  <label>How did you hear about us?<select name="source">{['Direct','Instagram','Facebook','Classmate','School website'].map(v=><option key={v}>{v}</option>)}</select></label>
  <input type="hidden" name="website" value="" readOnly/>
  {student&&<><label><input type="checkbox" name="reminders"/> I’d like seven daily study emails when reminders launch.</label><label><input type="checkbox" name="launch"/> Email me when NCLEX Prep opens for enrollment.</label></>}
- <p className="fine">We store these details to manage your request{student?' and any email preferences you select':''}. Leave out patient information. <a href="mailto:jamie@nurseonyx.com">Change preferences or request removal</a>.</p>
+ <p className="fine">We store these details to manage your request{student?' and any email preferences you select':''}. Leave out patient information. <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a> and <a href="/terms" target="_blank" rel="noopener noreferrer">terms of use</a>. <a href="mailto:jamie@nurseonyx.com">Change preferences or request removal</a>.</p>
  <button disabled={busy}>{busy?'Saving…':student?'Join free →':'Submit request →'}</button><p role="alert">{message}</p></form>}
  {student&&code&&<Referral code={code}/>}</div>
 }

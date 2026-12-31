@@ -66,7 +66,7 @@ test('owner partner drafts, merge fields, reminder progression, suppression and 
  state={revision:1,records:[{...r,id:'school1',name:'Dr Smith',stage:'Prospect',brand:'Test College',angle:'medication administration and clinical documentation',email:'school@example.org',history:[],drafts:{}}],blocked:[]}
  await desk.open('schools')
  assert.match(desk.message().body,/Test College/)
- for(const term of ['electronic health record','SBAR','labs','grading reports','a full shift'])assert.ok(desk.message().body.includes(term),term)
+ for(const term of ['electronic health record','SBAR','labs','grading reports','a full shift','scan medications','debrief'])assert.ok(desk.message().body.includes(term),term)
  assert.match(root.innerHTML,/phone script[\s\S]*bedside telemetry/)
  assert.ok(get('Review').disabled)
  edit('consent','Opted in')
@@ -77,7 +77,9 @@ test('owner partner drafts, merge fields, reminder progression, suppression and 
  get('Date').value='2026-01-09'
  get('Log').onclick()
  assert.match(root.innerHTML,/2026-01-16/)
- assert.match(desk.message().body,/pilot/)
+ assert.match(desk.message().body,/two-week pilot/)
+ assert.ok(desk.message().body.includes('$50 per student per year'))
+ assert.ok(!desk.message().body.includes('{{'))
  assert.ok(get('Review').disabled)
  edit('email','another@example.org')
  await get('Save').onclick()

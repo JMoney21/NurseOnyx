@@ -31,20 +31,18 @@ const suppressed=r=>r.stage==='Do not contact'||!!address(r)&&(blocked.includes(
 const due=r=>!paused(r)&&!suppressed(r)&&next(r)<steps.length&&r.due&&r.due<=today()
 function template(i){
  if(school)return [
- ['A simulated EHR for nursing students at {{brand}}',`I’m Jamie Vaughn, RN, founder of NurseOnyx. Where do your students practice managing a nursing shift from the first chart review through handoff?
+ ['How do students at {{brand}} chart a change in condition?',`I’m Jamie Vaughn, RN, founder of NurseOnyx. When a patient’s oxygen level drops during simulation, how do your instructors see what students noticed, reported and reassessed?
 
-NurseOnyx is a simulated electronic health record built for nursing education. Students review provider notes, labs and imaging, organize hourly tasks, and document assessments, vital signs, intake and output, wounds and line care. They also work with the electronic MAR, verify medications by barcode, update care plans and give SBAR handoff.
+I built NurseOnyx, a simulated electronic health record for nursing programs. Students review labs, scan medications, chart assessments and give an SBAR handoff. Faculty can change vital signs or add an order midshift, then use the student’s chart and printable grading reports to guide the debrief.
 
-Faculty can assign patients, change vital signs and introduce timed orders while students stay in the chart. Then you can review nursing notes and printable grading reports together.
+Could I show your team at {{brand}} both views in 15 minutes? We can focus on {{angle}}. What day works best for you?`],
+ ['One case for a NurseOnyx pilot at {{brand}}',`I wanted to share a short example your faculty could try with one class.
 
-Could I show your team at {{brand}} both views in 15 minutes? We can focus on {{angle}}. Reply with a time that works or request a walkthrough at https://www.nurseonyx.com/schools#demo`],
- ['Could we try a case your faculty already teach at {{brand}}?',`I’m following up once about a NurseOnyx EHR pilot for {{brand}}.
+At 7:00, students review a simulated heart failure patient’s chart. At 7:15, the instructor changes the oxygen saturation. By 7:30, you can open the flowsheet together and ask, “Where in the chart can the next nurse see what changed and what you did?”
 
-Imagine a student caring for a simulated patient with heart failure. The instructor changes the oxygen saturation. What does the student notice on the monitor? How do they communicate the change, acknowledge a new order and document the reassessment?
+School access is $50 per student per year. We also offer a two-week pilot using a case your faculty already teach.
 
-During a debrief, faculty can open the flowsheet, notes and care plan with the student and ask what changed their priorities. We can also use one of your own cases for a two-week classroom pilot.
-
-Would a 15-minute walkthrough help you decide? Reply with a convenient time or visit https://www.nurseonyx.com/schools#demo. If the timing isn’t right, I’ll leave it here.`]
+Would a brief walkthrough help you decide if a pilot fits {{brand}}? You can request a time at https://www.nurseonyx.com/schools#demo. I’ll leave it here unless I hear back.`]
  ][i]
  if(business(current))return [
  ['Student discounts at {{brand}}',`I’m Jamie Vaughn, RN, founder of NurseOnyx. Students preparing for clinicals may need {{angle}}.
@@ -118,9 +116,11 @@ function layout(){
  ${school?`<details><summary>First contact · phone script</summary>
  <p>Hi, this is Jamie Vaughn. I’m a registered nurse and the founder of NurseOnyx. Could you connect me with whoever oversees simulation or clinical documentation for your nursing program?</p>
  <b>When you reach faculty</b>
- <p>What do your students use to practice charting a full shift before clinicals?</p>
- <p>We built NurseOnyx so students can work through a shift in a simulated EHR, from reviewing their patients’ charts and planning hourly care to documenting assessments, managing medications and giving SBAR handoff. While they work, faculty can change vital signs or introduce new orders and then review how students responded.</p>
- <p>Could I show your team both sides of the chart in 15 minutes? May I email you an invitation and one follow-up? Which address works best?</p>
+ <p>When a patient’s condition changes in simulation, how do you review what students noticed and documented?</p>
+ <p>I built NurseOnyx, a simulated EHR for nursing programs. Say you lower a patient’s oxygen saturation halfway through a case. Students can report the change, acknowledge a new order and chart a reassessment. In debrief, you can pull up their entries and ask how the next nurse would know what happened.</p>
+ <p>Could I show you the student chart and instructor controls in 15 minutes using a case you already teach? May I email you an invitation and one follow-up? Which address works best?</p>
+ <b>If they ask about cost</b>
+ <p>School access is $50 per student per year. You can also apply for a two-week pilot with one class.</p>
  <b>If they ask what’s included</b>
  <p>Students can review labs, imaging and provider notes, follow bedside telemetry, chart flowsheets and intake and output, and document wounds, lines and drains on a body map. They can use the MAR with barcode checks, update care plans, write notes and message the care team. Faculty manage cohorts, assign patients, run scenarios and use printable grading reports for debriefing.</p></details>`:''}
  <label>Outreach route<select name="consent">${options(['No opt-in','Opted in','Verified US business'],current.consent)}</select></label>

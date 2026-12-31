@@ -1,0 +1,36 @@
+body:has(.siteHead),body:has(.nox-login){margin:0;display:block;overflow:auto}
+.siteHead,.siteFoot,.siteHead *,.siteFoot *{box-sizing:border-box}
+.siteHead,.siteFoot{background:#0a0d10;color:#fff;font:600 15px/1.4 Arial,sans-serif}
+.siteHead{position:relative;z-index:4;border-bottom:1px solid #3f3d34}
+.siteRow{display:flex;gap:clamp(16px,2vw,38px);align-items:center;justify-content:space-between;width:min(94%,1540px);margin:auto;padding:14px 0}
+.siteBrand{flex:none;display:block;isolation:isolate;background:#0a0d10}
+.siteBrand img,.noxDefaultBrand{display:block;width:clamp(170px,16vw,245px);height:auto;filter:contrast(1.28);mix-blend-mode:lighten}
+.siteRow nav{display:flex;align-items:center;gap:clamp(12px,1.7vw,28px)}
+.siteRow a{color:inherit;text-decoration:none}
+.siteRow a[aria-current],.siteRow a:hover,.siteFoot a{color:#ffd245;text-decoration:underline;text-underline-offset:.3em}
+.siteRow :focus-visible{outline:3px solid #68b9ff;outline-offset:4px}
+.siteRow .siteDemo{display:inline-flex;justify-content:center;align-items:center;padding:12px 17px;background:#ffcd23;color:#101318;border:0;font:inherit;border-radius:8px;cursor:pointer}
+.siteRow .siteDemo:hover{background:#ffdc5c;color:#101318;text-decoration:none}
+.siteHead details,.siteHead details:not([open]) nav{display:none}
+.siteFoot{border-top:1px solid #353c45;font-weight:400;font-size:14px}
+.siteFoot .siteRow{width:min(92%,1400px);padding:38px 0;flex-wrap:wrap}
+.siteFoot p{margin:6px 0;color:#c5cbd3}
+.siteFoot nav{flex-wrap:wrap}
+@media(max-width:1199px){
+  .siteRow .siteBrand{margin-right:auto}
+  .siteHead .siteRow>nav{display:none}
+  .siteHead details{display:block}
+  .siteHead summary{cursor:pointer;padding:12px 0;list-style:none}
+  .siteHead summary::-webkit-details-marker{display:none}
+  .siteHead summary:after{content:' +';color:#ffce30}
+  .siteHead [open] summary:after{content:' −'}
+  .siteHead details nav{position:absolute;top:100%;left:0;right:0;background:#0a0d10;display:grid;gap:0;padding:8px 4% 20px;border-bottom:1px solid #565348;max-height:76dvh;overflow:auto}
+  .siteHead details a{padding:12px 0}
+  .siteHead details .siteDemo{margin-top:12px}
+}
+@media(max-width:670px){
+  .siteHead .siteRow{gap:14px;padding:9px 0;font-size:14px}
+  .siteHead .siteRow>.siteDemo{display:none}
+  .siteBrand img{width:min(43vw,190px)}
+  .siteFoot nav{gap:14px 21px}
+}

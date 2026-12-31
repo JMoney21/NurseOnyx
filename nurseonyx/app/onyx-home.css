@@ -7,12 +7,7 @@ main.nxHome{display:block;background:white;color:#08090a;font:clamp(16px,1.45vw,
 .nxHome a:hover{text-decoration:underline}
 .nxHome button,.nxHome summary{cursor:pointer;font:inherit}
 .nxHome :focus-visible{outline:3px solid #3994ed;outline-offset:3px}
-.nxHome header,.nxActions,.nxHome header nav,.nxHome .nxButton,.nxTag{display:flex;align-items:center}
-.nxHome header{background:#040506;color:white;position:relative;z-index:2;border-bottom:1px solid #555;padding:.32vw 2%;gap:2.4vw;font-size:clamp(15px,1.3vw,24px);font-weight:700}
-.nxLogo img{display:block;width:18.4vw}
-.nxHome header nav{flex:1;justify-content:center;gap:2.7vw}
-.nxLogin{border-left:1px solid #666;padding-left:3vw}
-.nxHome header details,.nxHome header>.nxButton span{display:none}
+.nxActions,.nxHome .nxButton,.nxTag{display:flex;align-items:center}
 .nxHome .nxButton{justify-content:center;gap:.7em;background:linear-gradient(#ffdb38,#f3bb00);border:0;border-radius:8px;color:#080808;font-weight:700;padding:0 1.35em;min-height:2.6em;white-space:nowrap}
 .nxHome .nxButton:hover{filter:brightness(1.09)}
 .nxHome .nxWatch{color:white;border:2px solid;background:#0008}
@@ -26,24 +21,37 @@ main.nxHome{display:block;background:white;color:#08090a;font:clamp(16px,1.45vw,
 .nxHome h1 span{color:var(--gold)}
 .nxCopy p{font-size:1.68vw;line-height:1.23;max-width:37vw}
 .nxActions{gap:1.4vw;margin-top:2.15vw}
-.nxHome #platform{padding:1.7vw 2% 3.3vw}
-.nxHome h2{font-size:3vw;line-height:1.13;letter-spacing:-.033em}
-.nxHome #platform h2{text-align:center;margin-bottom:2vw}
-.nxGrid,.nxSteps{display:grid;grid-template-columns:1fr 1fr;gap:2vw}
-.nxGrid a{display:grid;grid-template-columns:51% 49%;overflow:hidden;background:#eef1f5;border-radius:14px}
-.nxGrid a:hover{text-decoration:none;background:#e1e7ee}
-.nxGrid a div{padding:2.55vw 0 2.55vw 2.4vw;align-self:center}
-.nxHome h3{font-size:2.15vw;letter-spacing:-.03em;line-height:1.1}
-.nxGrid p{margin:.55em 0 1.1em;max-width:13em}
-.nxGrid strong{color:#885c00}
-.nxGrid img{width:100%;height:100%;min-height:0;max-height:18vw;object-fit:cover;object-position:center 42%}
-.nxHome #faculty,.nxHome footer{padding:4vw;background:#10151b;color:white}
-.nxHome #faculty h2{margin:1.2rem 0}
-.nxSteps{grid-template-columns:repeat(3,1fr);margin:2em 0}
+
+.nxHome h2{font-size:clamp(32px,3.35vw,58px);line-height:1.13;letter-spacing:-.035em;margin:20px 0}
+.nxHome h3{font-size:clamp(20px,1.75vw,33px);letter-spacing:-.025em;line-height:1.2}
+.nxHome #faculty{padding:5vw 6%;background:#10151b;color:white}
+.nxSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin:2em 0}
 .nxSteps article{border-top:1px solid #646970;padding-top:1em}
-.nxSteps p,.nxHome footer p{color:#d4dbe2;margin:.7em 0;max-width:60ch}
-.nxHome footer{background:#040506;font-size:.9em}
-.nxHome footer a{color:var(--gold)}
+.nxSteps p{color:#d4dbe2;margin:.7em 0}
+.nxActions{gap:16px;flex-wrap:wrap}
+.nxActions .nxButton{display:inline-flex;align-self:stretch;font-size:clamp(15px,1.25vw,21px);min-height:48px}
+.nxHome .nxActions a:hover{text-decoration:none}
+.nxCopy{padding:5.4vw 5.5%}
+.nxCopy p{font-size:clamp(17px,1.46vw,25px);line-height:1.45}
+.nxHome .nxTag{font-size:clamp(11px,.97vw,16px);letter-spacing:.13em}
+.nxRate{font-size:clamp(15px,1.15vw,20px);margin-top:24px;color:#dce4ec}
+.nxRate b{color:white;font-size:1.32em}
+.nxRate a{display:inline-block;margin-left:18px;color:var(--gold)}
+.nxSplit,.nxAbout{padding:5.3vw 6%;line-height:1.5}
+.nxSplit{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:4.5%}
+.nxSplit .nxTag,.nxAbout .nxTag,.nxAbout a{color:#785409;font-weight:bold}
+.nxSplit p,.nxAbout p{color:#404b59;max-width:65ch;margin-bottom:16px}
+.nxSelect{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.nxSelect button{font-size:clamp(14px,1.03vw,18px);font-weight:bold;background:white;border:1px solid #abb4bf;border-radius:6px;padding:10px 12px;color:#182330}
+.nxSelect button[aria-pressed=true]{background:#141c27;color:#ffda49;border-color:#141c27}
+.nxScreen{display:block;overflow:hidden;border:0;border-radius:14px;padding:0;background:#0d131c;color:white;box-shadow:0 16px 45px #18233329}
+.nxScreen img,.nxPan img{display:block;width:100%;height:auto}
+.nxScreen span{display:block;padding:10px;font-size:14px;color:#ffda49}
+.nxHome .nxZoom{padding:0;width:min(94vw,1440px,calc((94dvh - 50px) * 1.6));background:#10151b;color:white}
+.nxPan{overflow:auto;max-height:calc(94dvh - 50px)}
+.nxPan img{min-width:1050px}
+.nxPanel .nxFine{color:#475569;font-size:14px}
+.nxFine a{text-decoration:underline}
 .nxHome dialog{padding:0;border:none;border-radius:14px;max-width:94vw;max-height:94dvh}
 .nxHome dialog::backdrop{background:#000b}
 .nxPanel{width:min(440px,94vw);padding:44px 26px 28px;font-size:16px}
@@ -56,41 +64,28 @@ main.nxHome{display:block;background:white;color:#08090a;font:clamp(16px,1.45vw,
 .nxMovieTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 54px 0 14px;height:50px;font-size:clamp(12px,2.5vw,16px)}
 .nxMovieTitle a{white-space:nowrap;color:var(--gold)}
 .nxMovie video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:black}
-@media(max-width:1000px){
-.nxHome header{padding:8px 3%;gap:20px}
-.nxLogo{margin-right:auto}.nxLogo img{width:200px}
-.nxHome header>nav{display:none}.nxHome header details{display:block}
-.nxHome summary{list-style:none;font-size:24px}
-.nxHome header details nav{position:absolute;top:100%;left:0;width:100%;padding:24px;background:#080a0d;flex-direction:column;gap:20px}
-.nxActions{font-size:1.55vw}.nxTag{font-size:13px}
-.nxGrid a div{font-size:1.65vw}
+@media(max-width:980px){
+ .nxHome .nxCopy{padding:5vw 4%}
+ .nxCopy p{max-width:46vw}
+ .nxHome .nxActions{gap:10px}
+ .nxActions .nxButton{padding:0 1em;font-size:14px}
+ .nxSplit{grid-template-columns:1fr;gap:18px}
+ .nxSplit p{max-width:55ch}
 }
 @media(max-width:740px){
-.nxHome header>.nxButton{display:none}
-.nxHome header{gap:12px;font-size:14px}
-.nxLogo img{width:min(48vw,210px)}
-.nxHero{display:flex;flex-direction:column}
-.nxLab{position:static;order:2;width:100%;height:auto;mask-image:linear-gradient(transparent,black 17%);margin-top:-3vw}
-.nxCopy{padding:9vw 5% 4vw;background:none}
-.nxTag{font-size:clamp(10px,2.9vw,15px)}
-.nxHome h1{font-size:10.2vw;margin:5vw 0 3vw}
-.nxCopy p{font-size:clamp(16px,4.4vw,23px);max-width:none;line-height:1.4}
-.nxActions{margin-top:6vw;font-size:clamp(12px,3.38vw,19px);gap:2vw}
-.nxActions .nxButton{padding:0 .35em;flex:1;min-height:44px;gap:.4em}
-.nxHome #platform,.nxHome #faculty,.nxHome footer{padding:8vw 4%}
-.nxHome h2{font-size:7vw;text-wrap:balance}
-.nxHome #platform h2{margin-bottom:6vw}
-.nxGrid,.nxSteps{grid-template-columns:1fr;gap:4vw}
-.nxGrid a div{font-size:clamp(14px,3.6vw,20px);padding:5vw 2vw 5vw 4vw}
-.nxHome h3{font-size:5.1vw}
-.nxGrid img{max-height:none}
-.nxGrid a{grid-template-columns:55% 45%}
-.nxPanel h2{font-size:27px}
+ .nxHero{display:flex;flex-direction:column}
+ .nxLab{position:static;order:2;width:100%;height:auto;mask-image:linear-gradient(transparent,black 17%);margin-top:-3vw}
+ .nxHome .nxCopy{padding:9vw 5% 4vw;background:none}
+ .nxHome h1{font-size:10.2vw;margin:5vw 0 3vw}
+ .nxCopy p{font-size:clamp(16px,4.4vw,22px);max-width:none}
+ .nxActions{margin-top:6vw}
+ .nxActions .nxButton{padding:0 8px;flex:1 1 148px;gap:.4em}
+ .nxRate{font-size:14px;margin-top:16px}
+ .nxRate a{margin-left:0;padding:5px 12px 0 0;display:block}
+ .nxSplit,.nxHome #faculty,.nxAbout{padding:10vw 5%}
+ .nxHome h2{font-size:7.6vw;text-wrap:balance;margin:15px 0}
+ .nxSteps{grid-template-columns:1fr;gap:14px}
+ .nxPanel h2{font-size:27px}
+ .nxPanel{padding:42px 18px 18px}
+ .nxHome .nxTag{font-size:10px}
 }
-
-.nxHome .nxShopLink{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:clamp(20px,2.3vw,38px) 4.15%;background:linear-gradient(110deg,#fff3c0,#fffdf4);color:#121212;border-top:4px solid #ffce14;border-bottom:1px solid #eadfbf}
-.nxShopLink small{color:#785302;text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:bold}
-.nxHome .nxShopLink h2{font-size:clamp(24px,2.25vw,42px);margin:6px 0}
-.nxShopLink p{font-size:clamp(15px,1.17vw,20px);color:#38404a}
-.nxHome .nxShopLink a.nxButton{color:white;background:#101418;font-size:clamp(15px,1.2vw,20px);min-height:48px}
-@media(max-width:720px){.nxHome .nxShopLink{align-items:flex-start;flex-direction:column;gap:16px;padding:24px 5%}.nxShopLink small{font-size:10px}.nxHome .nxShopLink a.nxButton{width:100%}}

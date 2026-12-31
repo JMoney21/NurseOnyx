@@ -1,3 +1,4 @@
+import {annualPrice,pricingUnit} from '../site/info'
 import Frame from '../outreach/Frame'
 import SignUp from '../outreach/SignUp'
 
@@ -16,7 +17,8 @@ export default function Page(){return <Frame active="schools">
  <section className="hero"><div className="wide flex"><div><small>NURSEONYX　 /　 FOR NURSING PROGRAMS</small>
  <h1>One patient chart.<br/><em>A full nursing shift.</em></h1>
  <p>Give students a simulated electronic health record (EHR) where they can plan care, respond to a changing patient and hand off to the next nurse. See both sides of the chart in a 15-minute faculty demo.</p>
- <a className="cta" href="#demo">Request a demo →</a>{' '}<a className="cta ghost" href="#pilot">Apply for a pilot →</a></div>
+ <p className="schoolRate"><b>{annualPrice}</b> {pricingUnit}</p>
+ <div className="schoolButtons"><a className="cta" href="#demo">Request a demo →</a><a className="cta ghost" href="#pilot">Apply for a pilot →</a></div></div>
  <aside className="block report"><h3>Inside a simulation</h3><p>Sample patient · Heart failure</p><hr/>
  <div><b>07:00</b>　Review overnight notes and labs.</div>
  <div><b>07:10</b>　Chart the respiratory assessment.</div>
@@ -25,8 +27,8 @@ export default function Page(){return <Frame active="schools">
  <div><b>07:25</b>　Acknowledge a new order.</div>
  <div><b>07:30</b>　Document the reassessment.</div>
  <hr/><p>Debrief question · What changed your priorities, and where can we see that in the chart?</p></aside></div></section>
- <section className="wide space"><h2>What students and faculty can do</h2>
+ <section className="wide space"><h2>What students and faculty can do</h2><p><a href="/#platform">See the student chart, flowsheets and medication record →</a></p>
  <div className="tri">{features.map(([title,body],i)=><article className="block" key={title}><b>0{i+1}</b><h3>{title}</h3><p>{body}</p></article>)}</div>
  <h2>Try it with one class</h2><p>Bring a case your faculty already teach. We’ll walk through the student chart and instructor controls together, then help you choose what to evaluate during a two-week pilot.</p></section>
- <section className="wide fields"><div id="demo"><SignUp kind="demo"/></div><div id="pilot"><SignUp kind="pilot"/></div></section>
+ <section className="wide fields schoolForms"><div id="demo"><SignUp kind="demo"/></div><div id="pilot"><SignUp kind="pilot"/></div></section>
  </Frame>}
