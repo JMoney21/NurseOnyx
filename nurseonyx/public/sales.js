@@ -6,6 +6,7 @@ root.innerHTML=`<div class="sh"><div><small>STORE OWNER　 /　 NCLEX PREP</smal
 <div class="shopBox">
  <div class="sh"><strong id="checkoutState" role="status">Checking the $49 checkout…</strong>
  <button id="checkStore" type="button">Check checkout</button></div>
+ <p role="status" id="checkoutGuidance" hidden></p>
  <details id="checkoutSetup" hidden><summary>Connect live Stripe checkout</summary>
  <ol>
   <li>Use the live NurseOnyx account in <a href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener noreferrer">Stripe API keys ↗</a>. Create a restricted key for your own integration with custom permissions.</li>
@@ -122,11 +123,18 @@ el('people').onclick=()=>choose('accounts')
 async function checkStore(){
  if(el('salesTab').hidden||el('checkStore').disabled)return
  el('checkStore').disabled=true
+ el('checkoutGuidance').hidden=true
+ say('checkoutGuidance','')
  say('checkoutState','Checking the $49 checkout…')
  try{
-  const res=await fetch('/api/store/enroll',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)})
+  const res=await fetch('/api/store/enroll',{headers:{Authorization:'Bearer '+await bearer()},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)})
   if(!res.ok)throw Error()
-  const open=(await res.json()).available===true
+  if(el('salesTab').hidden)return
+  const result=await res.json(),open=result.available===true
+  if(!open&&typeof result.guidance==='string'){
+   say('checkoutGuidance',result.guidance)
+   el('checkoutGuidance').hidden=false
+  }
   say('checkoutState',open?'$49 checkout enabled · 12 months':'$49 checkout is currently closed')
   el('checkoutSetup').hidden=open
  }catch{say('checkoutState','Unable to verify checkout. Try again.')}

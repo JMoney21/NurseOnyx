@@ -92,3 +92,31 @@ test('store checks tolerate surrounding whitespace and keep provider errors priv
  assert.equal(logs.at(-1),'[nox-enrollment] public-key')
  assert.doesNotMatch(logs.join(' '),/live_example|rak_product_read/)
 })
+
+test('only the verified owner sees an actionable test-key warning',async t=>{
+ const {GET}=await import('../app/api/store/enroll/route.js')
+ const before={...process.env}
+ const env={NCLEX_STRIPE_KEY:'rk_test_mock_value',NCLEX_SALES:'enabled',NCLEX_WEBHOOK_SECRET:secret,NEXT_PUBLIC_SUPABASE_URL:'https://example.test',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'anon',SUPABASE_SERVICE_ROLE_KEY:'mock'}
+ Object.assign(process.env,env)
+ t.after(()=>{for(const k of Object.keys(env))if(k in before)process.env[k]=before[k];else delete process.env[k]})
+ t.mock.method(console,'warn',()=>{})
+ let calls=0
+ t.mock.method(global,'fetch',async(url,opts)=>{
+  calls++
+  assert.equal(url,'https://example.test/rest/v1/rpc/nox_my_admin')
+  assert.equal(opts.headers.apikey,'anon')
+  if(opts.headers.Authorization==='Bearer expired')return new Response(null,{status:401})
+  return Response.json({owner:opts.headers.Authorization==='Bearer actual-owner'})
+ })
+ const read=async token=>GET(new Request('https://www.nurseonyx.com/api/store/enroll?owner=true',{headers:token?{Authorization:'Bearer '+token}:{}}))
+ assert.deepEqual(await (await read()).json(),{available:false})
+ assert.equal(calls,0)
+ for(const role of ['expired','student','instructor'])assert.deepEqual(await (await read(role)).json(),{available:false})
+ const res=await read('actual-owner')
+ assert.match(res.headers.get('cache-control'),/private, no-store/)
+ const result=await res.json()
+ assert.equal(result.available,false)
+ assert.match(result.guidance,/test mode/)
+ assert.doesNotMatch(JSON.stringify(result),/mock_value|whsec_example|actual-owner/)
+ assert.equal(calls,4)
+})

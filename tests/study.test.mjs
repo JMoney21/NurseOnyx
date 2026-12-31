@@ -59,13 +59,14 @@ test('owner enrollment status checks availability without placing an order',asyn
  const el=id=>nodes[id]??={}
  let state=false,requests=0
  const ctx={
-  window:{},el,say:(id,text)=>{el(id).textContent=text},AbortSignal,
+  window:{},el,bearer:async()=>'owner-demo',say:(id,text)=>{el(id).textContent=text},AbortSignal,
   fetch:async(url,opts)=>{
    assert.equal(url,'/api/store/enroll')
    assert.equal(opts.method??'GET','GET')
    assert.equal(opts.cache,'no-store')
+   assert.equal(opts.headers.Authorization,'Bearer owner-demo')
    requests++
-   return Response.json({available:state})
+   return Response.json({available:state,...state?{}:{guidance:'Use a live key.'}})
   }
  }
  vm.runInNewContext(fs.readFileSync('public/sales.js','utf8'),ctx)
@@ -75,9 +76,12 @@ test('owner enrollment status checks availability without placing an order',asyn
  await el('checkStore').onclick()
  assert.match(el('checkoutState').textContent,/closed/)
  assert.equal(el('checkoutSetup').hidden,false)
+ assert.equal(el('checkoutGuidance').textContent,'Use a live key.')
  state=true
  await el('checkStore').onclick()
  assert.match(el('checkoutState').textContent,/enabled/)
  assert.equal(el('checkoutSetup').hidden,true)
+ assert.equal(el('checkoutGuidance').hidden,true)
+ assert.equal(el('checkoutGuidance').textContent,'')
  assert.equal(requests,2)
 })

@@ -27,11 +27,11 @@ async function stripe(path,body,idem){
 // No credentials, provider responses or learner information in diagnostics.
 function closed(reason){
  console.warn('[nox-enrollment] '+reason)
- return false
+ return reason
 }
-export async function available(){
+async function checkEnrollment(){
  const {key,price,secret,service,db,anon}=config()
- if(process.env.NCLEX_SALES?.trim()!=='enabled')return false
+ if(process.env.NCLEX_SALES?.trim()!=='enabled')return 'sales-paused'
  if(!db||!anon||!service)return closed('account-configuration')
  if(!secret?.startsWith('whsec_'))return closed('webhook-configuration')
  if(!/^(sk|rk)_live_/.test(key))return closed(!key?'key-missing':/^pk_/.test(key)?'public-key':/^(rk|sk)_test_/.test(key)?'test-key':'key-format')
@@ -47,10 +47,49 @@ export async function available(){
     p.type!=='one_time'||p.currency!=='usd'||p.tax_behavior!=='exclusive')return closed('price-mismatch')
   if(p.product?.active!==true||p.product.metadata?.sku!==sku)return closed('product-mismatch')
   if(p.product.tax_code!=='txcd_20060058')return closed('product-tax-mismatch')
-  return true
+  return null
  }catch(err){
   return closed(err?.storeCode||stage+'-unreachable')
  }
+}
+export async function available(){
+ return (await checkEnrollment())===null
+}
+
+// Anonymous shoppers only receive a boolean. Verify the signed-in owner on
+// the server before adding a short, predefined troubleshooting message.
+const instructions={
+ 'test-key':'Stripe is in test mode for this checkout. In the live NurseOnyx account, create a restricted key starting with rk_live_, replace NCLEX_STRIPE_KEY in Vercel Production and redeploy.',
+ 'public-key':'This checkout needs a restricted server key starting with rk_live_. Replace the publishable key in Vercel Production and redeploy.',
+ 'key-format':'Check the server key format. Copy the entire restricted live key directly from Stripe into Vercel Production.',
+ 'key-missing':'Add NCLEX_STRIPE_KEY to Vercel Production and redeploy.',
+ 'sales-paused':'New enrollment is paused by the production sales switch.',
+ 'webhook-configuration':'Check the signing secret for the active live Stripe webhook in Vercel Production.',
+ 'catalog-or-review-paused':'Confirm the reviewed course is active and its published listing is $49.',
+ 'stripe-401':'Stripe rejected authentication. Check that the configured live key is active.',
+ 'stripe-403':'Check the restricted key permissions for the live account.',
+ 'stripe-product-permission':'Enable Products read access for the live Stripe key.',
+ 'stripe-price-permission':'Enable Prices read access for the live Stripe key.',
+ 'stripe-404':'Confirm the price and the key belong to the same live Stripe account.',
+ 'price-mismatch':'Check the live one-time USD price, tax behavior and $49 amount.',
+ 'product-tax-mismatch':'Verify the Stripe product tax category for the self-study course.',
+ 'product-mismatch':'Verify the live Stripe product is active and has the NCLEX SKU.'
+}
+export async function enrollmentStatus(request){
+ const code=await checkEnrollment()
+ const response={available:code===null}
+ const Authorization=request?.headers.get('authorization')
+ if(!code||!Authorization?.startsWith('Bearer '))return reply(response)
+ const {db,anon}=config()
+ if(!db||!anon)return reply(response)
+ try{
+  const verified=await fetch(db+'/rest/v1/rpc/nox_my_admin',{...options(),method:'POST',
+   headers:{Authorization,apikey:anon,'Content-Type':'application/json'},body:'{}'})
+  if(verified.ok&&(await verified.json())?.owner===true){
+   response.guidance=Object.hasOwn(instructions,code)?instructions[code]:'Check the production deployment logs for the failed enrollment check.'
+  }
+ }catch{ /* Keep the public result when the owner session cannot be verified. */ }
+ return reply(response)
 }
 export async function enroll(req){
  const {db,anon,price}=config()
