@@ -9,7 +9,7 @@ import {annualPrice, pricingUnit} from './site/info'
 const views = [
   ['overview','Chart review','Review active orders and lab results alongside the patient’s vital signs. Ask students which findings change their priorities.'],
   ['flowsheets','Flowsheets','Students chart their assessment by hour. Compare two entries to see whether the record shows what changed.'],
-  ['mar','Medication record','Students check due times, scan the patient’s wristband and medication, then document the simulated dose.']
+  ['mar','Medication record','One dose is overdue. Another has been scanned but not yet documented as given. Ask students how they would follow up on each.']
 ]
 
 function RequestForm(){
@@ -44,6 +44,7 @@ export default function Home(){
   const [panel,setPanel]=useState('')
   const [index,choose]=useState(0)
   const [screen,title,detail]=views[index]
+  const preview='/screens/'+screen+'.webp?v=20261230'
   function open(which){
     setPanel(which)
     modal.current.showModal()
@@ -53,7 +54,7 @@ export default function Home(){
     <Header onDemo={()=>open('demo')}/>
     <main className="nxHome">
       <section className="nxHero">
-        <img className="nxLab" src="/onyx-lab.webp" alt="Nursing simulation lab with a bedside monitor, barcode scanner and medication chart" fetchPriority="high"/>
+        <img className="nxLab" src="/onyx-lab.webp?v=20418" alt="Nursing simulation lab with a bedside monitor, barcode scanner and medication chart" fetchPriority="high"/>
         <div className="nxCopy">
           <div className="nxTag">Simulated EHR for nursing programs</div>
           <h1>Practice the shift.<br/><span>Own the bedside.</span></h1>
@@ -73,7 +74,7 @@ export default function Home(){
           <p aria-live="polite">{detail}</p>
         </div>
         <button type="button" className="nxScreen" onClick={()=>open('screen')} aria-label={'Enlarge '+title}>
-          <img src={'/screens/'+screen+'.webp'} alt={title+' in the NurseOnyx student EHR'} width="1440" height="900"/>
+          <img src={preview} alt={title+' in the NurseOnyx student EHR'} width="1440" height={screen==='mar'?1340:900}/>
           <span>Enlarge screen</span>
         </button>
       </section>
@@ -102,8 +103,8 @@ export default function Home(){
             <div className="nxMovieTitle">NurseOnyx walkthrough <a href="/nurseonyx-tour.mp4" target="_blank" rel="noopener noreferrer">Open video</a></div>
             <video controls playsInline autoPlay aria-label="NurseOnyx walkthrough" src="/nurseonyx-tour.mp4"/>
           </>:panel==='screen'?<>
-            <div className="nxMovieTitle">{title}<a href={'/screens/'+screen+'.webp'} target="_blank" rel="noopener noreferrer">Full size</a></div>
-            <div className="nxPan" tabIndex={0}><img src={'/screens/'+screen+'.webp'} alt={detail}/></div>
+            <div className="nxMovieTitle">{title}<a href={preview} target="_blank" rel="noopener noreferrer">Full size</a></div>
+            <div className="nxPan" tabIndex={0}><img src={preview} alt={detail}/></div>
           </>:panel==='demo'?<RequestForm/>:null}
         </div>
       </dialog>
