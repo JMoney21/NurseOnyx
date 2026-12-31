@@ -46,6 +46,13 @@ test('NCLEX only, closed by default, signed verification and refund handling',as
  process.env.NCLEX_STRIPE_KEY=stripeKey
  assert.equal((await enroll(request)).status,200)
  assert.equal(fields.get('line_items[0][price]'),price)
+ assert.equal(fields.has('payment_method_types[0]'),false)
+ assert.equal(fields.has('payment_method_types'),false)
+ assert.equal(fields.get('mode'),'payment')
+ assert.equal(fields.get('billing_address_collection'),'required')
+ assert.equal(fields.get('client_reference_id'),uid)
+ assert.equal(fields.get('success_url'),'https://www.nurseonyx.com/account?payment=return')
+ assert.equal(fields.get('cancel_url'),'https://www.nurseonyx.com/account?payment=cancel#enroll')
  assert.equal(fields.get('payment_intent_data[metadata][learner]'),uid)
  assert.equal(fields.get('automatic_tax[enabled]'),'true')
  suspended=true

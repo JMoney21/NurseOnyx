@@ -27,7 +27,13 @@ async function stripe(path,body,idem){
    else if(/rak_tax|automatic.tax|stripe tax/i.test(message))code='stripe-tax-permission'
   }else if(r.status===400){
    if(/automatic_tax|automatic tax|stripe tax|tax settings|head office|origin address/i.test(message))code='stripe-tax-setup'
-   else if(/payment.method|card payments/i.test(message))code='stripe-payment-method'
+   else if(/no valid payment method|no payment method|no supported payment method|not enabled|not activated/i.test(message))code='stripe-method-inactive'
+   else if(/payment.method|card payments/i.test(message)){
+    code='stripe-payment-method'
+    if(/restricted|permission|key does not have/i.test(message))code='stripe-method-permission'
+    else if(/incompatible|may not|cannot|can't|support/i.test(message))code='stripe-method-incompatible'
+    else if(/invalid|unknown/i.test(message))code='stripe-method-invalid'
+   }
    else if(/urlencoded|content.type/i.test(message))code='stripe-format'
    else if(error?.param==='line_items[0][price]')code='stripe-price'
    else if(error?.code==='parameter_unknown')code='stripe-parameter'
@@ -110,7 +116,8 @@ export function sessionFields(id,price){
  return new URLSearchParams({mode:'payment',client_reference_id:id,'metadata[sku]':sku,
    'payment_intent_data[metadata][learner]':id,'payment_intent_data[metadata][sku]':sku,
    'line_items[0][price]':price,'line_items[0][quantity]':'1',
-   'payment_method_types[0]':'card','automatic_tax[enabled]':'true',billing_address_collection:'required',
+   // Stripe selects eligible methods enabled in the merchant dashboard.
+   'automatic_tax[enabled]':'true',billing_address_collection:'required',
    success_url:origin+'/account?payment=return',cancel_url:origin+'/account?payment=cancel#enroll'})
 }
 export async function createCheckoutSession(body,idem){
