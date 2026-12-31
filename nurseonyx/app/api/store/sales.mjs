@@ -6,27 +6,51 @@ const options=()=>({cache:'no-store',redirect:'error',signal:AbortSignal.timeout
 export const reply=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}})
 function config(){
  const {NCLEX_STRIPE_KEY:key,NCLEX_PRICE_ID:price,NCLEX_WEBHOOK_SECRET:secret,SUPABASE_STORE_SECRET:service,NEXT_PUBLIC_SUPABASE_URL:db,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:anon}=process.env
- return {key,price,secret,service:service||process.env.SUPABASE_SERVICE_ROLE_KEY,db,anon}
+ return {key:key?.trim(),price:price?.trim(),secret:secret?.trim(),service:(service||process.env.SUPABASE_SERVICE_ROLE_KEY)?.trim(),db:db?.trim().replace(/\/$/,''),anon:anon?.trim()}
 }
 async function stripe(path,body,idem){
  const headers={Authorization:'Bearer '+config().key}
  if(idem)headers['Idempotency-Key']=idem
  const r=await fetch('https://api.stripe.com/v1/'+path,{...options(),method:body?'POST':'GET',headers,body})
- if(!r.ok)throw Error('Stripe unavailable')
+ if(!r.ok){
+  // Log only a bounded category. Stripe error messages can contain credentials.
+  let code='stripe-'+r.status
+  if(r.status===403){
+   const message=(await r.json().catch(()=>null))?.error?.message||''
+   if(/rak_price_read/i.test(message))code='stripe-price-permission'
+   else if(/rak_product_read/i.test(message))code='stripe-product-permission'
+  }
+  throw Object.assign(Error('Stripe unavailable'),{storeCode:code})
+ }
  return r.json()
+}
+// No credentials, provider responses or learner information in diagnostics.
+function closed(reason){
+ console.warn('[nox-enrollment] '+reason)
+ return false
 }
 export async function available(){
  const {key,price,secret,service,db,anon}=config()
- if(process.env.NCLEX_SALES!=='enabled'||!db||!anon||!service||!secret?.startsWith('whsec_')||
-    !/^(sk|rk)_live_/.test(key)||!/^price_[a-zA-Z0-9]+$/.test(price))return false
+ if(process.env.NCLEX_SALES?.trim()!=='enabled')return false
+ if(!db||!anon||!service)return closed('account-configuration')
+ if(!secret?.startsWith('whsec_'))return closed('webhook-configuration')
+ if(!/^(sk|rk)_live_/.test(key))return closed(!key?'key-missing':/^pk_/.test(key)?'public-key':/^(rk|sk)_test_/.test(key)?'test-key':'key-format')
+ if(!/^price_[a-zA-Z0-9]+$/.test(price))return closed('price-format')
+ let stage='catalog'
  try{
   const r=await fetch(db+'/rest/v1/rpc/nox_store_ready',{...options(),headers:{apikey:anon}})
-  if(!r.ok||await r.json()!==true)return false
+  if(!r.ok)return closed('catalog-'+r.status)
+  if(await r.json()!==true)return closed('catalog-or-review-paused')
+  stage='stripe'
   const p=await stripe('prices/'+price+'?expand[]=product')
-  return p.livemode===true && p.active===true && p.id===price && p.unit_amount===4900 &&
-    p.type==='one_time' && p.currency==='usd' && p.tax_behavior==='exclusive' &&
-    p.product?.active===true && p.product.metadata?.sku===sku && p.product.tax_code==='txcd_20060058'
- }catch{return false}
+  if(p.livemode!==true||p.active!==true||p.id!==price||p.unit_amount!==4900||
+    p.type!=='one_time'||p.currency!=='usd'||p.tax_behavior!=='exclusive')return closed('price-mismatch')
+  if(p.product?.active!==true||p.product.metadata?.sku!==sku)return closed('product-mismatch')
+  if(p.product.tax_code!=='txcd_20060058')return closed('product-tax-mismatch')
+  return true
+ }catch(err){
+  return closed(err?.storeCode||stage+'-unreachable')
+ }
 }
 export async function enroll(req){
  const {db,anon,price}=config()

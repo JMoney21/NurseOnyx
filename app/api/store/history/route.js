@@ -15,7 +15,7 @@ export async function GET(request){
     if(!auth.ok)return reply({},auth.status>=500?503:401)
     const {id}=await auth.json()
     if(!validId.test(id))return reply({},401)
-    const readKey=historyKey||liveKey
+    const readKey=(historyKey||liveKey)?.trim()
     const sandbox=!readKey && id===testId && testKey?.startsWith('sk_test_')
     const key=sandbox?testKey:readKey
     if(!sandbox && !/^(rk|sk)_live_/.test(key))return reply({configured:false})

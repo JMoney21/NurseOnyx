@@ -67,3 +67,28 @@ test('NCLEX only, closed by default, signed verification and refund handling',as
  assert.equal((await webhook(event({...session.payment_intent.latest_charge,metadata:{sku}},'charge.refunded'))).status,200)
  assert.equal(records[1].p_refunded,true)
 })
+
+test('store checks tolerate surrounding whitespace and keep provider errors private',async t=>{
+ const before={...process.env}
+ const env={NCLEX_SALES:'enabled',NCLEX_PRICE_ID:price,NCLEX_STRIPE_KEY:'  rk_live_example\n',NCLEX_WEBHOOK_SECRET:secret,SUPABASE_SERVICE_ROLE_KEY:'test',NEXT_PUBLIC_SUPABASE_URL:'https://example.test/',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'anon'}
+ Object.assign(process.env,env)
+ t.after(()=>{for(const k of Object.keys(env))if(k in before)process.env[k]=before[k];else delete process.env[k]})
+ const logs=[]
+ t.mock.method(console,'warn',(...v)=>logs.push(v.join(' ')))
+ let denied=true
+ t.mock.method(global,'fetch',async(url,opts)=>{
+  if(url==='https://example.test/rest/v1/rpc/nox_store_ready')return Response.json(true)
+  assert.equal(url,'https://api.stripe.com/v1/prices/'+price+'?expand[]=product')
+  assert.equal(opts.headers.Authorization,'Bearer rk_live_example')
+  if(denied)return Response.json({error:{message:'rk_live_example missing rak_product_read'}},{status:403})
+  return Response.json({id:price,active:true,livemode:true,unit_amount:4900,type:'one_time',currency:'usd',tax_behavior:'exclusive',product:{active:true,metadata:{sku},tax_code:'txcd_20060058'}})
+ })
+ assert.equal(await available(),false)
+ assert.deepEqual(logs,['[nox-enrollment] stripe-product-permission'])
+ denied=false
+ assert.equal(await available(),true)
+ process.env.NCLEX_STRIPE_KEY='pk_live_example'
+ assert.equal(await available(),false)
+ assert.equal(logs.at(-1),'[nox-enrollment] public-key')
+ assert.doesNotMatch(logs.join(' '),/live_example|rak_product_read/)
+})

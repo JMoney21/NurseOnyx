@@ -215,7 +215,7 @@ export default function Products({items,selling}){
         <h2>Coming soon</h2>
         {upcoming.length>0 && <details>
           <summary>Preview {upcoming.length} products in development</summary>
-          <p>These products are not available to order. Pricing and bundle contents are still under review.</p>
+          <p>Explore the upcoming study tools. Orders will open after review.</p>
           <div className="shop-filters">
             {["All",...new Set(upcoming.map(p=>p.category))].map(name=>
               <button key={name} aria-pressed={cat===name} onClick={()=>setCat(name)}>{name}</button>)}
@@ -224,8 +224,8 @@ export default function Products({items,selling}){
           <div className="shop-grid">
             {filtered.map(product=><article className="shop-info" key={product.id}>
               <small>{product.category}</small><h3>{product.name}</h3><p>{product.description}</p>
-              {product.id===2 && product.name==="PharmMaster" && <p>Ten topics with case prompts, safety checks, a printable deck and offline practice.</p>}
-              {product.id===3 && product.name==="Nursing School Survival Kit" && <p>Includes PharmMaster, a clinical study guide, badge cards, Dosage Mastery, Pocket RN and offline practice.</p>}
+              {product.id===2 && product.name==="PharmMaster" && <p>Quiz yourself across 10 topics, save missed cards for review and check each medication in MedlinePlus. Study offline or print the double-sided deck.</p>}
+              {product.id===3 && product.name==="Nursing School Survival Kit" && <p>Includes PharmMaster, 16 clinical lessons, 100 worked dosage problems, 16 Pocket RN guides, 8 badge cards and 6 printable worksheets.</p>}
             </article>)}
           </div>
           {!filtered.length && <p role="status">No matching products.</p>}
