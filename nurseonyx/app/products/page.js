@@ -4,7 +4,7 @@ import {Header,Footer} from '../site/Chrome'
 
 export const metadata={
   title:'Nursing study tools and NCLEX-RN® practice | NurseOnyx',
-  description:'Try three free practice questions, start a seven-day study plan or request an EHR pilot for a nursing class.'
+  description:'Explore 2,000 NCLEX-RN® practice items, eight lessons and a six-part case. Try three sample questions free or sign in to continue your course.'
 }
 export const dynamic='force-dynamic'
 

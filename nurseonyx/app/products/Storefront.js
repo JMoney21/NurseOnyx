@@ -18,7 +18,6 @@ const sample = [
     answers: ["C"],
     rationale:
       "A sudden breathing change can threaten oxygenation. Routine care and paperwork can wait while the nurse responds and calls for help.",
-    review: "Draft for faculty review",
   },
   {
     id: 6,
@@ -36,7 +35,6 @@ const sample = [
     answers: ["A", "B", "C"],
     rationale:
       "Choose barriers to protect hands, skin, clothing and facial mucous membranes. Shoe covers alone leave the anticipated exposures unprotected.",
-    review: "Draft for faculty review",
   },
   {
     id: 22,
@@ -49,7 +47,6 @@ const sample = [
     answers: ["A"],
     rationale:
       "375 ÷ 250 × 5 = 7.5 mL. The ratio 1.5 represents the number of labeled portions, not the final volume.",
-    review: "Draft for faculty review",
   },
 ];
 function Featured({ product, selling }) {
@@ -78,12 +75,12 @@ function Featured({ product, selling }) {
   return (
     <section id="prep" className="shop-hero nxPrep">
       <div>
-        <div className="shop-kicker">NURSING STUDY TOOLS</div>
-        <h1>{selling ? product.name : "Free NCLEX-RN® practice"}</h1>
-        <p>Answer three sample questions and see the reasoning behind each answer. No account or payment required.</p>
-        <a className="shop-button" href="/challenge">Start the free 7-day challenge →</a>
-        <p><a className="nxAll" href="/resources">Download study guides</a></p>
-        {selling && <Course product={product} selling/>}
+        <div className="shop-kicker">NURSEONYX　 /　 EXAM PREP</div>
+        <h1>{product.name}</h1>
+        <Course product={product} selling={selling}/>
+        <p>Try three sample questions with explanations. No sign-in required.</p>
+        <a className="nxAll" href="#quiz">Try the free questions →</a>
+        <p><a className="nxAll" href="/challenge">Free 7-day challenge</a>　 ·　 <a className="nxAll" href="/resources">Study guides</a></p>
       </div>
       <article id="quiz" tabIndex={-1}>
         {item ? (
@@ -174,16 +171,14 @@ function usd(cents) {
 }
 function Course({product,selling=false}){
   return <article className="courseInfo">
-    <h2>{selling ? "Full course enrollment" : product.name}</h2>
-    <p><b>2,000 practice items</b> include variations on shared patient scenarios.
-      You may see the same case with a different question or set of choices.</p>
-    <p>Eight lessons, 306 multi-select items and a six-part case. Review missed questions and build quizzes by topic.</p>
+    <p>Build a quiz by topic, review missed questions and pick up where you left off.</p>
+    <p><b>2,000 practice items</b> across eight lessons, including multi-select questions and variations on shared scenarios. Apply what you learn in a six-part case.</p>
     {selling ? <>
       <p>{usd(product.cents)} for 12 months, plus applicable tax. One payment with no automatic renewal.</p>
       <a className="shop-button" href="/account#enroll">Enroll for {usd(product.cents)} →</a>
     </> : <>
-      <p>Enrollment is closed while we finish faculty review and checkout setup.</p>
-      <a className="nxAll" href="/challenge#signup">Get launch updates →</a>
+      <a className="shop-button" href="/account">Open my course →</a>
+      <p>Existing learners and students with a school seat can sign in. New online purchases are currently unavailable.</p>
     </>}
   </article>
 }
@@ -216,11 +211,10 @@ export default function Products({items,selling}){
         </div>
         <a className="shop-button" href="/schools#pilot">Apply for a pilot →</a>
       </section>}
-      {((prep && !selling) || upcoming.length>0) && <section className="shop-catalog" id="catalog">
+      {upcoming.length>0 && <section className="shop-catalog" id="catalog">
         <h2>Coming soon</h2>
-        {prep && !selling && <Course product={prep}/>}
         {upcoming.length>0 && <details>
-          <summary>Preview {upcoming.length} more products in development</summary>
+          <summary>Preview {upcoming.length} products in development</summary>
           <p>These products are not available to order. Pricing and bundle contents are still under review.</p>
           <div className="shop-filters">
             {["All",...new Set(upcoming.map(p=>p.category))].map(name=>
@@ -230,6 +224,8 @@ export default function Products({items,selling}){
           <div className="shop-grid">
             {filtered.map(product=><article className="shop-info" key={product.id}>
               <small>{product.category}</small><h3>{product.name}</h3><p>{product.description}</p>
+              {product.id===2 && product.name==="PharmMaster" && <p>Ten topics with case prompts, safety checks, a printable deck and offline practice.</p>}
+              {product.id===3 && product.name==="Nursing School Survival Kit" && <p>Includes PharmMaster, a clinical study guide, badge cards, Dosage Mastery, Pocket RN and offline practice.</p>}
             </article>)}
           </div>
           {!filtered.length && <p role="status">No matching products.</p>}

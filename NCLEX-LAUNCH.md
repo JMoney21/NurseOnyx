@@ -4,7 +4,7 @@ The only supported SKU is nurseonyx-prep-12m. No physical product or school lice
 
 ## Production checklist
 
-1. Complete faculty review in /learn. Check the 2,000 approvals, the course bundle and its digest, and a full sign-in and course launch using a licensed learner. Verify the Supabase migration supabase/nclex_sales.sql is applied once.
+1. The owner confirmed review of the 2,000-item bank on December 31, 2026. After learning.sql, nclex_sales.sql and owner_orders.sql, apply supabase/prep_release.sql for this exact bank only. It records one release in the private audit log. Individual review counts stay separate. Any Revise flag suspends new sales and non-owner access. A new course bundle needs a fresh release after review. Verify the source with scripts/check-nclex.mjs and confirm a licensed learner can open the course.
 2. Confirm live Stripe activation, payouts, tax setup and registration. Create a live product with metadata sku=nurseonyx-prep-12m and the confirmed self-study tax code txcd_20060058. Create a one-time USD 4900-cent tax-exclusive price. Do not use the sandbox link.
 3. Configure a live Stripe snapshot webhook at https://www.nurseonyx.com/api/store/webhook for checkout.session.completed, checkout.session.async_payment_succeeded and charge.refunded. Configure the signing secret in Vercel.
 4. Set the following production-only server variables in the NurseOnyx Vercel project. Do not use the NEXT_PUBLIC prefix or put values in GitHub or chat.

@@ -44,7 +44,7 @@ function course(a){
  if(a.suspended&&!a.owner){say('badge','Paused');say('description','NCLEX Prep access is paused. Contact support for assistance.');say('course','Contact support');el('course').href='mailto:jamie@nurseonyx.com';say('sync','Account linked');say('detail','Your saved work is retained.');return}
  const active=a.access===true,reserved=a.seat===true,progress=a.rev>0
  say('badge',active?'Active':reserved?'Reserved':'Free preview')
- say('description',active?'Your course is available. Review lessons, build a quiz or revisit missed questions.':reserved?'Your seat is reserved. The full course will open after faculty review.':'No active course yet. Try three questions and review the explanations.')
+ say('description',active?'Your course is available. Review lessons, build a quiz or revisit missed questions.':reserved?'Your seat is reserved. Course access is temporarily unavailable. Contact support if you need help.':'No active course yet. Try three questions and review the explanations.')
  say('course',active?(progress?'Resume course →':'Start course →'):'Try free questions →')
  el('course').href=active?'/learn':'/products#quiz'
  say('sync',progress?'Study progress saved':a.admin?'Faculty workspace':'Your learning account')
@@ -99,7 +99,7 @@ async function openAccount(){
  const a=await api('/rest/v1/rpc/nox_learn','POST',{cmd:{op:'read'}},token)
  if(!user.id||a.id!==user.id)throw Error('Please sign in again.')
  el('salesTab').hidden=el('contractTab').hidden=el('marketingTab').hidden=el('ownerTab').hidden=a.owner!==true
- profile();course(a);checkoutOptions(a).catch(()=>{});view(a.owner===true && location.hash==='#sales'?'sales':a.owner===true && location.hash==='#contracts'?'contracts':a.owner===true && location.hash==='#marketing'?'marketing':a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
+ profile();course(a);checkoutOptions(a).catch(()=>say('paymentStatus','Could not check enrollment. Please refresh or contact support.'));view(a.owner===true && location.hash==='#sales'?'sales':a.owner===true && location.hash==='#contracts'?'contracts':a.owner===true && location.hash==='#marketing'?'marketing':a.owner===true && location.hash==='#manage'?'manage':location.hash==='#orders'?'orders':'courses')
  el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;say('notice','')
 }
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
@@ -141,6 +141,7 @@ el('logout').onclick=async()=>{
  location.replace('/account')
 }
 window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
+if(location.hash==='#enroll')say('accountHint','Sign in or create an account for NCLEX-RN® Prep. We’ll check for existing school access before you pay.')
 if(session())openAccount().catch(error=>{el('auth').hidden=false;say('notice',error.message)})
 else{el('auth').hidden=false;say('notice','')}
 
@@ -224,6 +225,7 @@ el('removeProduct').onclick=()=>changeProduct(true)
 el('productForm').onsubmit=e=>{e.preventDefault();return changeProduct(false)}
 
 async function checkoutOptions(account){
+ el('enroll').hidden=true
  const query=new URLSearchParams(window.location.search)
  if(account.suspended || account.access || account.seat){
   if(query.get('payment')==='return'&&account.access)say('paymentStatus','Your course is available.')
@@ -250,7 +252,7 @@ async function checkoutOptions(account){
   say('description','NCLEX-RN® Prep · $49 plus applicable tax for 12 months. No automatic renewal.')
   say('badge','Enrollment open')
   if(query.get('payment')==='cancel')say('paymentStatus','Checkout canceled.')
- }
+ }else if(location.hash==='#enroll')say('paymentStatus','Enrollment is temporarily unavailable. Your card has not been charged by this request.')
 }
 el('enroll').onclick=async()=>{
  el('enroll').disabled=true

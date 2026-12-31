@@ -6,10 +6,10 @@ export function GET(){
  return new Response(`<!doctype html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>My account | NurseOnyx</title><link href="/customer.css" rel="stylesheet">
-<script type="application/json" id="config">${config}</script><script src="/customer.js?v=owner2" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=school-demo2" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
+<script type="application/json" id="config">${config}</script><script src="/customer.js?v=prep3" defer></script><link rel="stylesheet" href="/partners.css?v=free1"><script src="/partners.js?v=school-demo2" defer></script><script src="/marketing-center.js?v=free1" defer></script><link rel="stylesheet" href="/contracts.css"><script src="/contracts.js" defer></script><link rel="stylesheet" href="/sales.css"><script src="/sales.js?v=prep3" defer></script><link rel="stylesheet" href="/campaigns.css"></head>
 <body><header><div class="wrap row"><a href="/"><img src="/gold-brand.webp" alt="NurseOnyx"></a><nav><a href="/schools">For schools</a><a href="/products">Products</a><a href="/resources">Free guides</a><a href="/portal">Portal login</a><button id="logout" hidden>Sign out</button></nav></div></header>
 <main class="wrap">
-<section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p>Use your learning portal email to find your courses and receipts.</p>
+<section id="auth" class="card login" hidden><small>NURSEONYX ACCOUNT</small><h1 id="authTitle">Welcome back</h1><p id="accountHint">Use your learning portal email to find your courses and receipts.</p>
 <form id="credentials"><label>Email address<input type="email" id="email" autocomplete="email" required></label><label>Password<input type="password" id="password" autocomplete="current-password" required></label>
 <button class="gold" id="submit">Sign in →</button></form>
 <button class="link" id="switch">Create an account</button> · <a href="/learn">School sign-in</a></section>

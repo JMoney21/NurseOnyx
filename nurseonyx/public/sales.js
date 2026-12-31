@@ -35,9 +35,9 @@ async function load(select){
  try{
  const data=await rpc({op:'list',view:mode,page,search:el('salesQuery').value.trim(),filter:el('salesFilter').value})
  if(ticket!==seq||!session())return
- const ready=data.approved===2000
+ const ready=data.bank_ready===true
  el('salesStats').replaceChildren(...[[data.orders,'Orders'],[data.buyers,'Buyers'],[data.holds,'Paused accounts']].map(([x,y])=>{let b=node('div','');b.append(node('small',y),node('strong',String(x)));return b}))
- say('salesGate',ready?'Faculty review complete. Access depends on the account’s current entitlement.':'Faculty review · '+data.approved+' / 2,000 approved. Course access stays locked until review is complete.')
+ say('salesGate',ready?'Question bank released. Active seats and purchases can access the course unless paused.':'Release paused. Check for a revision request or a changed question bank. Individual approvals recorded: '+data.approved+'.')
  list.replaceChildren()
  say('salesPage',data.total? (page*25+1)+'–'+Math.min(data.total,(page+1)*25)+' of '+data.total:'0 results')
  el('salesPrev').disabled=page===0;el('salesNext').disabled=(page+1)*25>=data.total

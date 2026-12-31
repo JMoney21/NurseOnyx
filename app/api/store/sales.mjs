@@ -36,8 +36,8 @@ export async function enroll(req){
  try{
   const auth=await fetch(db+'/rest/v1/rpc/nox_learn',{...options(),method:'POST',headers:{apikey:anon,Authorization,'Content-Type':'application/json'},body:JSON.stringify({cmd:{op:'read'}})})
   if(!auth.ok)return reply({},401)
-  const {id,access,seat}=await auth.json()
-  if(!uuid.test(id)||access!==false||seat!==false)return reply({existing:true},409)
+  const {id,access,seat,suspended}=await auth.json()
+  if(!uuid.test(id)||suspended===true||access!==false||seat!==false)return reply({existing:true},409)
   const body=new URLSearchParams({mode:'payment',client_reference_id:id,'metadata[sku]':sku,
    'payment_intent_data[metadata][learner]':id,'payment_intent_data[metadata][sku]':sku,
    'line_items[0][price]':price,'line_items[0][quantity]':'1',

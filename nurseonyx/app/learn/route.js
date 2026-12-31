@@ -23,7 +23,11 @@ export async function POST(req){
    const bytes=gunzipSync(Buffer.from(account.bundle||'','base64'),{maxOutputLength:3000000})
    if(createHash('sha256').update(bytes).digest('hex')!==digest)return new Response(null,{status:503})
    script=addReadiness(bytes.toString('utf8'))
-   if(account.owner===true)script=addCases(script)
+   if(account.owner===true){
+     // A whole-bank sign-off is distinct from individual review entries.
+     script=addCases(script).replace(' / 2,000 approved',' / 2,000 individual approvals')
+       .replace('Case revision 2 · Check','The owner confirmed the bank review separately. A Revise flag suspends learner access. Check')
+   }
  }
  delete account.bundle
  return Response.json({account,script},{headers})

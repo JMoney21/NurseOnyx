@@ -89,6 +89,12 @@ export default function Home(){
         <p>School access costs <b>{annualPrice} {pricingUnit}.</b> Start with a 15-minute demo or apply for a two-week pilot.</p>
         <div className="nxActions">{demo}<a href="/schools#pilot" className="nxButton nxWatch">Apply for a pilot →</a></div>
       </section>
+      <section id="exam-prep" className="nxAbout">
+        <div className="nxTag">For nursing students</div>
+        <h2>NCLEX-RN® Prep + QBank</h2>
+        <p>Try a clinical decision, see why the answer fits and focus your next quiz on what you missed. Explore eight lessons and 2,000 practice items, including variations on shared cases.</p>
+        <a href="/products#prep">Explore the course and try three questions →</a>
+      </section>
       <section id="about" className="nxAbout">
         <div className="nxTag">About NurseOnyx</div>
         <h2>Jamie Vaughn, RN</h2>
